@@ -17,7 +17,7 @@ export function Card({
   actions,
   children,
 }: {
-  title?: string;
+  title?: string | ReactNode;
   description?: string;
   actions?: ReactNode;
   children: ReactNode;

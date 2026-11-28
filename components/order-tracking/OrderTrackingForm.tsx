@@ -1,8 +1,10 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { OrderLineText } from "@/components/order/OrderLineText";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatPkr } from "@/content/catalog";
+import type { CartBuyerBabyAge } from "@/lib/cart-buyer-age";
 
 type Tracked = {
   reference: string;
@@ -13,6 +15,9 @@ type Tracked = {
   createdAt: string;
   items: Array<{
     name: string;
+    sku?: string | null;
+    variantLabel?: string | null;
+    buyerBabyAge?: CartBuyerBabyAge | null;
     quantity: number;
     lineTotalPkr: number;
   }>;
@@ -84,11 +89,15 @@ export function OrderTrackingForm({
           <p className="mt-2 font-semibold">Total {formatPkr(order.totalPkr)}</p>
           <ul className="mt-3 divide-y divide-pb-border">
             {order.items.map((item, i) => (
-              <li key={`${item.name}-${i}`} className="flex justify-between py-2">
-                <span>
-                  {item.name} × {item.quantity}
-                </span>
-                <span>{formatPkr(item.lineTotalPkr)}</span>
+              <li key={`${item.name}-${i}`} className="flex justify-between gap-3 py-2">
+                <OrderLineText
+                  productName={item.name}
+                  quantity={item.quantity}
+                  sku={item.sku}
+                  variantLabel={item.variantLabel}
+                  buyerBabyAge={item.buyerBabyAge}
+                />
+                <span className="shrink-0">{formatPkr(item.lineTotalPkr)}</span>
               </li>
             ))}
           </ul>

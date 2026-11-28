@@ -8,9 +8,15 @@ type GalleryImage = { src: string; alt: string };
 export function ProductGallery({
   images,
   name,
+  saleBadge,
+  dealBadge,
 }: {
   images: GalleryImage[];
   name: string;
+  /** Discount / sale tag shown in the image top-left corner. */
+  saleBadge?: string | null;
+  /** Festival / deal name tag under the discount badge. */
+  dealBadge?: string | null;
 }) {
   const [active, setActive] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -27,7 +33,7 @@ export function ProductGallery({
 
   if (!current) {
     return (
-      <div className="aspect-square rounded-3xl bg-pb-ivory" aria-hidden="true" />
+      <div className="aspect-[4/5] rounded-3xl bg-[#FFFFFF]" aria-hidden="true" />
     );
   }
 
@@ -35,7 +41,7 @@ export function ProductGallery({
     <div>
       <button
         type="button"
-        className="pb-gallery-main relative aspect-square w-full overflow-hidden rounded-3xl bg-[#f7f4f1] text-left"
+        className="pb-gallery-main relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-[#FFFFFF] text-left md:aspect-square"
         onClick={() => setZoomed(true)}
         aria-label={`Zoom image of ${name}`}
       >
@@ -46,8 +52,22 @@ export function ProductGallery({
           fill
           priority
           sizes="(max-width:768px) 100vw, 50vw"
-          className="pb-gallery-fade object-contain p-6 md:p-8"
+          className="pb-gallery-fade pb-media-swap object-contain p-2 md:p-3"
         />
+        {saleBadge || dealBadge ? (
+          <div className="pointer-events-none absolute left-0 top-0 z-[2] flex max-w-[85%] flex-col items-start gap-1">
+            {saleBadge ? (
+              <span className="rounded-br-xl bg-pb-pink-dark px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
+                {saleBadge}
+              </span>
+            ) : null}
+            {dealBadge ? (
+              <span className="rounded-br-lg bg-pb-charcoal px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
+                {dealBadge}
+              </span>
+            ) : null}
+          </div>
+        ) : null}
         <span className="absolute bottom-3 right-3 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-pb-muted">
           Tap to zoom
         </span>
@@ -58,7 +78,7 @@ export function ProductGallery({
             <li key={`${img.src}-${index}`}>
               <button
                 type="button"
-                className={`pb-thumb relative h-16 w-16 overflow-hidden rounded-xl border bg-[#f7f4f1] ${
+                className={`pb-thumb relative h-16 w-16 overflow-hidden rounded-xl border bg-[#FFFFFF] ${
                   index === active ? "is-active border-pb-pink" : "border-pb-border"
                 }`}
                 aria-label={`Show image ${index + 1}`}
@@ -98,7 +118,7 @@ export function ProductGallery({
               Close
             </button>
           </div>
-          <div className="relative mx-auto aspect-square w-full max-w-3xl overflow-hidden rounded-2xl bg-white">
+          <div className="relative mx-auto aspect-square w-full max-w-3xl overflow-hidden rounded-2xl bg-[#FFFFFF]">
             <Image
               key={`zoom-${current.src}`}
               src={current.src}

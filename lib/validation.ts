@@ -228,6 +228,15 @@ export const checkoutSchema = z.object({
         quantity: z.number().int().min(1).max(99),
         variantKey: z.string().max(200).optional(),
         claimedUnitPrice: z.number().optional().nullable(),
+        buyerBabyAge: z.discriminatedUnion("kind", [
+          z.object({
+            kind: z.literal("months"),
+            months: z.number().int().min(0).max(36),
+          }),
+          z.object({
+            kind: z.literal("gift_or_unsure"),
+          }),
+        ]),
       }),
     )
     .min(1)

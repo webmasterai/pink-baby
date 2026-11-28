@@ -19,10 +19,43 @@ export function defaultHomeSections(): HomeCmsPayload["sections"] {
     { key: "hero", visible: true, order: 1 },
     { key: "benefits", visible: true, order: 2 },
     { key: "categories", visible: true, order: 3 },
-    { key: "featured", visible: true, order: 4 },
-    { key: "promo", visible: true, order: 5 },
-    { key: "newsletter", visible: true, order: 6 },
+    { key: "newArrivals", visible: true, order: 4 },
+    { key: "featured", visible: true, order: 5 },
+    { key: "promo", visible: true, order: 6 },
+    { key: "newsletter", visible: true, order: 7 },
   ];
+}
+
+/**
+ * Keep stored section visibility/order; append any missing default keys
+ * (e.g. newArrivals on older homepage documents).
+ */
+export function mergeHomeSections(
+  stored: HomeCmsPayload["sections"] | undefined,
+): HomeCmsPayload["sections"] {
+  const defaults = defaultHomeSections();
+  if (!stored?.length) return defaults;
+
+  const byKey = new Map(stored.map((s) => [s.key, s]));
+  const out = stored.map((s) => ({ ...s }));
+
+  for (const d of defaults) {
+    if (byKey.has(d.key)) continue;
+    if (d.key === "newArrivals") {
+      const cat = byKey.get("categories");
+      const feat = byKey.get("featured");
+      const order =
+        cat && feat
+          ? (cat.order + feat.order) / 2
+          : cat
+            ? cat.order + 0.5
+            : d.order;
+      out.push({ key: "newArrivals", visible: true, order });
+    } else {
+      out.push({ ...d });
+    }
+  }
+  return out;
 }
 
 /**
@@ -37,7 +70,7 @@ export function normalizeHomePayload(
 ): HomeCmsPayload {
   const r: Partial<HomeCmsPayload> = raw ?? {};
   const out: HomeCmsPayload = {
-    sections: r.sections ?? defaultHomeSections(),
+    sections: mergeHomeSections(r.sections),
     hero: {
       ...homeCopy.hero,
       image: "/images/hero.png",
@@ -47,6 +80,9 @@ export function normalizeHomePayload(
     benefits: r.benefits ?? homeCopy.benefits.map((b) => ({ ...b })),
     categoriesHeading: r.categoriesHeading ?? homeCopy.categoriesHeading,
     categoriesSub: r.categoriesSub ?? homeCopy.categoriesSub,
+    newArrivalsHeading:
+      r.newArrivalsHeading ?? homeCopy.newArrivalsHeading,
+    newArrivalsSub: r.newArrivalsSub ?? homeCopy.newArrivalsSub,
     featuredHeading: r.featuredHeading ?? homeCopy.featuredHeading,
     featuredSub: r.featuredSub ?? homeCopy.featuredSub,
     promo: {

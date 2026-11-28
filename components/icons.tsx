@@ -44,7 +44,36 @@ export function IconBag(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden={title ? undefined : true} {...rest}>
       {title ? <title>{title}</title> : null}
-      <path d="M6 8h15l-1.5 9.5a2 2 0 0 1-2 1.7H9a2 2 0 0 1-2-1.5L5 4H2" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M7 9h10l-.85 9.4a1.7 1.7 0 0 1-1.7 1.5H9.55a1.7 1.7 0 0 1-1.7-1.5L7 9z"
+        strokeLinejoin="round"
+      />
+      <path d="M9.6 9V7.7a2.4 2.4 0 0 1 4.8 0V9" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Shopping cart with visible wheels — used on product-card purchase actions. */
+export function IconShoppingCart(props: IconProps) {
+  const { title, rest } = base(props);
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      aria-hidden={title ? undefined : true}
+      {...rest}
+    >
+      {title ? <title>{title}</title> : null}
+      <path
+        d="M3.5 4.5h1.7l1.2 2.2m0 0L8.2 13.5h9.1l2.4-7H6.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M8.2 13.5 7 16.5h11.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="9.2" cy="19.2" r="1.35" />
+      <circle cx="16.3" cy="19.2" r="1.35" />
     </svg>
   );
 }
@@ -208,6 +237,25 @@ export function IconPinterest(props: IconProps) {
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden={title ? undefined : true} {...rest}>
       {title ? <title>{title}</title> : null}
       <path d="M12 2C6.5 2 2 6.5 2 12c0 4.1 2.5 7.6 6 9-.1-.8-.2-2 0-2.9.2-.8 1.4-5.9 1.4-5.9s-.3-.7-.3-1.7c0-1.6.9-2.8 2.1-2.8 1 0 1.5.7 1.5 1.6 0 1-.6 2.4-.9 3.8-.3 1.1.5 2 1.6 2 1.9 0 3.2-2.4 3.2-5.3 0-2.2-1.5-3.8-4.2-3.8-3 0-4.9 2.3-4.9 4.8 0 .9.3 1.5.7 2 .2.2.2.3.1.6l-.3 1c-.1.3-.2.4-.5.3-1.4-.6-2-2.2-2-4 0-3 2.5-6.6 7.5-6.6 4 0 6.7 2.9 6.7 6 0 4.1-2.3 7.1-5.6 7.1-1.1 0-2.2-.6-2.5-1.3l-.7 2.6c-.2.9-.8 1.9-1.3 2.6A10 10 0 0 0 12 22c5.5 0 10-4.5 10-10S17.5 2 12 2z" />
+    </svg>
+  );
+}
+
+export function IconInfo(props: IconProps) {
+  const { title, rest } = base(props);
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden={title ? undefined : true}
+      {...rest}
+    >
+      {title ? <title>{title}</title> : null}
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 10.5v6" strokeLinecap="round" />
+      <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" />
     </svg>
   );
 }

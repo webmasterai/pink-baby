@@ -38,7 +38,12 @@ if (!email || !password || password.length < 10) {
   process.exit(1);
 }
 
-const dbPath = path.join(process.cwd(), "data", "store", "pinkbaby.sqlite");
+function resolveDataRoot() {
+  if (process.env.DATA_DIR) return process.env.DATA_DIR;
+  // Match lib/paths.ts — keep SQLite outside the Next.js project root.
+  return path.resolve(process.cwd(), "..", "pink-baby-data");
+}
+const dbPath = path.join(resolveDataRoot(), "store", "pinkbaby.sqlite");
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });
 const db = new DatabaseSync(dbPath);
 

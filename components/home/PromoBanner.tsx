@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { IconChevronRight } from "@/components/icons";
+import { MarketingCta } from "@/components/ui/MarketingCta";
 import { getHomeContent } from "@/lib/cms/site-content";
 import type { HomeCmsPayload } from "@/lib/cms/types";
 
@@ -41,10 +40,9 @@ export function PromoBanner({ home }: { home?: HomeCmsPayload }) {
             <p className="mt-4 max-w-md text-sm leading-relaxed text-pb-charcoal/85 md:text-base">
               {promo.text}
             </p>
-            <Link href={promo.ctaHref} className="pb-btn pb-btn-primary mt-7 w-fit text-base">
+            <MarketingCta href={promo.ctaHref} className="mt-7 w-fit">
               {promo.cta}
-              <IconChevronRight className="pb-btn-arrow h-4 w-4" />
-            </Link>
+            </MarketingCta>
           </div>
         </div>
       </div>

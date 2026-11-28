@@ -13,7 +13,12 @@ import type {
   PageCmsPayload,
   SiteCmsPayload,
 } from "@/lib/cms/types";
+import {
+  cmsAgeFieldsFromSuitability,
+  extractVerifiedAgeFromText,
+} from "@/lib/baby-age";
 import { getDb, newId, nowIso } from "@/lib/db";
+import { getDataRoot } from "@/lib/paths";
 
 function metaGet(key: string): string | null {
   const row = getDb()
@@ -89,30 +94,55 @@ function seedDocuments() {
     showSearch: true,
     showWishlist: true,
     showAccount: true,
+    salesNotificationsEnabled: true,
+    logoMaxHeightPx: 48,
+    chromeBackground:
+      "linear-gradient(90deg, #E5F4FC 0%, #F1F5FC 50%, #FCEAF2 100%)",
+    searchPlaceholder: "Search by name or SKU",
+    accountLabel: "Account",
+    wishlistLabel: "Wishlist",
+    cartLabel: "",
+    saleBadgeLabel: "HOT",
+    saleBadgeVisible: true,
+    saleHref: "/sale",
+  });
+  ensureDocument("promo_campaigns", "Promotional popups", {
+    campaigns: [],
+  });
+  ensureDocument("discount_rules", "Discount rules", {
+    rules: [],
   });
   ensureDocument("footer", "Footer", {
     blurb: siteConfig.tagline,
     showContact: true,
     showSocial: true,
+    copyrightText: "",
     columns: [
       {
         title: "Shop",
-        links: navLinks.slice(0, 5).map((l) => ({ label: l.name, href: l.href })),
+        visible: true,
+        links: navLinks.slice(0, 5).map((l) => ({
+          label: l.name,
+          href: l.href,
+          visible: true,
+        })),
       },
       {
         title: "Care",
+        visible: true,
         links: [
-          { label: "About", href: "/about" },
-          { label: "Delivery", href: "/delivery" },
-          { label: "Returns", href: "/returns" },
-          { label: "FAQ", href: "/faq" },
+          { label: "About", href: "/about", visible: true },
+          { label: "Delivery", href: "/delivery", visible: true },
+          { label: "Returns", href: "/returns", visible: true },
+          { label: "FAQ", href: "/faq", visible: true },
         ],
       },
       {
         title: "Legal",
+        visible: true,
         links: [
-          { label: "Privacy", href: "/privacy" },
-          { label: "Terms", href: "/terms" },
+          { label: "Privacy", href: "/privacy", visible: true },
+          { label: "Terms", href: "/terms", visible: true },
         ],
       },
     ],
@@ -337,10 +367,19 @@ function seedCatalog() {
      VALUES (?, ?, ?, ?, 'published', ?, ?, ?, ?, 1, ?, ?)`,
   );
   for (const p of catalogProducts) {
+    const ageFields = cmsAgeFieldsFromSuitability(
+      extractVerifiedAgeFromText({
+        name: p.name,
+        shortDescription: p.shortDescription,
+        description: p.description,
+      }),
+    );
     const payload = {
       categorySlugs: p.categorySlugs,
       shortDescription: p.shortDescription,
       description: p.description,
+      highlights: [] as string[],
+      ...ageFields,
       image: p.image,
       imageAlt: p.imageAlt,
       images: p.images,
@@ -354,8 +393,16 @@ function seedCatalog() {
         ogImage: p.image,
       },
       relatedProductIds: [] as string[],
+      upsellProductIds: [] as string[],
+      crossSellProductIds: [] as string[],
       saleStartsAt: null as string | null,
       saleEndsAt: null as string | null,
+      isNewArrival: false,
+      arrivalDate: null as string | null,
+      // Legacy publish stamp from import — not "today".
+      firstPublishedAt: p.importedAt || null,
+      sizeVariations: [] as [],
+      stockQuantity: null as number | null,
       importedAt: p.importedAt,
       type: p.type,
       variations: p.variations,
@@ -376,7 +423,7 @@ function seedCatalog() {
 }
 
 function migrateJsonFiles() {
-  const dataDir = process.env.DATA_DIR || path.join(process.cwd(), "data");
+  const dataDir = getDataRoot();
   const db = getDb();
   const at = nowIso();
 

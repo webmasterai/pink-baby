@@ -1,0 +1,2504 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-19T10:40:49.225Z",
+    "catalogProductsAudited": 118,
+    "productsWithExistingSizeVariations": 0,
+    "candidateFamilies": 19,
+    "previewRows": 87,
+    "uncoveredProducts": 38,
+    "stockMissingCount": 118,
+    "skuMissingCount": 118,
+    "rules": [
+      "Age ranges are NOT treated as clothing size",
+      "Flow, capacity, colour, and teat-codes are separate axes",
+      "Teat (S)/(M)/(L)/(+) codes are orifice grades tied to flow — not garment size",
+      "Numeric stock is never invented from instock/outofstock",
+      "No merges, URL changes, or CMS writes in this step"
+    ]
+  },
+  "families": [
+    {
+      "productFamily": "Wide-neck teat sale series (A-01…A-04)",
+      "axis": "flow",
+      "confidence": "high",
+      "note": "Short sale titles for wide-neck teat flows. Likely duplicates of long PK2 nipple listings with the same A-0x codes — decide keep-separate vs redirect before any merge. Age in title is flow-stage marketing, not clothing size.",
+      "members": [
+        {
+          "slug": "a-01",
+          "name": "A-01 SLOW FLOW WIDE NECK TEAT 0-3 M",
+          "modelCodes": [
+            "A-01"
+          ],
+          "value": "flow: Slow Flow · age-label 0-3 M",
+          "price": 465,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty"
+        },
+        {
+          "slug": "a-02",
+          "name": "A-02 MEDIUM FLOW WIDE NECK TEAT 3-6 M",
+          "modelCodes": [
+            "A-02"
+          ],
+          "value": "flow: Medium Flow · age-label 3-6 M",
+          "price": 465,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty"
+        },
+        {
+          "slug": "a-03",
+          "name": "A-03 FAST FLOW WIDE NECK TEAT 6-9 M",
+          "modelCodes": [
+            "A-03"
+          ],
+          "value": "flow: Fast Flow · age-label 6-9 M",
+          "price": 465,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty"
+        },
+        {
+          "slug": "a-04",
+          "name": "A-04 VARIABLE FLOW WIDE NECK TEATS 9 MONTHS +",
+          "modelCodes": [
+            "A-04"
+          ],
+          "value": "flow: Variable Flow · age-label 9 MONTHS",
+          "price": 465,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "axis": "flow",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "members": [
+        {
+          "slug": "standard-neck-fast-flow-nipple-pk1-l-a-23",
+          "name": "STANDARD NECK FAST FLOW NIPPLE PK1 (L) (A-23)",
+          "modelCodes": [
+            "A-23"
+          ],
+          "value": "flow: Fast Flow · teat-code L · age-label 6M · A-23",
+          "price": 250,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "standard-neck-medium-flow-nipple-pk1-m-a-22",
+          "name": "STANDARD NECK MEDIUM FLOW NIPPLE PK1 (M) (A-22)",
+          "modelCodes": [
+            "A-22"
+          ],
+          "value": "flow: Medium Flow · teat-code M · age-label 3M · A-22",
+          "price": 250,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "standard-neck-slow-flow-nipple-pk1-s-a-21",
+          "name": "STANDARD NECK SLOW FLOW NIPPLE PK1 (S) (A-21)",
+          "modelCodes": [
+            "A-21"
+          ],
+          "value": "flow: Slow Flow · teat-code S · age-label 0M · A-21",
+          "price": 250,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "standard-neck-slow-flow-nipple-pk1-s-a-21-01",
+          "name": "STANDARD NECK SLOW FLOW NIPPLE PK1 (S) (A-21-01)",
+          "modelCodes": [
+            "A-21-01"
+          ],
+          "value": "flow: Slow Flow · teat-code S · age-label 0M · A-21-01",
+          "price": 470,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "standard-neck-variable-flow-nipple-pk1-a-24",
+          "name": "STANDARD NECK VARIABLE FLOW NIPPLE PK1 (+) (A-24)",
+          "modelCodes": [
+            "A-24"
+          ],
+          "value": "flow: Variable Flow · teat-code + · age-label 9M · A-24",
+          "price": 250,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "standard-neck-variable-flow-nipple-pk1-a-24-01",
+          "name": "STANDARD NECK VARIABLE FLOW NIPPLE PK1 (+) (A-24-01)",
+          "modelCodes": [
+            "A-24-01"
+          ],
+          "value": "flow: Variable Flow · teat-code + · age-label 9M · A-24-01",
+          "price": 470,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "tandard-neck-fast-flow-nipple-pk1-l-a-23-01",
+          "name": "TANDARD NECK FAST FLOW NIPPLE PK1 (L) (A-23-01)",
+          "modelCodes": [
+            "A-23-01"
+          ],
+          "value": "flow: Fast Flow · teat-code L · age-label 6M · A-23-01",
+          "price": 470,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "tandard-neck-medium-flow-nipple-pk1-m-a-22-01",
+          "name": "TANDARD NECK MEDIUM FLOW NIPPLE PK1 (M) (A-22-01)",
+          "modelCodes": [
+            "A-22-01"
+          ],
+          "value": "flow: Medium Flow · teat-code M · age-label 3M · A-22-01",
+          "price": 470,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Nipple ultra-wide-neck PK2",
+      "axis": "flow",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "members": [
+        {
+          "slug": "ultra-wide-neck-fast-flow-nipple-pk2-l-a-33",
+          "name": "ULTRA WIDE NECK FAST FLOW NIPPLE PK2 (L) (A-33)",
+          "modelCodes": [
+            "A-33"
+          ],
+          "value": "flow: Fast Flow · teat-code L · age-label 6M · A-33",
+          "price": 1870,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-medium-flow-nipple-pk2-m-a-32",
+          "name": "ULTRA WIDE NECK MEDIUM FLOW NIPPLE PK2 (M) (A-32)",
+          "modelCodes": [
+            "A-32"
+          ],
+          "value": "flow: Medium Flow · teat-code M · age-label 3M · A-32",
+          "price": 1870,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-slow-flow-nipple-pk2-s-a-31",
+          "name": "ULTRA WIDE NECK SLOW FLOW NIPPLE PK2 (S) (A-31)",
+          "modelCodes": [
+            "A-31"
+          ],
+          "value": "flow: Slow Flow · teat-code S · age-label 0M · A-31",
+          "price": 1870,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-variable-flow-nipple-pk2-a-34",
+          "name": "ULTRA WIDE NECK VARIABLE FLOW NIPPLE PK2 (+) (A-34)",
+          "modelCodes": [
+            "A-34"
+          ],
+          "value": "flow: Variable Flow · teat-code + · age-label 9M · A-34",
+          "price": 1870,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Nipple wide-neck PK1",
+      "axis": "flow",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "members": [
+        {
+          "slug": "wide-neck-fast-flow-nipple-pk1-l-a-13",
+          "name": "WIDE NECK FAST FLOW NIPPLE PK1 (L) (A-13)",
+          "modelCodes": [
+            "A-13"
+          ],
+          "value": "flow: Fast Flow · teat-code L · age-label 6M · A-13",
+          "price": 290,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "wide-neck-medium-flow-nipple-pk1-m-a-12",
+          "name": "WIDE NECK MEDIUM FLOW NIPPLE PK1 (M) (A-12)",
+          "modelCodes": [
+            "A-12"
+          ],
+          "value": "flow: Medium Flow · teat-code M · age-label 3M · A-12",
+          "price": 290,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "wide-neck-slow-flow-nipple-pk1-s-a-11",
+          "name": "WIDE NECK SLOW FLOW NIPPLE PK1 (S) (A-11)",
+          "modelCodes": [
+            "A-11"
+          ],
+          "value": "flow: Slow Flow · teat-code S · age-label 0M · A-11",
+          "price": 290,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "wide-neck-variable-flow-nipple-pk1-a-14",
+          "name": "WIDE NECK VARIABLE FLOW NIPPLE PK1 (+) (A-14)",
+          "modelCodes": [
+            "A-14"
+          ],
+          "value": "flow: Variable Flow · teat-code + · age-label 9M · A-14",
+          "price": 290,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Nipple wide-neck PK2",
+      "axis": "flow",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "members": [
+        {
+          "slug": "wide-neck-fast-flow-nipple-pk2-l-a-03",
+          "name": "WIDE NECK FAST FLOW NIPPLE PK2 (L) (A-03)",
+          "modelCodes": [
+            "A-03"
+          ],
+          "value": "flow: Fast Flow · teat-code L · age-label 6M · A-03",
+          "price": 1610,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "wide-neck-medium-flow-nipple-pk2-m-a-02",
+          "name": "WIDE NECK MEDIUM FLOW NIPPLE PK2 (M) (A-02)",
+          "modelCodes": [
+            "A-02"
+          ],
+          "value": "flow: Medium Flow · teat-code M · age-label 3M · A-02",
+          "price": 1610,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "wide-neck-slow-flow-nipple-pk2-s-a-01",
+          "name": "WIDE NECK SLOW FLOW NIPPLE PK2 (S) (A-01)",
+          "modelCodes": [
+            "A-01"
+          ],
+          "value": "flow: Slow Flow · teat-code S · age-label 0M · A-01",
+          "price": 1610,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        },
+        {
+          "slug": "wide-neck-variable-flow-nipple-pk2-a-04",
+          "name": "WIDE NECK VARIABLE FLOW NIPPLE PK2 (+) (A-04)",
+          "modelCodes": [
+            "A-04"
+          ],
+          "value": "flow: Variable Flow · teat-code + · age-label 9M · A-04",
+          "price": 1610,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle SN-101 (60ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "pp-standard-neck-bottle-sn-101",
+          "name": "PP Standard Neck Bottle (SN-101)",
+          "modelCodes": [
+            "SN-101"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 60ml · includes Slow Flow",
+          "price": 990,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-101-01",
+          "name": "PP Standard Neck Bottle (SN-101/01)",
+          "modelCodes": [
+            "SN-101/01",
+            "SN-101-01"
+          ],
+          "value": "colour: PURPLE · capacity 60ml · includes Slow Flow",
+          "price": 1050,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-101-02",
+          "name": "PP Standard Neck Bottle (SN-101/02)",
+          "modelCodes": [
+            "SN-101/02",
+            "SN-101-02"
+          ],
+          "value": "colour: BLUE · capacity 60ml · includes Slow Flow",
+          "price": 1050,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-101-03",
+          "name": "PP Standard Neck Bottle (SN-101/03)",
+          "modelCodes": [
+            "SN-101/03",
+            "SN-101-03"
+          ],
+          "value": "colour: GREEN · capacity 60ml · includes Slow Flow",
+          "price": 1050,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-101-04",
+          "name": "PP Standard Neck Bottle (SN-101/04)",
+          "modelCodes": [
+            "SN-101/04",
+            "SN-101-04"
+          ],
+          "value": "colour: BROWN · capacity 60ml · includes Slow Flow",
+          "price": 1050,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle SN-102 (150ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "pp-standard-neck-bottle-sn-102",
+          "name": "PP Standard Neck Bottle (SN-102)",
+          "modelCodes": [
+            "SN-102"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 150ml · includes Medium Flow",
+          "price": 1100,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-102-01",
+          "name": "PP Standard Neck Bottle (SN-102/01)",
+          "modelCodes": [
+            "SN-102/01",
+            "SN-102-01"
+          ],
+          "value": "colour: PURPLE · capacity 150ml · includes Medium Flow",
+          "price": 1150,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-102-02",
+          "name": "PP Standard Neck Bottle (SN-102/02)",
+          "modelCodes": [
+            "SN-102/02",
+            "SN-102-02"
+          ],
+          "value": "colour: BLUE · capacity 150ml · includes Medium Flow",
+          "price": 1150,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-102-03",
+          "name": "PP Standard Neck Bottle (SN-102/03)",
+          "modelCodes": [
+            "SN-102/03",
+            "SN-102-03"
+          ],
+          "value": "colour: GREEN · capacity 150ml · includes Medium Flow",
+          "price": 1150,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-102-04",
+          "name": "PP Standard Neck Bottle (SN-102/04)",
+          "modelCodes": [
+            "SN-102/04",
+            "SN-102-04"
+          ],
+          "value": "colour: BROWN · capacity 150ml · includes Medium Flow",
+          "price": 1150,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle SN-103 (240ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "pp-standard-neck-bottle-sn-103",
+          "name": "PP Standard Neck Bottle (SN-103)",
+          "modelCodes": [
+            "SN-103"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 240ml · includes Fast Flow",
+          "price": 1145,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-103-01",
+          "name": "PP Standard Neck Bottle (SN-103/01)",
+          "modelCodes": [
+            "SN-103/01",
+            "SN-103-01"
+          ],
+          "value": "colour: PURPLE · capacity 240ml · includes Fast Flow",
+          "price": 1200,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-103-02",
+          "name": "PP Standard Neck Bottle (SN-103/02)",
+          "modelCodes": [
+            "SN-103/02",
+            "SN-103-02"
+          ],
+          "value": "colour: BLUE · capacity 240ml · includes Fast Flow",
+          "price": 1200,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-103-03",
+          "name": "PP Standard Neck Bottle (SN-103/03)",
+          "modelCodes": [
+            "SN-103/03",
+            "SN-103-03"
+          ],
+          "value": "colour: GREEN · capacity 240ml · includes Fast Flow",
+          "price": 1200,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-103-04",
+          "name": "PP Standard Neck Bottle (SN-103/04)",
+          "modelCodes": [
+            "SN-103/04",
+            "SN-103-04"
+          ],
+          "value": "colour: UNKNOWN /04 · capacity 240ml · includes Fast Flow",
+          "price": 1200,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110)",
+          "modelCodes": [
+            "WN-110"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110-01",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-01)",
+          "modelCodes": [
+            "WN-110-01"
+          ],
+          "value": "colour: UNKNOWN -01 · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110-02",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-02)",
+          "modelCodes": [
+            "WN-110-02"
+          ],
+          "value": "colour: UNKNOWN -02 · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110-03",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-03)",
+          "modelCodes": [
+            "WN-110-03"
+          ],
+          "value": "colour: UNKNOWN -03 · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110-04",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-04)",
+          "modelCodes": [
+            "WN-110-04"
+          ],
+          "value": "colour: UNKNOWN -04 · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110-05",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110/05)",
+          "modelCodes": [
+            "WN-110/05",
+            "WN-110-05"
+          ],
+          "value": "colour: UNKNOWN /05 · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110-06",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110/06)",
+          "modelCodes": [
+            "WN-110/06",
+            "WN-110-06"
+          ],
+          "value": "colour: UNKNOWN /06 · capacity 60ml · includes Slow Flow",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle WN-111 (120ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-111-01",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-01)",
+          "modelCodes": [
+            "WN-111-01"
+          ],
+          "value": "colour: UNKNOWN -01 · capacity 120ml · includes Medium Flow",
+          "price": 1975,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-111-02",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-02)",
+          "modelCodes": [
+            "WN-111-02"
+          ],
+          "value": "colour: UNKNOWN -02 · capacity 120ml · includes Medium Flow",
+          "price": 1975,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottlewn-111-03",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-03)",
+          "modelCodes": [
+            "WN-111-03"
+          ],
+          "value": "colour: UNKNOWN -03 · capacity 120ml · includes Medium Flow",
+          "price": 1975,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-111-04",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-04)",
+          "modelCodes": [
+            "WN-111-04"
+          ],
+          "value": "colour: UNKNOWN -04 · capacity 120ml · includes Medium Flow",
+          "price": 1975,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-111)",
+          "modelCodes": [
+            "WN-111",
+            "WN-111-12"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 120ml · includes Medium Flow",
+          "price": 1945,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle WN-114 (240ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-114",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114)",
+          "modelCodes": [
+            "WN-114"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 240ml · includes Fast Flow",
+          "price": 2120,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-114-01",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-01)",
+          "modelCodes": [
+            "WN-114-01"
+          ],
+          "value": "colour: UNKNOWN -01 · capacity 240ml · includes Fast Flow",
+          "price": 2225,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-114-02",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-02)",
+          "modelCodes": [
+            "WN-114-02"
+          ],
+          "value": "colour: UNKNOWN -02 · capacity 240ml · includes Fast Flow",
+          "price": 2225,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-114-03",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-03)",
+          "modelCodes": [
+            "WN-114-03"
+          ],
+          "value": "colour: UNKNOWN -03 · capacity 240ml · includes Fast Flow",
+          "price": 2225,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-114-04",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-04)",
+          "modelCodes": [
+            "WN-114-04"
+          ],
+          "value": "colour: UNKNOWN -04 · capacity 240ml · includes Fast Flow",
+          "price": 2225,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Bottle WN-117 (330ml)",
+      "axis": "colour",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "members": [
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-117",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117)",
+          "modelCodes": [
+            "WN-117"
+          ],
+          "value": "colour: UNKNOWN (base) · capacity 330ml · includes Variable Flow",
+          "price": 2290,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-117-1",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-01)",
+          "modelCodes": [
+            "WN-117-01",
+            "WN-117"
+          ],
+          "value": "colour: UNKNOWN -01 · capacity 330ml · includes Variable Flow",
+          "price": 2340,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-117-02",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-02)",
+          "modelCodes": [
+            "WN-117-02"
+          ],
+          "value": "colour: UNKNOWN -02 · capacity 330ml · includes Variable Flow",
+          "price": 2340,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-117-3",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-03)",
+          "modelCodes": [
+            "WN-117-03",
+            "WN-117"
+          ],
+          "value": "colour: UNKNOWN -03 · capacity 330ml · includes Variable Flow",
+          "price": 2340,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-117-4",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-04)",
+          "modelCodes": [
+            "WN-117-04",
+            "WN-117"
+          ],
+          "value": "colour: UNKNOWN -04 · capacity 330ml · includes Variable Flow",
+          "price": 2340,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "colour name (not in CMS text); SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "PP Standard Neck Bottle (SN-101/102/103)",
+      "axis": "capacity",
+      "confidence": "high",
+      "note": "Capacity line (60/150/240ml). Each capacity ships with a matching flow teat — capacity is the primary axis; flow is bundled, not a separate selectable size. Colour SKUs (/01–/04) listed under each capacity family separately.",
+      "members": [
+        {
+          "slug": "pp-standard-neck-bottle-sn-101",
+          "name": "PP Standard Neck Bottle (SN-101)",
+          "modelCodes": [
+            "SN-101"
+          ],
+          "value": "capacity: 60ml · bundled Slow Flow · age-label 0m",
+          "price": 990,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-102",
+          "name": "PP Standard Neck Bottle (SN-102)",
+          "modelCodes": [
+            "SN-102"
+          ],
+          "value": "capacity: 150ml · bundled Medium Flow · age-label 3m",
+          "price": 1100,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-standard-neck-bottle-sn-103",
+          "name": "PP Standard Neck Bottle (SN-103)",
+          "modelCodes": [
+            "SN-103"
+          ],
+          "value": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+          "price": 1145,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "PP Wide Neck Bottle (WN-103/104/105)",
+      "axis": "capacity",
+      "confidence": "high",
+      "note": "Capacity line (180/240/300ml) with bundled flow teat per capacity. Material PP.",
+      "members": [
+        {
+          "slug": "pp-wide-neck-baby-bottle-wn-103-2",
+          "name": "PP WIDE NECK BABY BOTTLE (WN-103)",
+          "modelCodes": [
+            "WN-103"
+          ],
+          "value": "capacity: 180ml · bundled Slow Flow · age-label 0m",
+          "price": 1715,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-wide-neck-baby-bottle-wn-104-2",
+          "name": "PP WIDE NECK BABY BOTTLE (WN-104)",
+          "modelCodes": [
+            "WN-104"
+          ],
+          "value": "capacity: 240ml · bundled Medium Flow · age-label 3m",
+          "price": 1820,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "pp-wide-neck-baby-bottle-wn-105-2",
+          "name": "PP WIDE NECK BABY BOTTLE (WN-105)",
+          "modelCodes": [
+            "WN-105"
+          ],
+          "value": "capacity: 300ml · bundled Fast Flow · age-label 6m",
+          "price": 1925,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "PPSU Wide Neck Bottle (WN-106/107/108)",
+      "axis": "capacity",
+      "confidence": "high",
+      "note": "PPSU capacity line (180/240/300ml) with bundled flow teat per capacity. Separate from PP WN-103–105.",
+      "members": [
+        {
+          "slug": "ppsu-wide-neck-baby-bottle-wn-106",
+          "name": "PPSU WIDE NECK BABY BOTTLE (WN-106)",
+          "modelCodes": [
+            "WN-106"
+          ],
+          "value": "capacity: 180ml · bundled Slow Flow · age-label 0m",
+          "price": 2620,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ppsu-wide-neck-baby-bottle-wn-107",
+          "name": "PPSU WIDE NECK BABY BOTTLE (WN-107)",
+          "modelCodes": [
+            "WN-107"
+          ],
+          "value": "capacity: 240ml · bundled Medium Flow · age-label 3m",
+          "price": 2950,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ppsu-wide-neck-baby-bottle-wn-108",
+          "name": "PPSU WIDE NECK BABY BOTTLE (WN-108)",
+          "modelCodes": [
+            "WN-108"
+          ],
+          "value": "capacity: 300ml · bundled Fast Flow · age-label 6m",
+          "price": 3080,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Glass Standard Neck Bottle (SNG-121/122/123)",
+      "axis": "capacity",
+      "confidence": "high",
+      "note": "Glass capacity line. Confirm each capacity from description; do not infer from age alone.",
+      "members": [
+        {
+          "slug": "ultra-wide-neck-glass-feeding-bottle-wn-121-copy",
+          "name": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-121)",
+          "modelCodes": [
+            "SNG-121",
+            "WN-121"
+          ],
+          "value": "capacity: 60ml · bundled Medium Flow · age-label 0m ",
+          "price": 1150,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "standered-neck-glass-feeding-bottle-sng-122",
+          "name": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-122)",
+          "modelCodes": [
+            "SNG-122"
+          ],
+          "value": "capacity: 120ml · bundled Medium Flow · age-label 3M",
+          "price": 1275,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "standered-neck-glass-feeding-bottle-sng-123",
+          "name": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-123)",
+          "modelCodes": [
+            "SNG-123"
+          ],
+          "value": "capacity: 240ml · bundled Medium Flow · age-label 6M",
+          "price": 1500,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "axis": "capacity",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "members": [
+        {
+          "slug": "ulrta-wide-neck-feeding-bottle-wn-110",
+          "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110)",
+          "modelCodes": [
+            "WN-110"
+          ],
+          "value": "capacity: 60ml · bundled Slow Flow · age-label 0m",
+          "price": 1830,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-111)",
+          "modelCodes": [
+            "WN-111",
+            "WN-111-12"
+          ],
+          "value": "capacity: 120ml · bundled Medium Flow · age-label 3m",
+          "price": 1945,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-112-120ml-pk1",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-112)",
+          "modelCodes": [
+            "WN-112",
+            "WN-112-12"
+          ],
+          "value": "capacity: 120ml · bundled Medium Flow · age-label 3m",
+          "price": 1975,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-113-120ml-pk1",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-113)",
+          "modelCodes": [
+            "WN-113",
+            "WN-113-12"
+          ],
+          "value": "capacity: 120ml · bundled Medium Flow · age-label 3m",
+          "price": 1975,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-114",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114)",
+          "modelCodes": [
+            "WN-114"
+          ],
+          "value": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+          "price": 2120,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-115",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-115)",
+          "modelCodes": [
+            "WN-115"
+          ],
+          "value": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+          "price": 2185,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-116",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-116)",
+          "modelCodes": [
+            "WN-116"
+          ],
+          "value": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+          "price": 2185,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-117",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117)",
+          "modelCodes": [
+            "WN-117"
+          ],
+          "value": "capacity: 330ml · bundled Variable Flow · age-label 9m",
+          "price": 2290,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-118",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-118)",
+          "modelCodes": [
+            "WN-118"
+          ],
+          "value": "capacity: 330ml · bundled Variable Flow · age-label 9m",
+          "price": 2340,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "SKU; numeric stock qty"
+        },
+        {
+          "slug": "ultra-wide-neck-feeding-bottle-wn-119",
+          "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-119)",
+          "modelCodes": [
+            "WN-119"
+          ],
+          "value": "capacity: 330ml · bundled Variable Flow · age-label 9m",
+          "price": 2340,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "A-215 ORTHODONTIC PASCIFER",
+      "axis": "age-stage",
+      "confidence": "low",
+      "note": "Listings differ by baby age label only. Per rules this is NOT clothing size and must not be auto-mapped to sizeVariations without an explicit age-stage axis decision.",
+      "members": [
+        {
+          "slug": "a-215-orthodontic-pascifer-18-24-m",
+          "name": "A-215 ORTHODONTIC PASCIFER 18-24 M",
+          "modelCodes": [
+            "A-215"
+          ],
+          "value": "age-stage: 18-24 M (not size)",
+          "price": 435,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether age-stage should become a variation axis or stay separate products; SKU; numeric stock qty"
+        },
+        {
+          "slug": "a-215-orthodontic-pascifer-6-18-m",
+          "name": "A-215 ORTHODONTIC PASCIFER 6-18 M",
+          "modelCodes": [
+            "A-215"
+          ],
+          "value": "age-stage: 6-18 M (not size)",
+          "price": 435,
+          "stock": "MISSING qty (status: outofstock)",
+          "missing": "confirm whether age-stage should become a variation axis or stay separate products; SKU; numeric stock qty"
+        }
+      ]
+    },
+    {
+      "productFamily": "Pink Baby Milk Powder Box PP (A-201)",
+      "axis": "colour",
+      "confidence": "low",
+      "note": "Possible colour / pack variants of milk powder box. Colour not verified in description.",
+      "members": [
+        {
+          "slug": "pink-baby-milk-powder-box-pp-2",
+          "name": "PINK BABY MILK POWDER BOX PP (A-201-01)",
+          "modelCodes": [
+            "A-201-01"
+          ],
+          "value": "colour: UNKNOWN (A-201-01)",
+          "price": 995,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name; confirm same product family; SKU; numeric stock qty"
+        },
+        {
+          "slug": "pink-baby-milk-powder-box-pp",
+          "name": "PINK BABY MILK POWDER BOX PP (A-201-02)",
+          "modelCodes": [
+            "A-201-02"
+          ],
+          "value": "colour: UNKNOWN (A-201-02)",
+          "price": 995,
+          "stock": "MISSING qty (status: instock)",
+          "missing": "colour name; confirm same product family; SKU; numeric stock qty"
+        }
+      ]
+    }
+  ],
+  "previewRows": [
+    {
+      "productFamily": "Wide-neck teat sale series (A-01…A-04)",
+      "existingProductSku": "A-01 SLOW FLOW WIDE NECK TEAT 0-3 M | slug:a-01 | model:A-01 | sku:—",
+      "axisValue": "flow: Slow Flow · age-label 0-3 M",
+      "currentPrice": "Rs 465",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "product name flow keyword + A-0x series",
+      "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Short sale titles for wide-neck teat flows. Likely duplicates of long PK2 nipple listings with the same A-0x codes — decide keep-separate vs redirect before any merge. Age in title is flow-stage marketing, not clothing size.",
+      "slug": "a-01"
+    },
+    {
+      "productFamily": "Wide-neck teat sale series (A-01…A-04)",
+      "existingProductSku": "A-02 MEDIUM FLOW WIDE NECK TEAT 3-6 M | slug:a-02 | model:A-02 | sku:—",
+      "axisValue": "flow: Medium Flow · age-label 3-6 M",
+      "currentPrice": "Rs 465",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "product name flow keyword + A-0x series",
+      "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Short sale titles for wide-neck teat flows. Likely duplicates of long PK2 nipple listings with the same A-0x codes — decide keep-separate vs redirect before any merge. Age in title is flow-stage marketing, not clothing size.",
+      "slug": "a-02"
+    },
+    {
+      "productFamily": "Wide-neck teat sale series (A-01…A-04)",
+      "existingProductSku": "A-03 FAST FLOW WIDE NECK TEAT 6-9 M | slug:a-03 | model:A-03 | sku:—",
+      "axisValue": "flow: Fast Flow · age-label 6-9 M",
+      "currentPrice": "Rs 465",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "product name flow keyword + A-0x series",
+      "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Short sale titles for wide-neck teat flows. Likely duplicates of long PK2 nipple listings with the same A-0x codes — decide keep-separate vs redirect before any merge. Age in title is flow-stage marketing, not clothing size.",
+      "slug": "a-03"
+    },
+    {
+      "productFamily": "Wide-neck teat sale series (A-01…A-04)",
+      "existingProductSku": "A-04 VARIABLE FLOW WIDE NECK TEATS 9 MONTHS + | slug:a-04 | model:A-04 | sku:—",
+      "axisValue": "flow: Variable Flow · age-label 9 MONTHS",
+      "currentPrice": "Rs 465",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "product name flow keyword + A-0x series",
+      "missing": "confirm vs long PK2 duplicate listing; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Short sale titles for wide-neck teat flows. Likely duplicates of long PK2 nipple listings with the same A-0x codes — decide keep-separate vs redirect before any merge. Age in title is flow-stage marketing, not clothing size.",
+      "slug": "a-04"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "STANDARD NECK FAST FLOW NIPPLE PK1 (L) (A-23) | slug:standard-neck-fast-flow-nipple-pk1-l-a-23 | model:A-23 | sku:—",
+      "axisValue": "flow: Fast Flow · teat-code L · age-label 6M · A-23",
+      "currentPrice": "Rs 250",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "standard-neck-fast-flow-nipple-pk1-l-a-23"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "STANDARD NECK MEDIUM FLOW NIPPLE PK1 (M) (A-22) | slug:standard-neck-medium-flow-nipple-pk1-m-a-22 | model:A-22 | sku:—",
+      "axisValue": "flow: Medium Flow · teat-code M · age-label 3M · A-22",
+      "currentPrice": "Rs 250",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "standard-neck-medium-flow-nipple-pk1-m-a-22"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "STANDARD NECK SLOW FLOW NIPPLE PK1 (S) (A-21) | slug:standard-neck-slow-flow-nipple-pk1-s-a-21 | model:A-21 | sku:—",
+      "axisValue": "flow: Slow Flow · teat-code S · age-label 0M · A-21",
+      "currentPrice": "Rs 250",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "standard-neck-slow-flow-nipple-pk1-s-a-21"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "STANDARD NECK SLOW FLOW NIPPLE PK1 (S) (A-21-01) | slug:standard-neck-slow-flow-nipple-pk1-s-a-21-01 | model:A-21-01 | sku:—",
+      "axisValue": "flow: Slow Flow · teat-code S · age-label 0M · A-21-01",
+      "currentPrice": "Rs 470",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "standard-neck-slow-flow-nipple-pk1-s-a-21-01"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "STANDARD NECK VARIABLE FLOW NIPPLE PK1 (+) (A-24) | slug:standard-neck-variable-flow-nipple-pk1-a-24 | model:A-24 | sku:—",
+      "axisValue": "flow: Variable Flow · teat-code + · age-label 9M · A-24",
+      "currentPrice": "Rs 250",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "standard-neck-variable-flow-nipple-pk1-a-24"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "STANDARD NECK VARIABLE FLOW NIPPLE PK1 (+) (A-24-01) | slug:standard-neck-variable-flow-nipple-pk1-a-24-01 | model:A-24-01 | sku:—",
+      "axisValue": "flow: Variable Flow · teat-code + · age-label 9M · A-24-01",
+      "currentPrice": "Rs 470",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "standard-neck-variable-flow-nipple-pk1-a-24-01"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "TANDARD NECK FAST FLOW NIPPLE PK1 (L) (A-23-01) | slug:tandard-neck-fast-flow-nipple-pk1-l-a-23-01 | model:A-23-01 | sku:—",
+      "axisValue": "flow: Fast Flow · teat-code L · age-label 6M · A-23-01",
+      "currentPrice": "Rs 470",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "tandard-neck-fast-flow-nipple-pk1-l-a-23-01"
+    },
+    {
+      "productFamily": "Nipple standard-neck PK1",
+      "existingProductSku": "TANDARD NECK MEDIUM FLOW NIPPLE PK1 (M) (A-22-01) | slug:tandard-neck-medium-flow-nipple-pk1-m-a-22-01 | model:A-22-01 | sku:—",
+      "axisValue": "flow: Medium Flow · teat-code M · age-label 3M · A-22-01",
+      "currentPrice": "Rs 470",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "tandard-neck-medium-flow-nipple-pk1-m-a-22-01"
+    },
+    {
+      "productFamily": "Nipple ultra-wide-neck PK2",
+      "existingProductSku": "ULTRA WIDE NECK FAST FLOW NIPPLE PK2 (L) (A-33) | slug:ultra-wide-neck-fast-flow-nipple-pk2-l-a-33 | model:A-33 | sku:—",
+      "axisValue": "flow: Fast Flow · teat-code L · age-label 6M · A-33",
+      "currentPrice": "Rs 1870",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "ultra-wide-neck-fast-flow-nipple-pk2-l-a-33"
+    },
+    {
+      "productFamily": "Nipple ultra-wide-neck PK2",
+      "existingProductSku": "ULTRA WIDE NECK MEDIUM FLOW NIPPLE PK2 (M) (A-32) | slug:ultra-wide-neck-medium-flow-nipple-pk2-m-a-32 | model:A-32 | sku:—",
+      "axisValue": "flow: Medium Flow · teat-code M · age-label 3M · A-32",
+      "currentPrice": "Rs 1870",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "ultra-wide-neck-medium-flow-nipple-pk2-m-a-32"
+    },
+    {
+      "productFamily": "Nipple ultra-wide-neck PK2",
+      "existingProductSku": "ULTRA WIDE NECK SLOW FLOW NIPPLE PK2 (S) (A-31) | slug:ultra-wide-neck-slow-flow-nipple-pk2-s-a-31 | model:A-31 | sku:—",
+      "axisValue": "flow: Slow Flow · teat-code S · age-label 0M · A-31",
+      "currentPrice": "Rs 1870",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "ultra-wide-neck-slow-flow-nipple-pk2-s-a-31"
+    },
+    {
+      "productFamily": "Nipple ultra-wide-neck PK2",
+      "existingProductSku": "ULTRA WIDE NECK VARIABLE FLOW NIPPLE PK2 (+) (A-34) | slug:ultra-wide-neck-variable-flow-nipple-pk2-a-34 | model:A-34 | sku:—",
+      "axisValue": "flow: Variable Flow · teat-code + · age-label 9M · A-34",
+      "currentPrice": "Rs 1870",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "ultra-wide-neck-variable-flow-nipple-pk2-a-34"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK1",
+      "existingProductSku": "WIDE NECK FAST FLOW NIPPLE PK1 (L) (A-13) | slug:wide-neck-fast-flow-nipple-pk1-l-a-13 | model:A-13 | sku:—",
+      "axisValue": "flow: Fast Flow · teat-code L · age-label 6M · A-13",
+      "currentPrice": "Rs 290",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-fast-flow-nipple-pk1-l-a-13"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK1",
+      "existingProductSku": "WIDE NECK MEDIUM FLOW NIPPLE PK1 (M) (A-12) | slug:wide-neck-medium-flow-nipple-pk1-m-a-12 | model:A-12 | sku:—",
+      "axisValue": "flow: Medium Flow · teat-code M · age-label 3M · A-12",
+      "currentPrice": "Rs 290",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-medium-flow-nipple-pk1-m-a-12"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK1",
+      "existingProductSku": "WIDE NECK SLOW FLOW NIPPLE PK1 (S) (A-11) | slug:wide-neck-slow-flow-nipple-pk1-s-a-11 | model:A-11 | sku:—",
+      "axisValue": "flow: Slow Flow · teat-code S · age-label 0M · A-11",
+      "currentPrice": "Rs 290",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-slow-flow-nipple-pk1-s-a-11"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK1",
+      "existingProductSku": "WIDE NECK VARIABLE FLOW NIPPLE PK1 (+) (A-14) | slug:wide-neck-variable-flow-nipple-pk1-a-14 | model:A-14 | sku:—",
+      "axisValue": "flow: Variable Flow · teat-code + · age-label 9M · A-14",
+      "currentPrice": "Rs 290",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-variable-flow-nipple-pk1-a-14"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK2",
+      "existingProductSku": "WIDE NECK FAST FLOW NIPPLE PK2 (L) (A-03) | slug:wide-neck-fast-flow-nipple-pk2-l-a-03 | model:A-03 | sku:—",
+      "axisValue": "flow: Fast Flow · teat-code L · age-label 6M · A-03",
+      "currentPrice": "Rs 1610",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-fast-flow-nipple-pk2-l-a-03"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK2",
+      "existingProductSku": "WIDE NECK MEDIUM FLOW NIPPLE PK2 (M) (A-02) | slug:wide-neck-medium-flow-nipple-pk2-m-a-02 | model:A-02 | sku:—",
+      "axisValue": "flow: Medium Flow · teat-code M · age-label 3M · A-02",
+      "currentPrice": "Rs 1610",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-medium-flow-nipple-pk2-m-a-02"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK2",
+      "existingProductSku": "WIDE NECK SLOW FLOW NIPPLE PK2 (S) (A-01) | slug:wide-neck-slow-flow-nipple-pk2-s-a-01 | model:A-01 | sku:—",
+      "axisValue": "flow: Slow Flow · teat-code S · age-label 0M · A-01",
+      "currentPrice": "Rs 1610",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-slow-flow-nipple-pk2-s-a-01"
+    },
+    {
+      "productFamily": "Nipple wide-neck PK2",
+      "existingProductSku": "WIDE NECK VARIABLE FLOW NIPPLE PK2 (+) (A-04) | slug:wide-neck-variable-flow-nipple-pk2-a-04 | model:A-04 | sku:—",
+      "axisValue": "flow: Variable Flow · teat-code + · age-label 9M · A-04",
+      "currentPrice": "Rs 1610",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "name/description flow keyword + teat code in title",
+      "missing": "confirm whether -01 is pack/price variant or duplicate; SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Nipple-flow family. (S)/(M)/(L)/(+) are teat orifice codes tied to flow — not clothing size. Age labels in titles are flow-stage marketing, not garment size. Do not merge URLs until approved. -01 SKUs may be alternate pack/price — confirm before collapsing.",
+      "slug": "wide-neck-variable-flow-nipple-pk2-a-04"
+    },
+    {
+      "productFamily": "Bottle SN-101 (60ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-101) | slug:pp-standard-neck-bottle-sn-101 | model:SN-101 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 990",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-101"
+    },
+    {
+      "productFamily": "Bottle SN-101 (60ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-101/01) | slug:pp-standard-neck-bottle-sn-101-01 | model:SN-101/01 | sku:—",
+      "axisValue": "colour: PURPLE · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1050",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-101-01"
+    },
+    {
+      "productFamily": "Bottle SN-101 (60ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-101/02) | slug:pp-standard-neck-bottle-sn-101-02 | model:SN-101/02 | sku:—",
+      "axisValue": "colour: BLUE · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1050",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-101-02"
+    },
+    {
+      "productFamily": "Bottle SN-101 (60ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-101/03) | slug:pp-standard-neck-bottle-sn-101-03 | model:SN-101/03 | sku:—",
+      "axisValue": "colour: GREEN · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1050",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-101-03"
+    },
+    {
+      "productFamily": "Bottle SN-101 (60ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-101/04) | slug:pp-standard-neck-bottle-sn-101-04 | model:SN-101/04 | sku:—",
+      "axisValue": "colour: BROWN · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1050",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-101-04"
+    },
+    {
+      "productFamily": "Bottle SN-102 (150ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-102) | slug:pp-standard-neck-bottle-sn-102 | model:SN-102 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 150ml · includes Medium Flow",
+      "currentPrice": "Rs 1100",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-102"
+    },
+    {
+      "productFamily": "Bottle SN-102 (150ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-102/01) | slug:pp-standard-neck-bottle-sn-102-01 | model:SN-102/01 | sku:—",
+      "axisValue": "colour: PURPLE · capacity 150ml · includes Medium Flow",
+      "currentPrice": "Rs 1150",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-102-01"
+    },
+    {
+      "productFamily": "Bottle SN-102 (150ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-102/02) | slug:pp-standard-neck-bottle-sn-102-02 | model:SN-102/02 | sku:—",
+      "axisValue": "colour: BLUE · capacity 150ml · includes Medium Flow",
+      "currentPrice": "Rs 1150",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-102-02"
+    },
+    {
+      "productFamily": "Bottle SN-102 (150ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-102/03) | slug:pp-standard-neck-bottle-sn-102-03 | model:SN-102/03 | sku:—",
+      "axisValue": "colour: GREEN · capacity 150ml · includes Medium Flow",
+      "currentPrice": "Rs 1150",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-102-03"
+    },
+    {
+      "productFamily": "Bottle SN-102 (150ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-102/04) | slug:pp-standard-neck-bottle-sn-102-04 | model:SN-102/04 | sku:—",
+      "axisValue": "colour: BROWN · capacity 150ml · includes Medium Flow",
+      "currentPrice": "Rs 1150",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-102-04"
+    },
+    {
+      "productFamily": "Bottle SN-103 (240ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-103) | slug:pp-standard-neck-bottle-sn-103 | model:SN-103 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 1145",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-103"
+    },
+    {
+      "productFamily": "Bottle SN-103 (240ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-103/01) | slug:pp-standard-neck-bottle-sn-103-01 | model:SN-103/01 | sku:—",
+      "axisValue": "colour: PURPLE · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 1200",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-103-01"
+    },
+    {
+      "productFamily": "Bottle SN-103 (240ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-103/02) | slug:pp-standard-neck-bottle-sn-103-02 | model:SN-103/02 | sku:—",
+      "axisValue": "colour: BLUE · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 1200",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-103-02"
+    },
+    {
+      "productFamily": "Bottle SN-103 (240ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-103/03) | slug:pp-standard-neck-bottle-sn-103-03 | model:SN-103/03 | sku:—",
+      "axisValue": "colour: GREEN · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 1200",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "shortDescription print/colour theme + model suffix",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-103-03"
+    },
+    {
+      "productFamily": "Bottle SN-103 (240ml)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-103/04) | slug:pp-standard-neck-bottle-sn-103-04 | model:SN-103/04 | sku:—",
+      "axisValue": "colour: UNKNOWN /04 · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 1200",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "pp-standard-neck-bottle-sn-103-04"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110) | slug:ulrta-wide-neck-feeding-bottle-wn-110 | model:WN-110 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-01) | slug:ulrta-wide-neck-feeding-bottle-wn-110-01 | model:WN-110-01 | sku:—",
+      "axisValue": "colour: UNKNOWN -01 · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-01"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-02) | slug:ulrta-wide-neck-feeding-bottle-wn-110-02 | model:WN-110-02 | sku:—",
+      "axisValue": "colour: UNKNOWN -02 · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-02"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-03) | slug:ulrta-wide-neck-feeding-bottle-wn-110-03 | model:WN-110-03 | sku:—",
+      "axisValue": "colour: UNKNOWN -03 · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-03"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-04) | slug:ulrta-wide-neck-feeding-bottle-wn-110-04 | model:WN-110-04 | sku:—",
+      "axisValue": "colour: UNKNOWN -04 · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-04"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110/05) | slug:ulrta-wide-neck-feeding-bottle-wn-110-05 | model:WN-110/05 | sku:—",
+      "axisValue": "colour: UNKNOWN /05 · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-05"
+    },
+    {
+      "productFamily": "Bottle WN-110 (60ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110/06) | slug:ulrta-wide-neck-feeding-bottle-wn-110-06 | model:WN-110/06 | sku:—",
+      "axisValue": "colour: UNKNOWN /06 · capacity 60ml · includes Slow Flow",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-06"
+    },
+    {
+      "productFamily": "Bottle WN-111 (120ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-01) | slug:ulrta-wide-neck-feeding-bottle-wn-111-01 | model:WN-111-01 | sku:—",
+      "axisValue": "colour: UNKNOWN -01 · capacity 120ml · includes Medium Flow",
+      "currentPrice": "Rs 1975",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-111-01"
+    },
+    {
+      "productFamily": "Bottle WN-111 (120ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-02) | slug:ulrta-wide-neck-feeding-bottle-wn-111-02 | model:WN-111-02 | sku:—",
+      "axisValue": "colour: UNKNOWN -02 · capacity 120ml · includes Medium Flow",
+      "currentPrice": "Rs 1975",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-111-02"
+    },
+    {
+      "productFamily": "Bottle WN-111 (120ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-03) | slug:ulrta-wide-neck-feeding-bottlewn-111-03 | model:WN-111-03 | sku:—",
+      "axisValue": "colour: UNKNOWN -03 · capacity 120ml · includes Medium Flow",
+      "currentPrice": "Rs 1975",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottlewn-111-03"
+    },
+    {
+      "productFamily": "Bottle WN-111 (120ml)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-04) | slug:ulrta-wide-neck-feeding-bottle-wn-111-04 | model:WN-111-04 | sku:—",
+      "axisValue": "colour: UNKNOWN -04 · capacity 120ml · includes Medium Flow",
+      "currentPrice": "Rs 1975",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-111-04"
+    },
+    {
+      "productFamily": "Bottle WN-111 (120ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-111) | slug:ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1 | model:WN-111 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 120ml · includes Medium Flow",
+      "currentPrice": "Rs 1945",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1"
+    },
+    {
+      "productFamily": "Bottle WN-114 (240ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114) | slug:ultra-wide-neck-feeding-bottle-wn-114 | model:WN-114 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 2120",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114"
+    },
+    {
+      "productFamily": "Bottle WN-114 (240ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-01) | slug:ultra-wide-neck-feeding-bottle-wn-114-01 | model:WN-114-01 | sku:—",
+      "axisValue": "colour: UNKNOWN -01 · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 2225",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-01"
+    },
+    {
+      "productFamily": "Bottle WN-114 (240ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-02) | slug:ultra-wide-neck-feeding-bottle-wn-114-02 | model:WN-114-02 | sku:—",
+      "axisValue": "colour: UNKNOWN -02 · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 2225",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-02"
+    },
+    {
+      "productFamily": "Bottle WN-114 (240ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-03) | slug:ultra-wide-neck-feeding-bottle-wn-114-03 | model:WN-114-03 | sku:—",
+      "axisValue": "colour: UNKNOWN -03 · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 2225",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-03"
+    },
+    {
+      "productFamily": "Bottle WN-114 (240ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-04) | slug:ultra-wide-neck-feeding-bottle-wn-114-04 | model:WN-114-04 | sku:—",
+      "axisValue": "colour: UNKNOWN -04 · capacity 240ml · includes Fast Flow",
+      "currentPrice": "Rs 2225",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-04"
+    },
+    {
+      "productFamily": "Bottle WN-117 (330ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117) | slug:ultra-wide-neck-feeding-bottle-wn-117 | model:WN-117 | sku:—",
+      "axisValue": "colour: UNKNOWN (base) · capacity 330ml · includes Variable Flow",
+      "currentPrice": "Rs 2290",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117"
+    },
+    {
+      "productFamily": "Bottle WN-117 (330ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-01) | slug:ultra-wide-neck-feeding-bottle-wn-117-1 | model:WN-117-01 | sku:—",
+      "axisValue": "colour: UNKNOWN -01 · capacity 330ml · includes Variable Flow",
+      "currentPrice": "Rs 2340",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-1"
+    },
+    {
+      "productFamily": "Bottle WN-117 (330ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-02) | slug:ultra-wide-neck-feeding-bottle-wn-117-02 | model:WN-117-02 | sku:—",
+      "axisValue": "colour: UNKNOWN -02 · capacity 330ml · includes Variable Flow",
+      "currentPrice": "Rs 2340",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-02"
+    },
+    {
+      "productFamily": "Bottle WN-117 (330ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-03) | slug:ultra-wide-neck-feeding-bottle-wn-117-3 | model:WN-117-03 | sku:—",
+      "axisValue": "colour: UNKNOWN -03 · capacity 330ml · includes Variable Flow",
+      "currentPrice": "Rs 2340",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-3"
+    },
+    {
+      "productFamily": "Bottle WN-117 (330ml)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-04) | slug:ultra-wide-neck-feeding-bottle-wn-117-4 | model:WN-117-04 | sku:—",
+      "axisValue": "colour: UNKNOWN -04 · capacity 330ml · includes Variable Flow",
+      "currentPrice": "Rs 2340",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "model suffix /01–/04 only; colour name missing in CMS text",
+      "missing": "colour name (not in CMS text); SKU; numeric stock qty",
+      "confidence": "medium",
+      "note": "Same model + capacity; /01–/04 (or -01) look like colourways. Colour names are NOT in CMS text — flag for manual colour entry. Included teat flow is a product feature, not the variation axis here.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-4"
+    },
+    {
+      "productFamily": "PP Standard Neck Bottle (SN-101/102/103)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-101) | slug:pp-standard-neck-bottle-sn-101 | model:SN-101 | sku:—",
+      "axisValue": "capacity: 60ml · bundled Slow Flow · age-label 0m",
+      "currentPrice": "Rs 990",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity line (60/150/240ml). Each capacity ships with a matching flow teat — capacity is the primary axis; flow is bundled, not a separate selectable size. Colour SKUs (/01–/04) listed under each capacity family separately.",
+      "slug": "pp-standard-neck-bottle-sn-101"
+    },
+    {
+      "productFamily": "PP Standard Neck Bottle (SN-101/102/103)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-102) | slug:pp-standard-neck-bottle-sn-102 | model:SN-102 | sku:—",
+      "axisValue": "capacity: 150ml · bundled Medium Flow · age-label 3m",
+      "currentPrice": "Rs 1100",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity line (60/150/240ml). Each capacity ships with a matching flow teat — capacity is the primary axis; flow is bundled, not a separate selectable size. Colour SKUs (/01–/04) listed under each capacity family separately.",
+      "slug": "pp-standard-neck-bottle-sn-102"
+    },
+    {
+      "productFamily": "PP Standard Neck Bottle (SN-101/102/103)",
+      "existingProductSku": "PP Standard Neck Bottle (SN-103) | slug:pp-standard-neck-bottle-sn-103 | model:SN-103 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+      "currentPrice": "Rs 1145",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity line (60/150/240ml). Each capacity ships with a matching flow teat — capacity is the primary axis; flow is bundled, not a separate selectable size. Colour SKUs (/01–/04) listed under each capacity family separately.",
+      "slug": "pp-standard-neck-bottle-sn-103"
+    },
+    {
+      "productFamily": "PP Wide Neck Bottle (WN-103/104/105)",
+      "existingProductSku": "PP WIDE NECK BABY BOTTLE (WN-103) | slug:pp-wide-neck-baby-bottle-wn-103-2 | model:WN-103 | sku:—",
+      "axisValue": "capacity: 180ml · bundled Slow Flow · age-label 0m",
+      "currentPrice": "Rs 1715",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity line (180/240/300ml) with bundled flow teat per capacity. Material PP.",
+      "slug": "pp-wide-neck-baby-bottle-wn-103-2"
+    },
+    {
+      "productFamily": "PP Wide Neck Bottle (WN-103/104/105)",
+      "existingProductSku": "PP WIDE NECK BABY BOTTLE (WN-104) | slug:pp-wide-neck-baby-bottle-wn-104-2 | model:WN-104 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Medium Flow · age-label 3m",
+      "currentPrice": "Rs 1820",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity line (180/240/300ml) with bundled flow teat per capacity. Material PP.",
+      "slug": "pp-wide-neck-baby-bottle-wn-104-2"
+    },
+    {
+      "productFamily": "PP Wide Neck Bottle (WN-103/104/105)",
+      "existingProductSku": "PP WIDE NECK BABY BOTTLE (WN-105) | slug:pp-wide-neck-baby-bottle-wn-105-2 | model:WN-105 | sku:—",
+      "axisValue": "capacity: 300ml · bundled Fast Flow · age-label 6m",
+      "currentPrice": "Rs 1925",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity line (180/240/300ml) with bundled flow teat per capacity. Material PP.",
+      "slug": "pp-wide-neck-baby-bottle-wn-105-2"
+    },
+    {
+      "productFamily": "PPSU Wide Neck Bottle (WN-106/107/108)",
+      "existingProductSku": "PPSU WIDE NECK BABY BOTTLE (WN-106) | slug:ppsu-wide-neck-baby-bottle-wn-106 | model:WN-106 | sku:—",
+      "axisValue": "capacity: 180ml · bundled Slow Flow · age-label 0m",
+      "currentPrice": "Rs 2620",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "PPSU capacity line (180/240/300ml) with bundled flow teat per capacity. Separate from PP WN-103–105.",
+      "slug": "ppsu-wide-neck-baby-bottle-wn-106"
+    },
+    {
+      "productFamily": "PPSU Wide Neck Bottle (WN-106/107/108)",
+      "existingProductSku": "PPSU WIDE NECK BABY BOTTLE (WN-107) | slug:ppsu-wide-neck-baby-bottle-wn-107 | model:WN-107 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Medium Flow · age-label 3m",
+      "currentPrice": "Rs 2950",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "PPSU capacity line (180/240/300ml) with bundled flow teat per capacity. Separate from PP WN-103–105.",
+      "slug": "ppsu-wide-neck-baby-bottle-wn-107"
+    },
+    {
+      "productFamily": "PPSU Wide Neck Bottle (WN-106/107/108)",
+      "existingProductSku": "PPSU WIDE NECK BABY BOTTLE (WN-108) | slug:ppsu-wide-neck-baby-bottle-wn-108 | model:WN-108 | sku:—",
+      "axisValue": "capacity: 300ml · bundled Fast Flow · age-label 6m",
+      "currentPrice": "Rs 3080",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "PPSU capacity line (180/240/300ml) with bundled flow teat per capacity. Separate from PP WN-103–105.",
+      "slug": "ppsu-wide-neck-baby-bottle-wn-108"
+    },
+    {
+      "productFamily": "Glass Standard Neck Bottle (SNG-121/122/123)",
+      "existingProductSku": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-121) | slug:ultra-wide-neck-glass-feeding-bottle-wn-121-copy | model:SNG-121 | sku:—",
+      "axisValue": "capacity: 60ml · bundled Medium Flow · age-label 0m ",
+      "currentPrice": "Rs 1150",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Glass capacity line. Confirm each capacity from description; do not infer from age alone.",
+      "slug": "ultra-wide-neck-glass-feeding-bottle-wn-121-copy"
+    },
+    {
+      "productFamily": "Glass Standard Neck Bottle (SNG-121/122/123)",
+      "existingProductSku": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-122) | slug:standered-neck-glass-feeding-bottle-sng-122 | model:SNG-122 | sku:—",
+      "axisValue": "capacity: 120ml · bundled Medium Flow · age-label 3M",
+      "currentPrice": "Rs 1275",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Glass capacity line. Confirm each capacity from description; do not infer from age alone.",
+      "slug": "standered-neck-glass-feeding-bottle-sng-122"
+    },
+    {
+      "productFamily": "Glass Standard Neck Bottle (SNG-121/122/123)",
+      "existingProductSku": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-123) | slug:standered-neck-glass-feeding-bottle-sng-123 | model:SNG-123 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Medium Flow · age-label 6M",
+      "currentPrice": "Rs 1500",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Glass capacity line. Confirm each capacity from description; do not infer from age alone.",
+      "slug": "standered-neck-glass-feeding-bottle-sng-123"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110) | slug:ulrta-wide-neck-feeding-bottle-wn-110 | model:WN-110 | sku:—",
+      "axisValue": "capacity: 60ml · bundled Slow Flow · age-label 0m",
+      "currentPrice": "Rs 1830",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-111) | slug:ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1 | model:WN-111 | sku:—",
+      "axisValue": "capacity: 120ml · bundled Medium Flow · age-label 3m",
+      "currentPrice": "Rs 1945",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-112) | slug:ultra-wide-neck-feeding-bottle-wn-112-120ml-pk1 | model:WN-112 | sku:—",
+      "axisValue": "capacity: 120ml · bundled Medium Flow · age-label 3m",
+      "currentPrice": "Rs 1975",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-112-120ml-pk1"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-113) | slug:ultra-wide-neck-feeding-bottle-wn-113-120ml-pk1 | model:WN-113 | sku:—",
+      "axisValue": "capacity: 120ml · bundled Medium Flow · age-label 3m",
+      "currentPrice": "Rs 1975",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-113-120ml-pk1"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114) | slug:ultra-wide-neck-feeding-bottle-wn-114 | model:WN-114 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+      "currentPrice": "Rs 2120",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-115) | slug:ultra-wide-neck-feeding-bottle-wn-115 | model:WN-115 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+      "currentPrice": "Rs 2185",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-115"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-116) | slug:ultra-wide-neck-feeding-bottle-wn-116 | model:WN-116 | sku:—",
+      "axisValue": "capacity: 240ml · bundled Fast Flow · age-label 6m",
+      "currentPrice": "Rs 2185",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-116"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117) | slug:ultra-wide-neck-feeding-bottle-wn-117 | model:WN-117 | sku:—",
+      "axisValue": "capacity: 330ml · bundled Variable Flow · age-label 9m",
+      "currentPrice": "Rs 2290",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-118) | slug:ultra-wide-neck-feeding-bottle-wn-118 | model:WN-118 | sku:—",
+      "axisValue": "capacity: 330ml · bundled Variable Flow · age-label 9m",
+      "currentPrice": "Rs 2340",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-118"
+    },
+    {
+      "productFamily": "Ultra Wide Neck Feeding Bottle (WN-110…119)",
+      "existingProductSku": "ULTRA WIDE NECK FEEDING BOTTLE (WN-119) | slug:ultra-wide-neck-feeding-bottle-wn-119 | model:WN-119 | sku:—",
+      "axisValue": "capacity: 330ml · bundled Variable Flow · age-label 9m",
+      "currentPrice": "Rs 2340",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "description Bottle Capacity",
+      "missing": "SKU; numeric stock qty",
+      "confidence": "high",
+      "note": "Capacity ladder for ultra-wide bottles. Colour suffixes (/01…) belong in per-model colour families, not here. Prefer one base listing per capacity when applying variations.",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-119"
+    },
+    {
+      "productFamily": "A-215 ORTHODONTIC PASCIFER",
+      "existingProductSku": "A-215 ORTHODONTIC PASCIFER 18-24 M | slug:a-215-orthodontic-pascifer-18-24-m | model:A-215 | sku:—",
+      "axisValue": "age-stage: 18-24 M (not size)",
+      "currentPrice": "Rs 435",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "age token in name only",
+      "missing": "confirm whether age-stage should become a variation axis or stay separate products; SKU; numeric stock qty",
+      "confidence": "low",
+      "note": "Listings differ by baby age label only. Per rules this is NOT clothing size and must not be auto-mapped to sizeVariations without an explicit age-stage axis decision.",
+      "slug": "a-215-orthodontic-pascifer-18-24-m"
+    },
+    {
+      "productFamily": "A-215 ORTHODONTIC PASCIFER",
+      "existingProductSku": "A-215 ORTHODONTIC PASCIFER 6-18 M | slug:a-215-orthodontic-pascifer-6-18-m | model:A-215 | sku:—",
+      "axisValue": "age-stage: 6-18 M (not size)",
+      "currentPrice": "Rs 435",
+      "knownStock": "MISSING qty (status: outofstock)",
+      "source": "age token in name only",
+      "missing": "confirm whether age-stage should become a variation axis or stay separate products; SKU; numeric stock qty",
+      "confidence": "low",
+      "note": "Listings differ by baby age label only. Per rules this is NOT clothing size and must not be auto-mapped to sizeVariations without an explicit age-stage axis decision.",
+      "slug": "a-215-orthodontic-pascifer-6-18-m"
+    },
+    {
+      "productFamily": "Pink Baby Milk Powder Box PP (A-201)",
+      "existingProductSku": "PINK BABY MILK POWDER BOX PP (A-201-01) | slug:pink-baby-milk-powder-box-pp-2 | model:A-201-01 | sku:—",
+      "axisValue": "colour: UNKNOWN (A-201-01)",
+      "currentPrice": "Rs 995",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "adjacent model codes A-201-01 / A-201-02",
+      "missing": "colour name; confirm same product family; SKU; numeric stock qty",
+      "confidence": "low",
+      "note": "Possible colour / pack variants of milk powder box. Colour not verified in description.",
+      "slug": "pink-baby-milk-powder-box-pp-2"
+    },
+    {
+      "productFamily": "Pink Baby Milk Powder Box PP (A-201)",
+      "existingProductSku": "PINK BABY MILK POWDER BOX PP (A-201-02) | slug:pink-baby-milk-powder-box-pp | model:A-201-02 | sku:—",
+      "axisValue": "colour: UNKNOWN (A-201-02)",
+      "currentPrice": "Rs 995",
+      "knownStock": "MISSING qty (status: instock)",
+      "source": "adjacent model codes A-201-01 / A-201-02",
+      "missing": "colour name; confirm same product family; SKU; numeric stock qty",
+      "confidence": "low",
+      "note": "Possible colour / pack variants of milk powder box. Colour not verified in description.",
+      "slug": "pink-baby-milk-powder-box-pp"
+    }
+  ],
+  "uncovered": [
+    {
+      "slug": "a-201-milk-dispancer",
+      "name": "A-201 MILK DISPANCER",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: outofstock)"
+    },
+    {
+      "slug": "a-203-scilicon-breast-shield-pk-2",
+      "name": "A-203 SCILICON BREAST SHIELD PK-2",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: outofstock)"
+    },
+    {
+      "slug": "a-214-pascifer-0-6-m",
+      "name": "A-214 ORTHODONTIC PASCIFER 0-6 M",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: outofstock)"
+    },
+    {
+      "slug": "a-31-small-size-0-3-m",
+      "name": "A-31 SMALL FLOW 0-3 M",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: outofstock)"
+    },
+    {
+      "slug": "baby-friut-feeder",
+      "name": "BABY FRIUT FEEDER (FF-205)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-fruit-feeder-l",
+      "name": "BABY FRUIT FEEDER (L) (FF-207)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-fruit-feeder-m",
+      "name": "BABY FRUIT FEEDER (M) (FF-206)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-214",
+      "name": "BABY ORTHODONTIC PACIFER (A-214)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-215",
+      "name": "BABY ORTHODONTIC PACIFER (A-215)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-216",
+      "name": "BABY ORTHODONTIC PACIFER (A-216)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-234",
+      "name": "BABY ORTHODONTIC PACIFER (A-234)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-234-01",
+      "name": "BABY ORTHODONTIC PACIFER (A-234/01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-235",
+      "name": "BABY ORTHODONTIC PACIFER (A-235)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-235-01",
+      "name": "BABY ORTHODONTIC PACIFER (A-235/01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-236",
+      "name": "BABY ORTHODONTIC PACIFER (A-236)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-orthodontic-pacifer-a-236-01",
+      "name": "BABY ORTHODONTIC PACIFER (A-236/01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-semi-orthodontic-pacifer-a-231",
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-231)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-semi-orthodontic-pacifer-a-231-01",
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-231/01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-semi-orthodontic-pacifer-a-232",
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-232)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-semi-orthodontic-pacifer-a-232-01-copy",
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-232/01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-semi-orthodontic-pacifer-a-233",
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-233)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "baby-semi-orthodontic-pacifer-a-233-01",
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-233/01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "breast-pump-with-bottle",
+      "name": "BREAST PUMP WITH BOTTLE (A-204)",
+      "capacityMl": 240,
+      "flow": "Medium Flow",
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "breast-shield",
+      "name": "BREAST SHIELD (A-203)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "easy-comfort-disposable-breast-pads-pk24-2",
+      "name": "EASY COMFORT DISPOSABLE BREAST PADS PK24 (A-205)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "fruit-feeder-large",
+      "name": "FRUIT FEEDER LARGE (FF-210)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "fruit-feeder-medium-2",
+      "name": "FRUIT FEEDER MEDIUM (FF-209)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "fruit-feeder-small",
+      "name": "FRUIT FEEDER SMALL (FF-208)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "pink-baby-milk-powder-container-pp-2",
+      "name": "PINK BABY MILK POWDER CONTAINER PP (A-202-01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "pink-baby-milk-powder-container-pp",
+      "name": "PINK BABY MILK POWDER CONTAINER PP (A-202-02)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "silicon-spoon-feeder",
+      "name": "SILICON SPOON FEEDER (A-202-02)",
+      "capacityMl": 90,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "silicon-spoon-feeder-3",
+      "name": "SILICON SPOON FEEDER (A-206-02)",
+      "capacityMl": 90,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "silicon-spoon-feeder-2",
+      "name": "SILICON SPOON FEEDER (A-206-03)",
+      "capacityMl": 90,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "silicone-spoon-pk1-2",
+      "name": "SILICONE SPOON PK1 (A-221-01)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "silicone-spoon-pk1",
+      "name": "SILICONE SPOON PK1 (A-221-02)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "spoon-with-fork",
+      "name": "SPOON WITH FORK (A-222)",
+      "capacityMl": null,
+      "flow": null,
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "ultra-wide-neck-glass-feeding-bottle-2",
+      "name": "ULTRA WIDE NECK GLASS FEEDING BOTTLE (WN-121)",
+      "capacityMl": 120,
+      "flow": "Medium Flow",
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    },
+    {
+      "slug": "ultra-wide-neck-glass-feeding-bottle",
+      "name": "ULTRA WIDE NECK GLASS FEEDING BOTTLE (WN-122)",
+      "capacityMl": 240,
+      "flow": "Fast Flow",
+      "colour": null,
+      "stock": "MISSING qty (status: instock)"
+    }
+  ]
+}

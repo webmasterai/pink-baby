@@ -11,6 +11,13 @@ import {
   searchCatalogProducts,
   type CatalogProduct,
 } from "@/content/catalog";
+import {
+  resolveProductAgeSuitability,
+  type AgeSuitability,
+} from "@/lib/baby-age";
+import type { LinkedOptionGroup } from "@/lib/commerce/linked-options";
+import type { SizeVariation } from "@/lib/commerce/size-variations";
+import { toSafePlainText } from "@/lib/sanitize-html";
 
 export type Product = {
   id: string;
@@ -23,6 +30,14 @@ export type Product = {
   images: { src: string; alt: string }[];
   shortDescription: string;
   description: string;
+  /** Optional CMS-authored highlights; otherwise derived from description. */
+  highlights?: string[];
+  /** Verified age suitability (CMS fields or extracted manufacturer markings). */
+  ageSuitability: AgeSuitability;
+  ageMinMonths?: number | null;
+  ageMaxMonths?: number | null;
+  ageAllAges?: boolean;
+  ageReviewed?: boolean;
   featured: boolean;
   available: boolean;
   sku: string | null;
@@ -30,10 +45,44 @@ export type Product = {
   pricing: CatalogProduct["pricing"];
   attributes: CatalogProduct["attributes"];
   stockStatus: string;
+  /** Empty = simple product. Catalog snapshot always empty until CMS edits. */
+  sizeVariations: SizeVariation[];
+  /** Cross-product capacity/colour/flow links to sibling product URLs. */
+  linkedOptionGroups?: LinkedOptionGroup[];
+  /**
+   * When false/omitted, colour linked options are CMS-only and must not appear
+   * on PDP, Quick View, or cards.
+   */
+  colourVariationsEnabled?: boolean;
+  /** Explicit PDP related IDs (CMS). Empty when unset — not category-inferred. */
+  relatedProductIds?: string[];
+  /** Explicit cart upsell alternatives (CMS). Empty when unset. */
+  upsellProductIds?: string[];
+  /** Explicit cart cross-sell complements (CMS). Empty when unset. */
+  crossSellProductIds?: string[];
+  /** Simple-product tracked stock; null = untracked. */
+  stockQuantity?: number | null;
+  /** Explicit CMS New Arrivals flag (never inferred from updatedAt). */
+  isNewArrival?: boolean;
+  /** Arrival calendar date YYYY-MM-DD (store timezone). */
+  arrivalDate?: string | null;
+  /**
+   * First publication timestamp (ISO). Stable across edits/unpublish/republish.
+   * Catalog fallback uses importedAt.
+   */
+  firstPublishedAt?: string | null;
+  /** Optional sale schedule (YYYY-MM-DD or ISO); storefront resolves without mutating. */
+  saleStartsAt?: string | null;
+  saleEndsAt?: string | null;
   importedAt: string;
 };
 
 function toProduct(p: CatalogProduct): Product {
+  const ageSuitability = resolveProductAgeSuitability({
+    name: p.name,
+    shortDescription: p.shortDescription,
+    description: p.description,
+  });
   return {
     id: p.id,
     slug: p.slug,
@@ -43,8 +92,12 @@ function toProduct(p: CatalogProduct): Product {
     image: p.image,
     imageAlt: p.imageAlt,
     images: p.images.map((i) => ({ src: i.src, alt: i.alt })),
-    shortDescription: p.shortDescription,
-    description: p.description || p.shortDescription,
+    shortDescription: toSafePlainText(p.shortDescription || "", 2_000),
+    description: toSafePlainText(
+      p.description || p.shortDescription || "",
+      20_000,
+    ),
+    ageSuitability,
     featured: p.featured,
     available: p.available,
     sku: p.sku,
@@ -52,6 +105,16 @@ function toProduct(p: CatalogProduct): Product {
     pricing: p.pricing,
     attributes: p.attributes,
     stockStatus: p.stockStatus,
+    sizeVariations: [],
+    linkedOptionGroups: [],
+    colourVariationsEnabled: false,
+    relatedProductIds: [],
+    upsellProductIds: [],
+    crossSellProductIds: [],
+    stockQuantity: null,
+    isNewArrival: false,
+    arrivalDate: null,
+    firstPublishedAt: p.importedAt || null,
     importedAt: p.importedAt,
   };
 }

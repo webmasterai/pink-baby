@@ -9,6 +9,11 @@ import {
   type CartLineInput,
   type PricedLine,
 } from "@/lib/commerce/pricing";
+import { deductStockForOrder } from "@/lib/commerce/inventory";
+import {
+  parseBuyerBabyAgeJson,
+  serializeBuyerBabyAge,
+} from "@/lib/cart-buyer-age";
 
 export type ShippingAddressInput = {
   fullName: string;
@@ -65,38 +70,12 @@ export function createOrder(input: CreateOrderInput): OrderRecord {
     throw new OrderError("Selected payment method is not available.", 400);
   }
 
-  const db = getDb();
-
-  const existing = db
-    .prepare(`SELECT id, reference FROM orders WHERE idempotency_key = ?`)
-    .get(input.idempotencyKey) as { id: string; reference: string } | undefined;
-  if (existing) {
-    return getOrderByReference(existing.reference)!;
-  }
-
-  const priced = validateCartLines(input.lines);
-  if (!priced.ok) {
-    throw new OrderError(priced.errors.join(" ") || "Cart validation failed.", 400);
-  }
-
   const shippingConfigured = getConfiguredShippingPkr();
   const shippingPkr = shippingConfigured ?? 0;
   const shippingNote =
     shippingConfigured == null
       ? "Shipping amount to be confirmed by Pink Baby before dispatch."
       : null;
-
-  const totalPkr = priced.subtotalPkr + shippingPkr;
-  const id = newId("ord");
-  const reference = makeReference();
-  const trackingToken = randomBytes(24).toString("base64url");
-  const now = nowIso();
-  const paymentStatus =
-    input.paymentMethod === "order_request" || input.paymentMethod === "cod"
-      ? "unpaid"
-      : input.paymentMethod === "card_test"
-        ? "pending_provider"
-        : "awaiting_transfer";
 
   const notes = [input.notes?.trim() || null, shippingNote].filter(Boolean).join("\n") || null;
 
@@ -111,23 +90,46 @@ export function createOrder(input: CreateOrderInput): OrderRecord {
     postalCode: input.shipping.postalCode || "",
   };
 
-  const insertOrder = db.prepare(`
-    INSERT INTO orders (
-      id, reference, user_id, status, payment_method, payment_status, currency,
-      subtotal_pkr, shipping_pkr, total_pkr, customer_name, customer_email, customer_phone,
-      shipping_json, notes, idempotency_key, tracking_token_hash, created_at, updated_at
-    ) VALUES (?, ?, ?, ?, ?, ?, 'PKR', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+  /**
+   * All of: idempotency lookup, stock re-check, conditional stock decrement,
+   * order insert, and deduction ledger — inside one BEGIN IMMEDIATE transaction.
+   * Retries with the same idempotency key return the existing order without
+   * deducting stock again.
+   */
+  return withTransaction(() => {
+    const db = getDb();
 
-  const insertItem = db.prepare(`
-    INSERT INTO order_items (
-      id, order_id, product_id, product_slug, product_name, sku, variant_label,
-      unit_price_pkr, quantity, line_total_pkr
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-  `);
+    const existing = db
+      .prepare(`SELECT id, reference FROM orders WHERE idempotency_key = ?`)
+      .get(input.idempotencyKey) as { id: string; reference: string } | undefined;
+    if (existing) {
+      return getOrderByReference(existing.reference)!;
+    }
 
-  withTransaction(() => {
-    insertOrder.run(
+    const priced = validateCartLines(input.lines);
+    if (!priced.ok) {
+      throw new OrderError(priced.errors.join(" ") || "Cart validation failed.", 400);
+    }
+
+    const totalPkr = priced.subtotalPkr + shippingPkr;
+    const id = newId("ord");
+    const reference = makeReference();
+    const trackingToken = randomBytes(24).toString("base64url");
+    const now = nowIso();
+    const paymentStatus =
+      input.paymentMethod === "order_request" || input.paymentMethod === "cod"
+        ? "unpaid"
+        : input.paymentMethod === "card_test"
+          ? "pending_provider"
+          : "awaiting_transfer";
+
+    db.prepare(`
+      INSERT INTO orders (
+        id, reference, user_id, status, payment_method, payment_status, currency,
+        subtotal_pkr, shipping_pkr, total_pkr, customer_name, customer_email, customer_phone,
+        shipping_json, notes, idempotency_key, tracking_token_hash, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, 'PKR', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `).run(
       id,
       reference,
       input.userId ?? null,
@@ -148,6 +150,14 @@ export function createOrder(input: CreateOrderInput): OrderRecord {
       now,
     );
 
+    const insertItem = db.prepare(`
+      INSERT INTO order_items (
+        id, order_id, product_id, product_slug, product_name, sku, variant_label,
+        buyer_baby_age_json, unit_price_pkr, quantity, line_total_pkr,
+        discount_rule_id, discount_badge
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `);
+
     for (const line of priced.lines) {
       insertItem.run(
         newId("oi"),
@@ -157,31 +167,48 @@ export function createOrder(input: CreateOrderInput): OrderRecord {
         line.productName,
         line.sku,
         line.variantLabel,
+        line.buyerBabyAge ? serializeBuyerBabyAge(line.buyerBabyAge) : null,
         line.unitPricePkr,
         line.quantity,
         line.lineTotalPkr,
+        line.discountRuleId ?? null,
+        line.discountBadge ?? null,
       );
     }
-  });
 
-  return {
-    id,
-    reference,
-    status: "pending_confirmation",
-    paymentMethod: input.paymentMethod,
-    paymentStatus,
-    subtotalPkr: priced.subtotalPkr,
-    shippingPkr,
-    totalPkr,
-    customerName: input.shipping.fullName,
-    customerEmail: input.shipping.email.toLowerCase(),
-    customerPhone: input.shipping.phone,
-    shippingJson: JSON.stringify(shippingPayload),
-    notes,
-    createdAt: now,
-    trackingToken,
-    items: priced.lines,
-  };
+    // After order row exists (FK). Failure rolls back the whole transaction.
+    const deduct = deductStockForOrder(
+      id,
+      priced.lines.map((line) => ({
+        productId: line.productId,
+        variantKey: line.variantKey,
+        quantity: line.quantity,
+        productName: line.productName,
+      })),
+    );
+    if (!deduct.ok) {
+      throw new OrderError(deduct.error, 409);
+    }
+
+    return {
+      id,
+      reference,
+      status: "pending_confirmation",
+      paymentMethod: input.paymentMethod,
+      paymentStatus,
+      subtotalPkr: priced.subtotalPkr,
+      shippingPkr,
+      totalPkr,
+      customerName: input.shipping.fullName,
+      customerEmail: input.shipping.email.toLowerCase(),
+      customerPhone: input.shipping.phone,
+      shippingJson: JSON.stringify(shippingPayload),
+      notes,
+      createdAt: now,
+      trackingToken,
+      items: priced.lines,
+    };
+  });
 }
 
 export function getOrderByReference(reference: string): OrderRecord | null {
@@ -217,6 +244,9 @@ export function getOrderByReference(reference: string): OrderRecord | null {
       sku: (i.sku as string) || null,
       variantKey: "",
       variantLabel: (i.variant_label as string) || null,
+      buyerBabyAge: parseBuyerBabyAgeJson(
+        (i.buyer_baby_age_json as string | null | undefined) || null,
+      ),
       quantity: i.quantity as number,
       unitPricePkr: i.unit_price_pkr as number,
       lineTotalPkr: i.line_total_pkr as number,

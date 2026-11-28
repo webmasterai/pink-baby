@@ -1,14 +1,25 @@
 import { siteConfig } from "@/content/site";
+import {
+  DEFAULT_HEADER_CHROME_BACKGROUND,
+  normalizeHeaderChromeBackground,
+} from "@/lib/cms/header-chrome";
 import { normalizeHomePayload } from "@/lib/cms/home-normalize";
 import { getPublishedPayload, getEditablePayload } from "@/lib/cms/documents";
 import { ensureCmsReady } from "@/lib/cms/runtime";
 import type {
   FooterCmsPayload,
+  HeaderCmsPayload,
   HomeCmsPayload,
   NavCmsPayload,
   PageCmsPayload,
   SiteCmsPayload,
 } from "@/lib/cms/types";
+
+export type { HeaderCmsPayload };
+export {
+  DEFAULT_HEADER_CHROME_BACKGROUND,
+  normalizeHeaderChromeBackground,
+} from "@/lib/cms/header-chrome";
 
 function isStaticBuild() {
   return process.env.NEXT_PHASE === "phase-production-build";
@@ -89,33 +100,75 @@ export function getNavContent(opts?: { preview?: boolean }): NavCmsPayload | nul
   }
 }
 
+function normalizeFooterPayload(
+  raw: FooterCmsPayload | null,
+): FooterCmsPayload | null {
+  if (!raw) return null;
+  return {
+    ...raw,
+    blurb: String(raw.blurb || ""),
+    showContact: raw.showContact !== false,
+    showSocial: raw.showSocial !== false,
+    copyrightText: String(raw.copyrightText || ""),
+    columns: (raw.columns || []).map((col) => ({
+      title: String(col.title || ""),
+      visible: col.visible !== false,
+      links: (col.links || []).map((link) => ({
+        label: String(link.label || ""),
+        href: String(link.href || "/"),
+        visible: link.visible !== false,
+      })),
+    })),
+  };
+}
+
 export function getFooterContent(opts?: { preview?: boolean }): FooterCmsPayload | null {
   if (isStaticBuild() && !opts?.preview) return null;
   ready();
   try {
-    return opts?.preview
+    const payload = opts?.preview
       ? getEditablePayload<FooterCmsPayload>("footer")
       : getPublishedPayload<FooterCmsPayload>("footer");
+    return normalizeFooterPayload(payload);
   } catch {
     return null;
   }
 }
 
-export type HeaderCmsPayload = {
-  announcement: string;
-  announcementVisible: boolean;
-  showSearch: boolean;
-  showWishlist: boolean;
-  showAccount: boolean;
-};
+function clampLogoHeight(value: unknown): number | undefined {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return undefined;
+  return Math.min(64, Math.max(32, Math.round(n)));
+}
+
+function normalizeHeaderPayload(
+  raw: HeaderCmsPayload | null,
+): HeaderCmsPayload | null {
+  if (!raw) return null;
+  return {
+    ...raw,
+    salesNotificationsEnabled: raw.salesNotificationsEnabled !== false,
+    logoMaxHeightPx: clampLogoHeight(raw.logoMaxHeightPx) ?? 48,
+    chromeBackground: normalizeHeaderChromeBackground(raw.chromeBackground),
+    searchPlaceholder:
+      String(raw.searchPlaceholder || "").trim() || "Search by name or SKU",
+    accountLabel: String(raw.accountLabel || "").trim() || "Account",
+    wishlistLabel: String(raw.wishlistLabel || "").trim() || "Wishlist",
+    cartLabel: String(raw.cartLabel || "").trim() || "",
+    saleBadgeLabel: String(raw.saleBadgeLabel || "").trim() || "HOT",
+    saleBadgeVisible: raw.saleBadgeVisible !== false,
+    saleHref: String(raw.saleHref || "").trim() || "/sale",
+  };
+}
 
 export function getHeaderContent(opts?: { preview?: boolean }): HeaderCmsPayload | null {
   if (isStaticBuild() && !opts?.preview) return null;
   ready();
   try {
-    return opts?.preview
+    const payload = opts?.preview
       ? getEditablePayload<HeaderCmsPayload>("header")
       : getPublishedPayload<HeaderCmsPayload>("header");
+    return normalizeHeaderPayload(payload);
   } catch {
     return null;
   }

@@ -13,6 +13,14 @@ export default function AdminOrdersPage() {
     customerPhone: o.customerPhone,
     createdAt: o.createdAt,
     itemCount: o.items.length,
+    items: o.items.map((item) => ({
+      productName: item.productName,
+      sku: item.sku,
+      variantLabel: item.variantLabel,
+      buyerBabyAge: item.buyerBabyAge,
+      quantity: item.quantity,
+      lineTotalPkr: item.lineTotalPkr,
+    })),
   }));
 
   return (

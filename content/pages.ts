@@ -26,6 +26,8 @@ export const homeCopy = {
   categoriesHeading: "Made for every little moment",
   categoriesSub:
     "Explore feeding and care essentials chosen for everyday life with baby.",
+  newArrivalsHeading: "Hot Picks",
+  newArrivalsSub: "The latest published finds for you and your baby.",
   featuredHeading: "Everyday favourites",
   featuredSub: "A few of our most-loved essentials to get you started.",
   promo: {

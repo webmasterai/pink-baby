@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy",
     "/terms",
     "/sale",
+    "/new-arrivals",
     "/account",
     "/checkout",
     "/order-tracking",

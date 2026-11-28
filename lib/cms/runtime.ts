@@ -1,3 +1,4 @@
+import { ensureDocument } from "@/lib/cms/documents";
 import { ensureCmsSeeded, isCmsBootstrapped } from "@/lib/cms/seed";
 import { getDb } from "@/lib/db";
 
@@ -19,6 +20,14 @@ export function ensureCmsReady() {
 
   if (allowBootstrap) {
     ensureCmsSeeded();
+  }
+
+  // Insert-if-missing docs introduced after initial bootstrap.
+  try {
+    ensureDocument("promo_campaigns", "Promotional popups", { campaigns: [] });
+    ensureDocument("discount_rules", "Discount rules", { rules: [] });
+  } catch {
+    // DB unavailable during some build workers
   }
 
   ready = true;

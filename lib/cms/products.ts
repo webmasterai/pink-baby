@@ -2,6 +2,23 @@ import { getDb, newId, nowIso, withTransaction } from "@/lib/db";
 import { writeAudit } from "@/lib/cms/audit";
 import type { ProductRecord } from "@/lib/cms/types";
 import type { Product } from "@/content/products-client";
+import { resolveProductAgeSuitability } from "@/lib/baby-age";
+import {
+  normalizeColourVariationsEnabled,
+  normalizeLinkedOptionGroups,
+} from "@/lib/commerce/linked-options";
+import { toSafePlainText } from "@/lib/sanitize-html";
+import {
+  assertUniqueVariationSkus,
+  availableFromSizeVariations,
+  minVariationPrice,
+  normalizeSizeVariations,
+  parseOptionalStockQuantity,
+  productHasSizeVariations,
+  stockStatusFromSizeVariations,
+  type SizeVariation,
+} from "@/lib/commerce/size-variations";
+import { syncProductVariations } from "@/lib/commerce/inventory";
 
 type ProductRow = {
   id: string;
@@ -13,6 +30,7 @@ type ProductRow = {
   featured: number;
   primary_category_slug: string | null;
   payload_json: string;
+  stock_quantity: number | null;
   stock_version: number;
   created_at: string;
   updated_at: string;
@@ -45,6 +63,15 @@ function rowToRecord(row: ProductRow): ProductRecord {
     categorySlugs: payload.categorySlugs || [],
     shortDescription: payload.shortDescription || "",
     description: payload.description || "",
+    highlights: Array.isArray(payload.highlights)
+      ? payload.highlights.filter((h): h is string => typeof h === "string")
+      : [],
+    ageMinMonths:
+      typeof payload.ageMinMonths === "number" ? payload.ageMinMonths : null,
+    ageMaxMonths:
+      typeof payload.ageMaxMonths === "number" ? payload.ageMaxMonths : null,
+    ageAllAges: Boolean(payload.ageAllAges),
+    ageReviewed: Boolean(payload.ageReviewed),
     image: payload.image || "",
     imageAlt: payload.imageAlt || "",
     images: payload.images || [],
@@ -53,9 +80,40 @@ function rowToRecord(row: ProductRow): ProductRecord {
     stockStatus: payload.stockStatus || (row.available ? "instock" : "outofstock"),
     sourceUrl: payload.sourceUrl || "",
     seo: payload.seo || { title: row.name, description: "", ogImage: "" },
-    relatedProductIds: payload.relatedProductIds || [],
+    relatedProductIds: normalizeProductIdList(payload.relatedProductIds),
+    upsellProductIds: normalizeProductIdList(
+      (payload as { upsellProductIds?: unknown }).upsellProductIds,
+    ),
+    crossSellProductIds: normalizeProductIdList(
+      (payload as { crossSellProductIds?: unknown }).crossSellProductIds,
+    ),
     saleStartsAt: payload.saleStartsAt ?? null,
     saleEndsAt: payload.saleEndsAt ?? null,
+    isNewArrival: Boolean(payload.isNewArrival),
+    arrivalDate:
+      typeof payload.arrivalDate === "string" && payload.arrivalDate.trim()
+        ? payload.arrivalDate.trim().slice(0, 10)
+        : null,
+    firstPublishedAt:
+      typeof payload.firstPublishedAt === "string" &&
+      payload.firstPublishedAt.trim()
+        ? payload.firstPublishedAt.trim()
+        : null,
+    sizeVariations: normalizeSizeVariations(
+      (payload as { sizeVariations?: unknown }).sizeVariations,
+    ),
+    linkedOptionGroups: normalizeLinkedOptionGroups(
+      (payload as { linkedOptionGroups?: unknown }).linkedOptionGroups,
+    ),
+    colourVariationsEnabled: normalizeColourVariationsEnabled(
+      (payload as { colourVariationsEnabled?: unknown }).colourVariationsEnabled,
+    ),
+    stockQuantity:
+      row.stock_quantity != null && row.stock_quantity !== undefined
+        ? row.stock_quantity
+        : parseOptionalStockQuantity(
+            (payload as { stockQuantity?: unknown }).stockQuantity,
+          ),
     stockVersion: row.stock_version,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
@@ -63,6 +121,47 @@ function rowToRecord(row: ProductRow): ProductRecord {
 }
 
 export function toStorefrontProduct(r: ProductRecord): Product {
+  const sizeVariations = r.sizeVariations || [];
+  const hasSizes = productHasSizeVariations(sizeVariations);
+  const available = hasSizes
+    ? availableFromSizeVariations(sizeVariations)
+    : r.stockQuantity != null
+      ? r.available && r.stockQuantity > 0
+      : r.available;
+  const stockStatus = hasSizes
+    ? stockStatusFromSizeVariations(sizeVariations)
+    : available
+      ? "instock"
+      : "outofstock";
+  const minPrice = hasSizes ? minVariationPrice(sizeVariations) : null;
+  let pricing = r.pricing;
+  if (hasSizes && minPrice != null) {
+    const discounted = sizeVariations.filter(
+      (v) =>
+        v.compareAtPrice != null &&
+        Number.isFinite(v.compareAtPrice) &&
+        v.compareAtPrice > v.price,
+    );
+    if (discounted.length > 0) {
+      const cheapest = [...discounted].sort((a, b) => a.price - b.price)[0]!;
+      pricing = {
+        currency: r.pricing?.currency || "PKR",
+        price: cheapest.price,
+        regularPrice: cheapest.compareAtPrice ?? cheapest.price,
+        salePrice: cheapest.price,
+        onSale: true,
+      };
+    } else {
+      pricing = {
+        currency: r.pricing?.currency || "PKR",
+        price: minPrice,
+        regularPrice: minPrice,
+        salePrice: null,
+        onSale: false,
+      };
+    }
+  }
+
   return {
     id: r.id,
     slug: r.slug,
@@ -72,17 +171,83 @@ export function toStorefrontProduct(r: ProductRecord): Product {
     image: r.image,
     imageAlt: r.imageAlt,
     images: r.images,
-    shortDescription: r.shortDescription,
-    description: r.description || r.shortDescription,
+    shortDescription: toSafePlainText(r.shortDescription || "", 2_000),
+    description: toSafePlainText(
+      r.description || r.shortDescription || "",
+      20_000,
+    ),
+    highlights: r.highlights || [],
+    ageMinMonths: r.ageMinMonths,
+    ageMaxMonths: r.ageMaxMonths,
+    ageAllAges: r.ageAllAges,
+    ageReviewed: r.ageReviewed,
+    ageSuitability: resolveProductAgeSuitability({
+      name: r.name,
+      shortDescription: r.shortDescription,
+      description: r.description,
+      ageAllAges: r.ageAllAges,
+      ageMinMonths: r.ageMinMonths,
+      ageMaxMonths: r.ageMaxMonths,
+      ageReviewed: r.ageReviewed,
+    }),
     featured: r.featured,
-    available: r.available,
+    available,
     sku: r.sku,
     sourceUrl: r.sourceUrl,
-    pricing: r.pricing,
+    pricing,
     attributes: r.attributes,
-    stockStatus: r.stockStatus,
+    stockStatus,
+    sizeVariations,
+    linkedOptionGroups: r.linkedOptionGroups || [],
+    colourVariationsEnabled: Boolean(r.colourVariationsEnabled),
+    relatedProductIds: r.relatedProductIds || [],
+    upsellProductIds: r.upsellProductIds || [],
+    crossSellProductIds: r.crossSellProductIds || [],
+    stockQuantity: hasSizes ? null : r.stockQuantity,
+    isNewArrival: Boolean(r.isNewArrival),
+    arrivalDate: r.arrivalDate ?? null,
+    firstPublishedAt: r.firstPublishedAt ?? null,
+    saleStartsAt: r.saleStartsAt ?? null,
+    saleEndsAt: r.saleEndsAt ?? null,
     importedAt: r.createdAt,
   };
+}
+
+/** Ordered unique product IDs for CMS relation fields (never invents links). */
+export function normalizeProductIdList(input: unknown): string[] {
+  if (!Array.isArray(input)) return [];
+  const out: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of input) {
+    const id = String(raw || "").trim();
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}
+
+/**
+ * firstPublishedAt is set once on first publish and never cleared or refreshed.
+ * Callers may supply an explicit value only when the stamp is still null
+ * (seed / migration backfill). Client patches cannot overwrite an existing stamp.
+ */
+export function resolveFirstPublishedAt(input: {
+  existing: { firstPublishedAt: string | null; status: string } | null;
+  nextStatus: ProductRecord["status"];
+  patchValue?: string | null;
+  now?: string;
+}): string | null {
+  const current = input.existing?.firstPublishedAt ?? null;
+  if (current) return current;
+  if (typeof input.patchValue === "string" && input.patchValue.trim()) {
+    return input.patchValue.trim();
+  }
+  const wasPublished = input.existing?.status === "published";
+  if (input.nextStatus === "published" && !wasPublished) {
+    return input.now ?? nowIso();
+  }
+  return null;
 }
 
 export function listCmsProducts(opts?: {
@@ -137,23 +302,66 @@ export function listPublishedProducts(): ProductRecord[] {
   ).map(rowToRecord);
 }
 
+function resolveSizeVariations(
+  input: Partial<ProductRecord>,
+  existing?: SizeVariation[],
+): SizeVariation[] {
+  if (input.sizeVariations !== undefined) {
+    return normalizeSizeVariations(input.sizeVariations);
+  }
+  return existing ? normalizeSizeVariations(existing) : [];
+}
+
 function payloadFromRecord(r: Partial<ProductRecord> & Pick<ProductRecord, "name">) {
+  const sizeVariations = normalizeSizeVariations(r.sizeVariations);
+  const hasSizes = productHasSizeVariations(sizeVariations);
+  const stockQuantity = hasSizes
+    ? null
+    : parseOptionalStockQuantity(r.stockQuantity);
+  let available = r.available !== false;
+  let stockStatus =
+    r.stockStatus || (available ? "instock" : "outofstock");
+  if (hasSizes) {
+    available = availableFromSizeVariations(sizeVariations);
+    stockStatus = stockStatusFromSizeVariations(sizeVariations);
+  } else if (stockQuantity != null) {
+    available = available && stockQuantity > 0;
+    stockStatus = available ? "instock" : "outofstock";
+  }
   return {
     categorySlugs: r.categorySlugs || [],
     shortDescription: r.shortDescription || "",
     description: r.description || "",
+    highlights: Array.isArray(r.highlights)
+      ? r.highlights.map((h) => String(h).trim()).filter(Boolean)
+      : [],
+    ageMinMonths: r.ageMinMonths ?? null,
+    ageMaxMonths: r.ageMaxMonths ?? null,
+    ageAllAges: Boolean(r.ageAllAges),
+    ageReviewed: Boolean(r.ageReviewed),
     image: r.image || "",
     imageAlt: r.imageAlt || "",
     images: r.images || [],
     pricing: r.pricing ?? null,
     attributes: r.attributes || [],
-    stockStatus:
-      r.stockStatus || (r.available === false ? "outofstock" : "instock"),
+    stockStatus,
+    sizeVariations,
+    linkedOptionGroups: normalizeLinkedOptionGroups(r.linkedOptionGroups),
+    colourVariationsEnabled: normalizeColourVariationsEnabled(
+      r.colourVariationsEnabled,
+    ),
+    stockQuantity,
     sourceUrl: r.sourceUrl || "",
     seo: r.seo || { title: r.name, description: "", ogImage: "" },
-    relatedProductIds: r.relatedProductIds || [],
+    relatedProductIds: normalizeProductIdList(r.relatedProductIds),
+    upsellProductIds: normalizeProductIdList(r.upsellProductIds),
+    crossSellProductIds: normalizeProductIdList(r.crossSellProductIds),
     saleStartsAt: r.saleStartsAt ?? null,
     saleEndsAt: r.saleEndsAt ?? null,
+    isNewArrival: Boolean(r.isNewArrival),
+    arrivalDate: r.arrivalDate ?? null,
+    firstPublishedAt: r.firstPublishedAt ?? null,
+    _derivedAvailable: available,
   };
 }
 
@@ -179,10 +387,12 @@ export function createCmsProduct(
   input: Partial<ProductRecord> & { name: string; slug: string },
   actorId: string,
 ) {
+  const sizeVariations = resolveSizeVariations(input);
   assertUniqueProduct(input.slug, input.sku ?? null);
+  assertUniqueVariationSkus(sizeVariations, input.sku ?? null);
   const id = input.id || newId("prod");
   const at = nowIso();
-  const record: ProductRecord = {
+  const draft: ProductRecord = {
     id,
     slug: input.slug,
     sku: input.sku ?? null,
@@ -191,10 +401,14 @@ export function createCmsProduct(
     available: input.available ?? true,
     featured: input.featured ?? false,
     primaryCategorySlug: input.primaryCategorySlug ?? null,
-    ...payloadFromRecord(input),
     categorySlugs: input.categorySlugs || [],
     shortDescription: input.shortDescription || "",
     description: input.description || "",
+    highlights: input.highlights || [],
+    ageMinMonths: input.ageMinMonths ?? null,
+    ageMaxMonths: input.ageMaxMonths ?? null,
+    ageAllAges: input.ageAllAges ?? false,
+    ageReviewed: input.ageReviewed ?? false,
     image: input.image || "",
     imageAlt: input.imageAlt || "",
     images: input.images || [],
@@ -203,33 +417,57 @@ export function createCmsProduct(
     stockStatus: input.stockStatus || "instock",
     sourceUrl: input.sourceUrl || "",
     seo: input.seo || { title: input.name, description: "", ogImage: "" },
-    relatedProductIds: input.relatedProductIds || [],
+    relatedProductIds: normalizeProductIdList(input.relatedProductIds),
+    upsellProductIds: normalizeProductIdList(input.upsellProductIds),
+    crossSellProductIds: normalizeProductIdList(input.crossSellProductIds),
     saleStartsAt: input.saleStartsAt ?? null,
     saleEndsAt: input.saleEndsAt ?? null,
+    isNewArrival: input.isNewArrival ?? false,
+    arrivalDate: input.arrivalDate ?? null,
+    firstPublishedAt: null,
+    sizeVariations,
+    linkedOptionGroups: normalizeLinkedOptionGroups(input.linkedOptionGroups),
+    colourVariationsEnabled: normalizeColourVariationsEnabled(
+      input.colourVariationsEnabled,
+    ),
+    stockQuantity: parseOptionalStockQuantity(input.stockQuantity),
     stockVersion: 1,
     createdAt: at,
     updatedAt: at,
   };
-  getDb()
-    .prepare(
-      `INSERT INTO cms_products
-       (id, slug, sku, name, status, available, featured, primary_category_slug,
-        payload_json, stock_version, created_at, updated_at)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
-    )
-    .run(
-      record.id,
-      record.slug,
-      record.sku,
-      record.name,
-      record.status,
-      record.available ? 1 : 0,
-      record.featured ? 1 : 0,
-      record.primaryCategorySlug,
-      JSON.stringify(payloadFromRecord(record)),
-      at,
-      at,
-    );
+  draft.firstPublishedAt = resolveFirstPublishedAt({
+    existing: null,
+    nextStatus: draft.status,
+    patchValue: input.firstPublishedAt,
+    now: at,
+  });
+  const payload = payloadFromRecord(draft);
+  const { _derivedAvailable, ...payloadJson } = payload;
+
+  withTransaction(() => {
+    getDb()
+      .prepare(
+        `INSERT INTO cms_products
+         (id, slug, sku, name, status, available, featured, primary_category_slug,
+          payload_json, stock_quantity, stock_version, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`,
+      )
+      .run(
+        draft.id,
+        draft.slug,
+        draft.sku,
+        draft.name,
+        draft.status,
+        _derivedAvailable ? 1 : 0,
+        draft.featured ? 1 : 0,
+        draft.primaryCategorySlug,
+        JSON.stringify(payloadJson),
+        payloadJson.stockQuantity,
+        at,
+        at,
+      );
+    syncProductVariations(id, sizeVariations);
+  });
   writeAudit({
     actorId,
     action: "product.create",
@@ -262,41 +500,114 @@ export function updateCmsProduct(
 
   const nextSlug = patch.slug ?? existing.slug;
   const nextSku = patch.sku !== undefined ? patch.sku : existing.sku;
+  const sizeVariations = resolveSizeVariations(patch, existing.sizeVariations);
   assertUniqueProduct(nextSlug, nextSku, id);
+  assertUniqueVariationSkus(sizeVariations, nextSku);
 
-  const availabilityChanging =
-    patch.available !== undefined && patch.available !== existing.available;
+  const stockChanging =
+    (patch.available !== undefined && patch.available !== existing.available) ||
+    (patch.stockQuantity !== undefined &&
+      parseOptionalStockQuantity(patch.stockQuantity) !== existing.stockQuantity) ||
+    (patch.sizeVariations !== undefined &&
+      JSON.stringify(normalizeSizeVariations(patch.sizeVariations)) !==
+        JSON.stringify(existing.sizeVariations));
+
+  const nextStatus = (patch.status ?? existing.status) as ProductRecord["status"];
   const next: ProductRecord = {
     ...existing,
     ...patch,
     slug: nextSlug,
     sku: nextSku,
-    stockVersion: availabilityChanging
+    status: nextStatus,
+    sizeVariations,
+    linkedOptionGroups:
+      patch.linkedOptionGroups !== undefined
+        ? normalizeLinkedOptionGroups(patch.linkedOptionGroups)
+        : existing.linkedOptionGroups || [],
+    colourVariationsEnabled:
+      patch.colourVariationsEnabled !== undefined
+        ? normalizeColourVariationsEnabled(patch.colourVariationsEnabled)
+        : normalizeColourVariationsEnabled(existing.colourVariationsEnabled),
+    stockQuantity: productHasSizeVariations(sizeVariations)
+      ? null
+      : patch.stockQuantity !== undefined
+        ? parseOptionalStockQuantity(patch.stockQuantity)
+        : existing.stockQuantity,
+    stockVersion: stockChanging
       ? existing.stockVersion + 1
       : existing.stockVersion,
+    firstPublishedAt: resolveFirstPublishedAt({
+      existing,
+      nextStatus,
+      patchValue: patch.firstPublishedAt,
+    }),
     updatedAt: nowIso(),
   };
 
-  getDb()
-    .prepare(
-      `UPDATE cms_products SET
-         slug = ?, sku = ?, name = ?, status = ?, available = ?, featured = ?,
-         primary_category_slug = ?, payload_json = ?, stock_version = ?, updated_at = ?
-       WHERE id = ?`,
-    )
-    .run(
-      next.slug,
-      next.sku,
-      next.name,
-      next.status,
-      next.available ? 1 : 0,
-      next.featured ? 1 : 0,
-      next.primaryCategorySlug,
-      JSON.stringify(payloadFromRecord(next)),
-      next.stockVersion,
-      next.updatedAt,
-      id,
-    );
+  const payload = payloadFromRecord(next);
+  const { _derivedAvailable, ...payloadJson } = payload;
+
+  withTransaction(() => {
+    // Re-check version inside the write lock so a concurrent order deduction
+    // (which bumps stock_version) cannot be overwritten by a stale CMS save.
+    if (opts?.expectedStockVersion != null) {
+      const result = getDb()
+        .prepare(
+          `UPDATE cms_products SET
+             slug = ?, sku = ?, name = ?, status = ?, available = ?, featured = ?,
+             primary_category_slug = ?, payload_json = ?, stock_quantity = ?,
+             stock_version = ?, updated_at = ?
+           WHERE id = ? AND stock_version = ?`,
+        )
+        .run(
+          next.slug,
+          next.sku,
+          next.name,
+          next.status,
+          _derivedAvailable ? 1 : 0,
+          next.featured ? 1 : 0,
+          next.primaryCategorySlug,
+          JSON.stringify(payloadJson),
+          payloadJson.stockQuantity,
+          next.stockVersion,
+          next.updatedAt,
+          id,
+          opts.expectedStockVersion,
+        );
+      if (result.changes !== 1) {
+        throw Object.assign(
+          new Error(
+            "Stock was updated elsewhere (order/inventory). Reload before saving availability.",
+          ),
+          { status: 409 },
+        );
+      }
+    } else {
+      getDb()
+        .prepare(
+          `UPDATE cms_products SET
+             slug = ?, sku = ?, name = ?, status = ?, available = ?, featured = ?,
+             primary_category_slug = ?, payload_json = ?, stock_quantity = ?,
+             stock_version = ?, updated_at = ?
+           WHERE id = ?`,
+        )
+        .run(
+          next.slug,
+          next.sku,
+          next.name,
+          next.status,
+          _derivedAvailable ? 1 : 0,
+          next.featured ? 1 : 0,
+          next.primaryCategorySlug,
+          JSON.stringify(payloadJson),
+          payloadJson.stockQuantity,
+          next.stockVersion,
+          next.updatedAt,
+          id,
+        );
+    }
+    syncProductVariations(id, sizeVariations);
+  });
   writeAudit({
     actorId,
     action: "product.update",

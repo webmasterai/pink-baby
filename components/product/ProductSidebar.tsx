@@ -159,7 +159,12 @@ export function ProductSidebar({ data, activeSlug, className = "" }: Props) {
 
           <li>
             <Link href="/sale" className={rowClass(activeSlug === "sale")}>
-              <span>Sale</span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="rounded-full bg-pb-pink px-1.5 py-[2px] text-[9px] font-bold leading-none tracking-wide text-white">
+                  HOT
+                </span>
+                Sale
+              </span>
               <span className="shrink-0 tabular-nums text-pb-muted">{data.saleCount}</span>
             </Link>
           </li>

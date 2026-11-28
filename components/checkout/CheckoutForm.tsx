@@ -4,9 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useMemo, useState } from "react";
 import { useCart } from "@/components/cart/CartContext";
+import { OrderLineText } from "@/components/order/OrderLineText";
 import { apiFetch } from "@/lib/client-fetch";
 import { formatPkr } from "@/content/catalog";
-import { getProductById } from "@/content/products-client";
+import { resolveCartProduct } from "@/lib/cart-product";
+import { useDiscountRules } from "@/components/shop/DiscountRulesProvider";
+import {
+  findSizeVariation,
+  parseSizeVariantKey,
+} from "@/lib/commerce/size-variations";
 import { pakistanProvinces } from "@/lib/validation";
 
 type PaymentMethod = {
@@ -34,6 +40,7 @@ export function CheckoutForm({
 }: Props) {
   const router = useRouter();
   const { items, ready, clear } = useCart();
+  const discountRules = useDiscountRules();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [idempotencyKey] = useState(() => crypto.randomUUID());
@@ -42,11 +49,21 @@ export function CheckoutForm({
     () =>
       items
         .map((item) => {
-          const product = getProductById(item.productId);
-          return product ? { item, product } : null;
+          const product = resolveCartProduct(item, discountRules);
+          if (!product) return null;
+          const variationId = parseSizeVariantKey(item.variantKey);
+          const variation = variationId
+            ? findSizeVariation(product.sizeVariations || [], variationId)
+            : null;
+          return {
+            item,
+            product,
+            variantLabel: variation?.sizeLabel || null,
+            sku: variation?.sku || product.sku || null,
+          };
         })
         .filter((l): l is NonNullable<typeof l> => !!l),
-    [items],
+    [items, discountRules],
   );
 
   const subtotal = lines.reduce((sum, { item, product }) => {
@@ -58,6 +75,13 @@ export function CheckoutForm({
     e.preventDefault();
     setBusy(true);
     setError(null);
+    if (items.some((i) => !i.buyerBabyAge)) {
+      setBusy(false);
+      setError(
+        "Each cart line needs a baby age (or gift / not sure). Remove and re-add items from the product page.",
+      );
+      return;
+    }
     const form = new FormData(e.currentTarget);
 
     const res = await apiFetch("/api/checkout", {
@@ -74,12 +98,16 @@ export function CheckoutForm({
         paymentMethod: String(form.get("paymentMethod") || "order_request"),
         notes: String(form.get("notes") || ""),
         idempotencyKey,
-        items: items.map((i) => ({
-          productId: i.productId,
-          quantity: i.quantity,
-          variantKey: i.variantKey,
-          claimedUnitPrice: getProductById(i.productId)?.pricing?.price ?? null,
-        })),
+        items: items.map((i) => {
+          const product = resolveCartProduct(i, discountRules);
+          return {
+            productId: i.productId,
+            quantity: i.quantity,
+            variantKey: i.variantKey,
+            buyerBabyAge: i.buyerBabyAge,
+            claimedUnitPrice: product?.pricing?.price ?? null,
+          };
+        }),
       },
     });
 
@@ -217,12 +245,19 @@ export function CheckoutForm({
       <aside className="h-fit rounded-2xl border border-pb-border bg-white p-5">
         <h2 className="font-display text-xl font-bold">Order summary</h2>
         <ul className="mt-4 space-y-3 text-sm">
-          {lines.map(({ item, product }) => (
-            <li key={`${product.id}-${item.variantKey || ""}`} className="flex justify-between gap-3">
-              <span>
-                {product.name} × {item.quantity}
-              </span>
-              <span className="font-semibold">
+          {lines.map(({ item, product, variantLabel, sku }) => (
+            <li
+              key={`${product.id}-${item.variantKey || ""}-${item.buyerBabyAge ? JSON.stringify(item.buyerBabyAge) : "unset"}`}
+              className="flex justify-between gap-3"
+            >
+              <OrderLineText
+                productName={product.name}
+                quantity={item.quantity}
+                sku={sku}
+                variantLabel={variantLabel}
+                buyerBabyAge={item.buyerBabyAge}
+              />
+              <span className="shrink-0 font-semibold">
                 {formatPkr((product.pricing?.price || 0) * item.quantity)}
               </span>
             </li>

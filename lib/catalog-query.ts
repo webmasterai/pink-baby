@@ -1,4 +1,12 @@
 import type { Product } from "@/content/products-client";
+import {
+  AGE_QUERY_PARAM,
+  normalizeAgeMonths,
+  parseAgeMonthsParam,
+  productSuitableForAgeMonths,
+} from "@/lib/baby-age";
+import { resolveEffectiveProductPricing } from "@/lib/commerce/effective-pricing";
+import type { DiscountRule } from "@/lib/cms/types";
 
 export type CatalogQuery = {
   q?: string;
@@ -9,13 +17,47 @@ export type CatalogQuery = {
   availability?: "in-stock" | "out-of-stock" | "";
   /** Filter products in sale category or with onSale pricing */
   onSale?: boolean;
+  /** Published (or preview) discount rules — used for onSale + price filters/sort */
+  discountRules?: DiscountRule[];
   minPrice?: number | null;
   maxPrice?: number | null;
   attribute?: string;
-  sort?: "featured" | "price-asc" | "price-desc" | "name-asc" | "name-desc";
+  /** Baby’s exact age in completed months */
+  ageMonths?: number | null;
+  sort?:
+    | "featured"
+    | "arrival-desc"
+    | "published-desc"
+    | "price-asc"
+    | "price-desc"
+    | "name-asc"
+    | "name-desc";
   page?: number;
   pageSize?: number;
 };
+
+function effectiveUnitPrice(
+  product: Product,
+  rules: DiscountRule[] | undefined,
+): number | null {
+  const effective = resolveEffectiveProductPricing(product, {
+    rules,
+    productId: product.id,
+  });
+  return effective.price;
+}
+
+function isEffectivelyOnSale(
+  product: Product,
+  rules: DiscountRule[] | undefined,
+): boolean {
+  if (product.categorySlugs.includes("sale")) return true;
+  const effective = resolveEffectiveProductPricing(product, {
+    rules,
+    productId: product.id,
+  });
+  return effective.onSale;
+}
 
 export type CatalogPage = {
   items: Product[];
@@ -78,9 +120,16 @@ export function filterSortPaginate(
     items = items.filter((p) => !p.available);
   }
 
+  const rules = query.discountRules;
+
   if (query.onSale) {
-    items = items.filter(
-      (p) => p.pricing?.onSale || p.categorySlugs.includes("sale"),
+    items = items.filter((p) => isEffectivelyOnSale(p, rules));
+  }
+
+  const ageMonths = normalizeAgeMonths(query.ageMonths);
+  if (ageMonths != null) {
+    items = items.filter((p) =>
+      productSuitableForAgeMonths(p.ageSuitability, ageMonths),
     );
   }
 
@@ -92,14 +141,16 @@ export function filterSortPaginate(
     maxP = t;
   }
   if (minP != null && Number.isFinite(minP)) {
-    items = items.filter(
-      (p) => p.pricing?.price != null && p.pricing.price >= minP!,
-    );
+    items = items.filter((p) => {
+      const price = effectiveUnitPrice(p, rules);
+      return price != null && price >= minP!;
+    });
   }
   if (maxP != null && Number.isFinite(maxP)) {
-    items = items.filter(
-      (p) => p.pricing?.price != null && p.pricing.price <= maxP!,
-    );
+    items = items.filter((p) => {
+      const price = effectiveUnitPrice(p, rules);
+      return price != null && price <= maxP!;
+    });
   }
 
   const attr = query.attribute?.trim();
@@ -121,8 +172,14 @@ export function filterSortPaginate(
 
   const sort = query.sort || "featured";
   items.sort((a, b) => {
-    const ap = a.pricing?.price ?? Number.POSITIVE_INFINITY;
-    const bp = b.pricing?.price ?? Number.POSITIVE_INFINITY;
+    const ap =
+      effectiveUnitPrice(a, rules) ??
+      a.pricing?.price ??
+      Number.POSITIVE_INFINITY;
+    const bp =
+      effectiveUnitPrice(b, rules) ??
+      b.pricing?.price ??
+      Number.POSITIVE_INFINITY;
     switch (sort) {
       case "price-asc":
         return ap - bp;
@@ -132,6 +189,16 @@ export function filterSortPaginate(
         return a.name.localeCompare(b.name);
       case "name-desc":
         return b.name.localeCompare(a.name);
+      case "arrival-desc": {
+        const ad = a.arrivalDate || "";
+        const bd = b.arrivalDate || "";
+        return bd.localeCompare(ad) || a.name.localeCompare(b.name);
+      }
+      case "published-desc": {
+        const ap = a.firstPublishedAt || "";
+        const bp = b.firstPublishedAt || "";
+        return bp.localeCompare(ap) || a.name.localeCompare(b.name);
+      }
       case "featured":
       default:
         return Number(b.featured) - Number(a.featured) || a.name.localeCompare(b.name);
@@ -174,6 +241,8 @@ export type FilterState = {
   onSale: boolean;
   minPrice: string;
   maxPrice: string;
+  /** Exact completed months; null/empty = no age filter */
+  ageMonths: number | "";
   sort: string;
   view: "grid" | "list";
   page: number;
@@ -189,6 +258,10 @@ export function filterStateFromSearchParams(
     typeof sp.cats === "string" || Array.isArray(sp.cats) ? sp.cats : undefined,
   );
   const view = sp.view === "list" ? "list" : "grid";
+  const ageMonths =
+    parseAgeMonthsParam(sp[AGE_QUERY_PARAM]) ??
+    parseAgeMonthsParam(sp.ageMonths) ??
+    "";
   return {
     q: typeof sp.q === "string" ? sp.q : "",
     categories: cats,
@@ -199,6 +272,7 @@ export function filterStateFromSearchParams(
     onSale: sp.onSale === "1" || sp.onSale === "true",
     minPrice: typeof sp.minPrice === "string" ? sp.minPrice : "",
     maxPrice: typeof sp.maxPrice === "string" ? sp.maxPrice : "",
+    ageMonths,
     sort: typeof sp.sort === "string" ? sp.sort : "featured",
     view,
     page: Number(typeof sp.page === "string" ? sp.page : 1) || 1,
@@ -217,7 +291,18 @@ export function buildFilterHref(
   if (state.onSale) params.set("onSale", "1");
   if (state.minPrice) params.set("minPrice", state.minPrice);
   if (state.maxPrice) params.set("maxPrice", state.maxPrice);
-  if (state.sort && state.sort !== "featured") params.set("sort", state.sort);
+  if (state.ageMonths !== "" && state.ageMonths != null) {
+    const months = normalizeAgeMonths(state.ageMonths);
+    if (months != null) params.set(AGE_QUERY_PARAM, String(months));
+  }
+  if (
+    state.sort &&
+    state.sort !== "featured" &&
+    !(basePath === "/new-arrivals" && state.sort === "arrival-desc") &&
+    !(basePath === "/sale" && state.sort === "published-desc")
+  ) {
+    params.set("sort", state.sort);
+  }
   if (state.view === "list") params.set("view", "list");
   if (!resetPage && state.page && state.page > 1) {
     params.set("page", String(state.page));

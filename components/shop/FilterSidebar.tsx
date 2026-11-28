@@ -12,6 +12,11 @@ import {
 } from "react";
 import type { CategoryNavData } from "@/lib/category-nav-data";
 import {
+  ageMonthOptions,
+  formatBabyAgeLabel,
+  writeStoredAgePreference,
+} from "@/lib/baby-age";
+import {
   buildFilterHref,
   type FilterState,
 } from "@/lib/catalog-query";
@@ -48,6 +53,7 @@ function sameFilters(a: FilterState, b: FilterState) {
     a.onSale === b.onSale &&
     a.minPrice === b.minPrice &&
     a.maxPrice === b.maxPrice &&
+    a.ageMonths === b.ageMonths &&
     a.sort === b.sort &&
     a.view === b.view &&
     a.categories.length === b.categories.length &&
@@ -154,6 +160,7 @@ export function FilterSidebar({
         onSale: false,
         minPrice: "",
         maxPrice: "",
+        ageMonths: "",
         sort: state.sort,
         view: state.view,
         page: 1,
@@ -164,6 +171,7 @@ export function FilterSidebar({
     (draft.availability ? 1 : 0) +
     (draft.onSale ? 1 : 0) +
     (draft.minPrice || draft.maxPrice ? 1 : 0) +
+    (draft.ageMonths !== "" && draft.ageMonths != null ? 1 : 0) +
     (draft.q ? 1 : 0);
 
   return (
@@ -318,6 +326,37 @@ export function FilterSidebar({
       </fieldset>
 
       <fieldset className="mb-4">
+        <legend className="mb-2 text-sm font-bold text-pb-charcoal">
+          Baby’s age
+        </legend>
+        <p className="mb-2 text-[11px] leading-snug text-pb-muted">
+          Exact age in completed months. Only products verified for that age are
+          shown.
+        </p>
+        <label className="block text-xs font-semibold text-pb-muted">
+          Completed months
+          <select
+            className="pb-input mt-1 w-full text-sm text-pb-charcoal"
+            value={draft.ageMonths === "" ? "" : String(draft.ageMonths)}
+            onChange={(e) => {
+              const v = e.target.value;
+              commit({
+                ...draft,
+                ageMonths: v === "" ? "" : Number(v),
+              });
+            }}
+          >
+            <option value="">All ages</option>
+            {ageMonthOptions().map((m) => (
+              <option key={m} value={m}>
+                {formatBabyAgeLabel(m)}
+              </option>
+            ))}
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset className="mb-4">
         <legend className="mb-2 text-sm font-bold text-pb-charcoal">Availability</legend>
         <div className="space-y-1.5 text-sm">
           {(
@@ -418,6 +457,13 @@ export function ActiveFilterChips({
       href: buildFilterHref(basePath, { ...state, minPrice: "", maxPrice: "" }),
     });
   }
+  if (state.ageMonths !== "" && state.ageMonths != null) {
+    chips.push({
+      key: "ageMonths",
+      label: `Baby age: ${formatBabyAgeLabel(Number(state.ageMonths))}`,
+      href: buildFilterHref(basePath, { ...state, ageMonths: "" }),
+    });
+  }
 
   if (!chips.length) return null;
 
@@ -428,6 +474,11 @@ export function ActiveFilterChips({
           <Link
             href={chip.href}
             className="inline-flex items-center gap-1 rounded-full border border-pb-border bg-white px-3 py-1 text-xs font-semibold text-pb-charcoal hover:border-pb-pink hover:text-pb-pink"
+            onClick={() => {
+              if (chip.key === "ageMonths") {
+                writeStoredAgePreference({ status: "dismissed" });
+              }
+            }}
           >
             {chip.label}
             <span aria-hidden="true">×</span>

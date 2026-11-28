@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { OrderLineText } from "@/components/order/OrderLineText";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatPkr } from "@/content/catalog";
 import { getSessionUser } from "@/lib/auth/session";
@@ -39,11 +40,15 @@ export default async function AccountOrderDetailPage({ params }: Props) {
         <p>Total: {formatPkr(order.totalPkr)}</p>
         <ul className="divide-y divide-pb-border">
           {order.items.map((item, i) => (
-            <li key={`${item.productId}-${i}`} className="flex justify-between py-2">
-              <span>
-                {item.productName} × {item.quantity}
-              </span>
-              <span>{formatPkr(item.lineTotalPkr)}</span>
+            <li key={`${item.productId}-${i}`} className="flex justify-between gap-3 py-2">
+              <OrderLineText
+                productName={item.productName}
+                quantity={item.quantity}
+                sku={item.sku}
+                variantLabel={item.variantLabel}
+                buyerBabyAge={item.buyerBabyAge}
+              />
+              <span className="shrink-0">{formatPkr(item.lineTotalPkr)}</span>
             </li>
           ))}
         </ul>

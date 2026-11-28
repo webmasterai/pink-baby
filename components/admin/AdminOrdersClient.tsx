@@ -1,8 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import { OrderLineText } from "@/components/order/OrderLineText";
 import { apiFetch } from "@/lib/client-fetch";
 import { formatPkr } from "@/content/catalog";
+import type { CartBuyerBabyAge } from "@/lib/cart-buyer-age";
+
+type OrderItemRow = {
+  productName: string;
+  sku: string | null;
+  variantLabel: string | null;
+  buyerBabyAge?: CartBuyerBabyAge | null;
+  quantity: number;
+  lineTotalPkr: number;
+};
 
 type OrderRow = {
   reference: string;
@@ -15,6 +26,7 @@ type OrderRow = {
   customerPhone: string;
   createdAt: string;
   itemCount: number;
+  items: OrderItemRow[];
 };
 
 const statuses = [
@@ -56,6 +68,7 @@ export function AdminOrdersClient({ initial }: { initial: OrderRow[] }) {
             <tr>
               <th className="px-3 py-3 font-semibold">Reference</th>
               <th className="px-3 py-3 font-semibold">Customer</th>
+              <th className="px-3 py-3 font-semibold">Items</th>
               <th className="px-3 py-3 font-semibold">Total</th>
               <th className="px-3 py-3 font-semibold">Status</th>
             </tr>
@@ -73,6 +86,24 @@ export function AdminOrdersClient({ initial }: { initial: OrderRow[] }) {
                   <p>{o.customerName}</p>
                   <p className="text-xs text-pb-muted">{o.customerEmail}</p>
                   <p className="text-xs text-pb-muted">{o.customerPhone}</p>
+                </td>
+                <td className="px-3 py-3">
+                  <ul className="space-y-2">
+                    {o.items.map((item, i) => (
+                      <li key={`${o.reference}-${i}`} className="flex justify-between gap-3">
+                        <OrderLineText
+                          productName={item.productName}
+                          quantity={item.quantity}
+                          sku={item.sku}
+                          variantLabel={item.variantLabel}
+                          buyerBabyAge={item.buyerBabyAge}
+                        />
+                        <span className="shrink-0 text-xs text-pb-muted">
+                          {formatPkr(item.lineTotalPkr)}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </td>
                 <td className="px-3 py-3 font-semibold">{formatPkr(o.totalPkr)}</td>
                 <td className="px-3 py-3">

@@ -571,7 +571,40 @@ export default function AdminHomepagePage() {
       </Collapsible>
 
       <Collapsible
-        title="5. Featured products"
+        title="5. Hot Picks"
+        description="Homepage strip of four distinct product families from /sale, favouring different categories. Hidden automatically when none are published."
+      >
+        <div className="grid gap-4 md:grid-cols-2">
+          <Field label="Heading">
+            <input
+              className={inputClass}
+              value={p.newArrivalsHeading}
+              onChange={(e) =>
+                update({ ...p, newArrivalsHeading: e.target.value })
+              }
+            />
+          </Field>
+          <Field label="Subtitle">
+            <input
+              className={inputClass}
+              value={p.newArrivalsSub}
+              onChange={(e) =>
+                update({ ...p, newArrivalsSub: e.target.value })
+              }
+            />
+          </Field>
+          <p className="md:col-span-2 text-sm text-slate-600">
+            Shows the latest four published products (by first publication
+            time). Same source as{" "}
+            <code className="rounded bg-slate-100 px-1">/sale</code>. Does not
+            require a New Arrivals toggle. Toggle section visibility under
+            “Section visibility & order”.
+          </p>
+        </div>
+      </Collapsible>
+
+      <Collapsible
+        title="6. Featured products"
         description="Products shown in the featured grid. Price and stock are edited on the product."
       >
         <div className="space-y-4">
@@ -722,7 +755,7 @@ export default function AdminHomepagePage() {
       </Collapsible>
 
       <Collapsible
-        title="6. Breast care / promotional banner"
+        title="7. Breast care / promotional banner"
         description="Large banner below the featured products."
       >
         <div className="grid gap-4 md:grid-cols-2">
@@ -782,7 +815,7 @@ export default function AdminHomepagePage() {
         </div>
       </Collapsible>
 
-      <Collapsible title="7. Newsletter" description="Sign-up block near the bottom of the page.">
+      <Collapsible title="8. Newsletter" description="Sign-up block near the bottom of the page.">
         <div className="grid gap-4">
           <Field label="Heading">
             <input
@@ -815,7 +848,7 @@ export default function AdminHomepagePage() {
         </div>
       </Collapsible>
 
-      <Collapsible title="8. Footer" description="Shown at the bottom of every page." defaultOpen={false}>
+      <Collapsible title="9. Footer" description="Shown at the bottom of every page." defaultOpen={false}>
         <LinkNote
           note="Footer columns, blurb, contact and social links are global and are edited in their own screens."
           links={[
@@ -826,7 +859,7 @@ export default function AdminHomepagePage() {
       </Collapsible>
 
       <Collapsible
-        title="9. Section visibility & order"
+        title="10. Section visibility & order"
         description="Lower order numbers appear first on the homepage."
       >
         <div className="space-y-2">
@@ -838,7 +871,9 @@ export default function AdminHomepagePage() {
                 key={s.key}
                 className="flex flex-wrap items-center gap-4 rounded-lg border border-slate-200 px-3 py-2"
               >
-                <span className="w-28 text-sm font-semibold capitalize text-slate-800">{s.key}</span>
+                <span className="w-32 text-sm font-semibold capitalize text-slate-800">
+                  {s.key === "newArrivals" ? "Hot Picks" : s.key}
+                </span>
                 <Toggle
                   label="Visible"
                   checked={s.visible}

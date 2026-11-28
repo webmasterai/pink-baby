@@ -1,13 +1,22 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { siteConfig } from "@/content/site";
+import { getDiscountRulesPayload } from "@/lib/cms/discount-rules";
+import { resolveCmsPreview } from "@/lib/cms/preview";
 import { getSiteContent } from "@/lib/cms/site-content";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-jakarta",
+  display: "swap",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const poppins = Poppins({
+  subsets: ["latin"],
+  variable: "--font-poppins",
   display: "swap",
   weight: ["400", "500", "600", "700", "800"],
 });
@@ -32,11 +41,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const preview = await resolveCmsPreview();
+  const discountRules = getDiscountRulesPayload({ preview }).rules;
   return (
     <html lang="en-PK">
       <head>
@@ -45,8 +56,8 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/images/pb-icon.png" type="image/png" />
         <link rel="apple-touch-icon" href="/images/pb-apple-touch.png" sizes="180x180" />
       </head>
-      <body className={`${jakarta.variable} antialiased`}>
-        <Providers>{children}</Providers>
+      <body className={`${jakarta.variable} ${poppins.variable} antialiased`}>
+        <Providers discountRules={discountRules}>{children}</Providers>
       </body>
     </html>
   );

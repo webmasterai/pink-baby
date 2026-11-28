@@ -1,9 +1,10 @@
 import { promises as fs } from "fs";
 import path from "path";
 import type { ContactRecord, NewsletterRecord } from "@/lib/types";
+import { getDataRoot } from "@/lib/paths";
 
 function dataDir(): string {
-  return process.env.DATA_DIR || path.join(process.cwd(), "data");
+  return getDataRoot();
 }
 
 async function ensureDir(dir: string): Promise<void> {

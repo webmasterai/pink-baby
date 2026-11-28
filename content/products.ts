@@ -20,6 +20,9 @@ import {
 } from "@/lib/cms/products";
 import { ensureCmsReady } from "@/lib/cms/runtime";
 import type { Product as ClientProduct } from "@/content/products-client";
+import { resolveProductAgeSuitability } from "@/lib/baby-age";
+import { selectHotPicksProducts } from "@/lib/commerce/hot-picks";
+import { toSafePlainText } from "@/lib/sanitize-html";
 
 export type Product = ClientProduct;
 
@@ -33,8 +36,16 @@ function toProduct(p: CatalogProduct): Product {
     image: p.image,
     imageAlt: p.imageAlt,
     images: p.images.map((i) => ({ src: i.src, alt: i.alt })),
-    shortDescription: p.shortDescription,
-    description: p.description || p.shortDescription,
+    shortDescription: toSafePlainText(p.shortDescription || "", 2_000),
+    description: toSafePlainText(
+      p.description || p.shortDescription || "",
+      20_000,
+    ),
+    ageSuitability: resolveProductAgeSuitability({
+      name: p.name,
+      shortDescription: p.shortDescription,
+      description: p.description,
+    }),
     featured: p.featured,
     available: p.available,
     sku: p.sku,
@@ -42,11 +53,32 @@ function toProduct(p: CatalogProduct): Product {
     pricing: p.pricing,
     attributes: p.attributes,
     stockStatus: p.stockStatus,
+    sizeVariations: [],
+    linkedOptionGroups: [],
+    colourVariationsEnabled: false,
+    relatedProductIds: [],
+    upsellProductIds: [],
+    crossSellProductIds: [],
+    stockQuantity: null,
+    isNewArrival: false,
+    arrivalDate: null,
+    firstPublishedAt: p.importedAt || null,
     importedAt: p.importedAt,
   };
 }
 
+function sortByFirstPublishedDesc(a: Product, b: Product): number {
+  const ap = a.firstPublishedAt || "";
+  const bp = b.firstPublishedAt || "";
+  return bp.localeCompare(ap) || a.name.localeCompare(b.name);
+}
+
 let cmsActive: boolean | null = null;
+
+/** Clear CMS-vs-catalog routing cache (tests / after DB reconnect). */
+export function resetCmsCatalogCache() {
+  cmsActive = null;
+}
 
 function cmsCatalogReady(): boolean {
   // Avoid opening SQLite across parallel static workers during `next build`.
@@ -105,6 +137,45 @@ export function getProductsByCategory(categorySlug: string): Product[] {
       .map(toStorefrontProduct);
   }
   return getCatalogProductsByCategory(categorySlug).map(toProduct);
+}
+
+/**
+ * Published products for the /sale destination.
+ * Newest first by firstPublishedAt. Drafts/unpublished never included.
+ * Does not require isNewArrival and does not reclassify categories.
+ */
+export function getSaleDestinationProducts(): Product[] {
+  if (cmsCatalogReady()) {
+    return listPublishedProducts()
+      .map(toStorefrontProduct)
+      .sort(sortByFirstPublishedDesc);
+  }
+  return catalogProducts.map(toProduct).sort(sortByFirstPublishedDesc);
+}
+
+/**
+ * Homepage Hot Picks from the /sale source: four distinct product families,
+ * favouring different categories. Does not change /sale ordering.
+ */
+export function getHotPicksProducts(limit = 4): Product[] {
+  return selectHotPicksProducts(getSaleDestinationProducts(), limit);
+}
+
+/**
+ * Published products explicitly marked as new arrivals (legacy optional flag).
+ * Never inferred from updatedAt; catalog fallback has none.
+ * The /sale flow uses getSaleDestinationProducts() instead.
+ */
+export function getNewArrivalProducts(): Product[] {
+  if (!cmsCatalogReady()) return [];
+  return listPublishedProducts()
+    .filter((p) => p.isNewArrival)
+    .map(toStorefrontProduct)
+    .sort((a, b) => {
+      const ad = a.arrivalDate || "";
+      const bd = b.arrivalDate || "";
+      return bd.localeCompare(ad) || a.name.localeCompare(b.name);
+    });
 }
 
 export function searchProducts(query: string): Product[] {

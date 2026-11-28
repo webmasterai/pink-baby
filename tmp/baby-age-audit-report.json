@@ -1,0 +1,3560 @@
+{
+  "generatedAt": "2026-11-19T06:59:43.663Z",
+  "totals": {
+    "all": 118,
+    "mapped": 95,
+    "unclassified": 23
+  },
+  "flags": {
+    "nameOnlyCount": 0,
+    "nameOnly": [],
+    "capacityRiskCount": 0,
+    "capacityRisk": [],
+    "boundaryIssueCount": 0,
+    "boundaryIssues": [],
+    "openEndedLeakCount": 0,
+    "openEndedLeak": []
+  },
+  "groupCounts": {
+    "0-3": 26,
+    "3-6": 47,
+    "6-12": 68,
+    "12-plus": 86
+  },
+  "mapped": [
+    {
+      "name": "A-02 MEDIUM FLOW WIDE NECK TEAT 3-6 M",
+      "slug": "a-02",
+      "label": "3–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3-6 MONTHS",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "3-6 M",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "3-6 M",
+          "pattern": "teat_range_m"
+        }
+      ],
+      "descriptionExcerpt": "MEDIUM SIZE WIDE NECK TEATS 3-6 MONTHS",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "A-03 FAST FLOW WIDE NECK TEAT 6-9 M",
+      "slug": "a-03",
+      "label": "6–9 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 9
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 9,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-9 MONTHS",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "6-9 M",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "6-9 M",
+          "pattern": "teat_range_m"
+        }
+      ],
+      "descriptionExcerpt": "LAEGE SIZE WIDE NECK TEATS 6-9 MONTHS",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "A-04 VARIABLE FLOW WIDE NECK TEATS 9 MONTHS +",
+      "slug": "a-04",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9 MONTHS + ABOVE",
+          "pattern": "open_months"
+        }
+      ],
+      "descriptionExcerpt": "VARIABLE FLOW WIDE NECK TEATS 9 MONTHS + ABOVE",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "A-214 ORTHODONTIC PASCIFER 0-6 M",
+      "slug": "a-214-pascifer-0-6-m",
+      "label": "0–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-6 MONTHS",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "0-6 M",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "0-6 M",
+          "pattern": "teat_range_m"
+        }
+      ],
+      "descriptionExcerpt": "SMALL SIZE PASCIFER 0-6 MONTHS",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "A-215 ORTHODONTIC PASCIFER 18-24 M",
+      "slug": "a-215-orthodontic-pascifer-18-24-m",
+      "label": "18–24 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 18,
+        "maxMonths": 24
+      },
+      "cmsFields": {
+        "ageMinMonths": 18,
+        "ageMaxMonths": 24,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "18-24 MONTHS",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "18-24 M",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "18-24 M",
+          "pattern": "teat_range_m"
+        }
+      ],
+      "descriptionExcerpt": "LARGE SIZE ORTHODONTIC PASCIFER 18-24 MONTHS",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "A-215 ORTHODONTIC PASCIFER 6-18 M",
+      "slug": "a-215-orthodontic-pascifer-6-18-m",
+      "label": "6–18 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 18
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 18,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-18 MONTHS",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "6-18 M",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "6-18 M",
+          "pattern": "teat_range_m"
+        }
+      ],
+      "descriptionExcerpt": "MEDIUN SIZE ORTHODONTIC PASCIFER 6-18 MONTHS",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "A-31 SMALL FLOW 0-3 M",
+      "slug": "a-31-small-size-0-3-m",
+      "label": "0–3 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 3
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 3,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-3 MONTHS",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "0-3 M",
+          "pattern": "range_months"
+        },
+        {
+          "source": "name",
+          "snippet": "0-3 M",
+          "pattern": "teat_range_m"
+        }
+      ],
+      "descriptionExcerpt": "SMALL SIZE ULTRA WIDE NECK TEATS PK-2 (0-3 MONTHS)",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-214)",
+      "slug": "baby-orthodontic-pacifer-a-214",
+      "label": "0–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-6 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 0-6 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 per Pack Capacity : 0-6 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;s",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-215)",
+      "slug": "baby-orthodontic-pacifer-a-215",
+      "label": "6–18 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 18
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 18,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-18 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 6-18 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 per Pack Capacity : 6-18 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-216)",
+      "slug": "baby-orthodontic-pacifer-a-216",
+      "label": "18–24 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 18,
+        "maxMonths": 24
+      },
+      "cmsFields": {
+        "ageMinMonths": 18,
+        "ageMaxMonths": 24,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "18-24 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 18-24 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 per Pack Capacity : 18-24 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-234)",
+      "slug": "baby-orthodontic-pacifer-a-234",
+      "label": "0–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-6 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 0-6 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 0-6 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;s",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-234/01)",
+      "slug": "baby-orthodontic-pacifer-a-234-01",
+      "label": "0–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-6 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 0-6 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 0-6 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;s",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-235)",
+      "slug": "baby-orthodontic-pacifer-a-235",
+      "label": "6–18 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 18
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 18,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-18 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 6-18 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 6-18 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-235/01)",
+      "slug": "baby-orthodontic-pacifer-a-235-01",
+      "label": "6–18 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 18
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 18,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-18 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 6-18 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 6-18 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-236)",
+      "slug": "baby-orthodontic-pacifer-a-236",
+      "label": "18–24 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 18,
+        "maxMonths": 24
+      },
+      "cmsFields": {
+        "ageMinMonths": 18,
+        "ageMaxMonths": 24,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "18-24 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 18-24 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 18-24 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY ORTHODONTIC PACIFER (A-236/01)",
+      "slug": "baby-orthodontic-pacifer-a-236-01",
+      "label": "18–24 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 18,
+        "maxMonths": 24
+      },
+      "cmsFields": {
+        "ageMinMonths": 18,
+        "ageMaxMonths": 24,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "18-24 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 18-24 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 18-24 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-231)",
+      "slug": "baby-semi-orthodontic-pacifer-a-231",
+      "label": "0–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-6 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 0-6 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 0-6 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;s",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-231/01)",
+      "slug": "baby-semi-orthodontic-pacifer-a-231-01",
+      "label": "0–6 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": 6
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": 6,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0-6 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 0-6 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 0-6 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;s",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-232)",
+      "slug": "baby-semi-orthodontic-pacifer-a-232",
+      "label": "6–18 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 18
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 18,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-18 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 6-18 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 6-18 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-232/01)",
+      "slug": "baby-semi-orthodontic-pacifer-a-232-01-copy",
+      "label": "6–18 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": 18
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": 18,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6-18 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 6-18 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 6-18 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217;",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-233)",
+      "slug": "baby-semi-orthodontic-pacifer-a-233",
+      "label": "18–24 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 18,
+        "maxMonths": 24
+      },
+      "cmsFields": {
+        "ageMinMonths": 18,
+        "ageMaxMonths": 24,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "18-24 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 18-24 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 18-24 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "BABY SEMI ORTHODONTIC PACIFER (A-233/01)",
+      "slug": "baby-semi-orthodontic-pacifer-a-233-01",
+      "label": "18–24 months",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 18,
+        "maxMonths": 24
+      },
+      "cmsFields": {
+        "ageMinMonths": 18,
+        "ageMaxMonths": 24,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "18-24 Month",
+          "pattern": "range_months"
+        },
+        {
+          "source": "description",
+          "snippet": "Capacity : 18-24 Month",
+          "pattern": "capacity_months"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 per Pack Capacity : 18-24 Month SOFT SILICONE ORTHODONTIC PACIFIERS Extra Air Inlet to Nourish Baby&#8217;s Skin Skin requires a certain amount of air to breathe. This shied has extra inlets that provide excess airflow, specially designed to provide your kid with comfort Your Baby&#8217;s Choice According to our survey, Mom&#8217",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-101)",
+      "slug": "pp-standard-neck-bottle-sn-101",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60ml Slow flow, soft silicon nipple 0m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The uni",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-101/01)",
+      "slug": "pp-standard-neck-bottle-sn-101-01",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60ml Slow flow, soft silicon nipple 0m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The uni",
+      "shortDescription": "SN-101 SLIM STANDERED NECK 60ML PP FEEDIONG BOTTLE PK/1 CAT PURPLE",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-101/02)",
+      "slug": "pp-standard-neck-bottle-sn-101-02",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60ml Slow flow, soft silicon nipple 0m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The uni",
+      "shortDescription": "SN-101 SLIM STANDERED NECK 60ML PP FEEDIONG BOTTLE PK/1 BLUE DEAR",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-101/03)",
+      "slug": "pp-standard-neck-bottle-sn-101-03",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60ml Slow flow, soft silicon nipple 0m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The uni",
+      "shortDescription": "SN-101 SLIM STANDERED NECK 60ML PP FEEDIONG BOTTLE PK/1 GREEN KOALA",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-101/04)",
+      "slug": "pp-standard-neck-bottle-sn-101-04",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60ml Slow flow, soft silicon nipple 0m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The uni",
+      "shortDescription": "SN-101 SLIM STANDERED NECK 60ML PP FEEDIONG BOTTLE PK/1 BROWN BEAR",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-102)",
+      "slug": "pp-standard-neck-bottle-sn-102",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 150ml Medium flow , soft silicon nipple 3m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-102/01)",
+      "slug": "pp-standard-neck-bottle-sn-102-01",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 150ml Medium flow , soft silicon nipple 3m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The",
+      "shortDescription": "SN-102/01 SLIM STANDER NECK 150ML PP FEEDING BOTTLE PK/1 CAT PURPLE",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-102/02)",
+      "slug": "pp-standard-neck-bottle-sn-102-02",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 150ml Medium flow , soft silicon nipple 3m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The",
+      "shortDescription": "SN-102/01 SLIM STANDER NECK 150ML PP FEEDING BOTTLE PK/1 BLUE DEAR",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-102/03)",
+      "slug": "pp-standard-neck-bottle-sn-102-03",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 150ml Medium flow , soft silicon nipple 3m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The",
+      "shortDescription": "SN-102/01 SLIM STANDER NECK 150ML PP FEEDING BOTTLE PK/1 GREEN KOALA",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-102/04)",
+      "slug": "pp-standard-neck-bottle-sn-102-04",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 150ml Medium flow , soft silicon nipple 3m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The",
+      "shortDescription": "SN-102/01 SLIM STANDER NECK 150ML PP FEEDING BOTTLE PK/1 BROWN BEAR",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-103)",
+      "slug": "pp-standard-neck-bottle-sn-103",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240ml Fast flow, soft silicon nipple 6m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The un",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-103/01)",
+      "slug": "pp-standard-neck-bottle-sn-103-01",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240ml Fast flow, soft silicon nipple 6m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The un",
+      "shortDescription": "SN-103/01 Slim Standard Neck 240 ml PP Feeding Bottle PK/1 CAT PURPLE",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-103/02)",
+      "slug": "pp-standard-neck-bottle-sn-103-02",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240ml Fast flow, soft silicon nipple 6m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The un",
+      "shortDescription": "SN-103/01 Slim Standard Neck 240 ml PP Feeding Bottle PK/1 BLUE DEAR",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-103/03)",
+      "slug": "pp-standard-neck-bottle-sn-103-03",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240ml Fast flow, soft silicon nipple 6m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The un",
+      "shortDescription": "SN-103/01 Slim Standard Neck 240 ml PP Feeding Bottle PK/1 GREEN KOALA",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP Standard Neck Bottle (SN-103/04)",
+      "slug": "pp-standard-neck-bottle-sn-103-04",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240ml Fast flow, soft silicon nipple 6m+ Easy To Use, Clean and Assemble The necks of the bottles are wide enough to make the assembling, filling and cleaning easy and quick. BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Unique Nipple Valve for Easy Latch On The un",
+      "shortDescription": "SN-103/01 Slim Standard Neck 240 ml PP Feeding Bottle PK/1 BRWON BEAR",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP WIDE NECK BABY BOTTLE (WN-103)",
+      "slug": "pp-wide-neck-baby-bottle-wn-103-2",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 180ml Soft Silicon Slow flow nipple 0m+ Anti-colic valve proven to reduce colic* Our anti-colic valve is designed to keep air away from your baby&#8217;s tummy to reduce colic and discomfort. As your baby feeds, the valve integrated into the teat flexes to allow air into the bottle to prevent vacuum build up and",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP WIDE NECK BABY BOTTLE (WN-104)",
+      "slug": "pp-wide-neck-baby-bottle-wn-104-2",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240ml Soft Silicon Medium flow nipple 3m+ Anti-colic valve proven to reduce colic* Our anti-colic valve is designed to keep air away from your baby&#8217;s tummy to reduce colic and discomfort. As your baby feeds, the valve integrated into the teat flexes to allow air into the bottle to prevent vacuum build up a",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PP WIDE NECK BABY BOTTLE (WN-105)",
+      "slug": "pp-wide-neck-baby-bottle-wn-105-2",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 300ml Soft Silicon Fast flow nipple 6m+ Anti-colic valve proven to reduce colic* Our anti-colic valve is designed to keep air away from your baby&#8217;s tummy to reduce colic and discomfort. As your baby feeds, the valve integrated into the teat flexes to allow air into the bottle to prevent vacuum build up and",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PPSU WIDE NECK BABY BOTTLE (WN-106)",
+      "slug": "ppsu-wide-neck-baby-bottle-wn-106",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottles Capacity : 180ml Soft Silicon Slow flow nipple 0m+ Anti-colic valve proven to reduce colic* Our anti-colic valve is designed to keep air away from your baby&#8217;s tummy to reduce colic and discomfort. As your baby feeds, the valve integrated into the teat flexes to allow air into the bottle to prevent vacuum build up an",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PPSU WIDE NECK BABY BOTTLE (WN-107)",
+      "slug": "ppsu-wide-neck-baby-bottle-wn-107",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottles Capacity : 240 ml Soft Silicon Medium flow nipple 3m+ Anti-colic valve proven to reduce colic* Our anti-colic valve is designed to keep air away from your baby&#8217;s tummy to reduce colic and discomfort. As your baby feeds, the valve integrated into the teat flexes to allow air into the bottle to prevent vacuum build up",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "PPSU WIDE NECK BABY BOTTLE (WN-108)",
+      "slug": "ppsu-wide-neck-baby-bottle-wn-108",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottles Capacity : 300ml Soft Silicon Fast flow nipple 6m+ Anti-colic valve proven to reduce colic* Our anti-colic valve is designed to keep air away from your baby&#8217;s tummy to reduce colic and discomfort. As your baby feeds, the valve integrated into the teat flexes to allow air into the bottle to prevent vacuum build up an",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDARD NECK FAST FLOW NIPPLE PK1 (L) (A-23)",
+      "slug": "standard-neck-fast-flow-nipple-pk1-l-a-23",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = FAST 6M+ SOFT SILICON, 2 FAST FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy nourishing. 60% less",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDARD NECK MEDIUM FLOW NIPPLE PK1 (M) (A-22)",
+      "slug": "standard-neck-medium-flow-nipple-pk1-m-a-22",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = MEDIUM 3M+ Medium Flow Nipple SOFT SILICON, 2 MEDIUM FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, hap",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDARD NECK SLOW FLOW NIPPLE PK1 (S) (A-21)",
+      "slug": "standard-neck-slow-flow-nipple-pk1-s-a-21",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = SMALL 0M+ Slow Flow Nipple SOFT SILICON, 2 SLOW FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy no",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDARD NECK SLOW FLOW NIPPLE PK1 (S) (A-21-01)",
+      "slug": "standard-neck-slow-flow-nipple-pk1-s-a-21-01",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 piece in 1 pack Capacity : FLOW SIZE = SMALL 0M+ SOFT SILICON, 2 SLOW FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy nouris",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDARD NECK VARIABLE FLOW NIPPLE PK1 (+) (A-24)",
+      "slug": "standard-neck-variable-flow-nipple-pk1-a-24",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = VARIABLE 9M+ SOFT SILICON, 2 VARIABLE FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy nourishing. ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDARD NECK VARIABLE FLOW NIPPLE PK1 (+) (A-24-01)",
+      "slug": "standard-neck-variable-flow-nipple-pk1-a-24-01",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = VARIABLE 9M+ SOFT SILICON, 2 VARIABLE FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-122)",
+      "slug": "standered-neck-glass-feeding-bottle-sng-122",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 GLASS FEEDING BOTTLE Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3M+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Easy To Use, Clean and Assemble The necks of the bottles are w",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-123)",
+      "slug": "standered-neck-glass-feeding-bottle-sng-123",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 GLASS FEEDING BOTTLE Capacity : 240 ml SOFT SILICONE MEDIUM FLOW TEAT 6M+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Easy To Use, Clean and Assemble The necks of the bottles are w",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "TANDARD NECK FAST FLOW NIPPLE PK1 (L) (A-23-01)",
+      "slug": "tandard-neck-fast-flow-nipple-pk1-l-a-23-01",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = FAST 6M+ SOFT SILICON, 2 FAST FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy nouris",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "TANDARD NECK MEDIUM FLOW NIPPLE PK1 (M) (A-22-01)",
+      "slug": "tandard-neck-medium-flow-nipple-pk1-m-a-22-01",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 piece in 1 pack Capacity : FLOW SIZE = MEDIUM 3M+ SOFT SILICON, 2 MEDIUM FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy nou",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-01)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-01",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-02)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-02",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-03)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-03",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110-04)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-04",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110/05)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-05",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-110/06)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-110-06",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 60 ml SOFT SILICONE SLOW FLOW TEAT 0m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ava",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-01)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-111-01",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-02)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-111-02",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-03)",
+      "slug": "ulrta-wide-neck-feeding-bottlewn-111-03",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULRTA WIDE NECK FEEDING BOTTLE (WN-111-04)",
+      "slug": "ulrta-wide-neck-feeding-bottle-wn-111-04",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FAST FLOW NIPPLE PK2 (L) (A-33)",
+      "slug": "ultra-wide-neck-fast-flow-nipple-pk2-l-a-33",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6M+",
+          "pattern": "teat_m_plus"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = FAST 6M+ SOFT SILICON, 2 FAST FLOW TEATS 3m+ BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Natural Lock on Design due to the breast molded shape The wide breast formed nipple advances a natural lock on like the breasts. Intended to give a more",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-111)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-111-120ml-pk1",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-112)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-112-120ml-pk1",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-113)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-113-120ml-pk1",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-01)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-01",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-02)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-02",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-03)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-03",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-114-04)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-114-04",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-115)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-115",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-116)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-116",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles are av",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-01)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-1",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-02)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-02",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-03)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-3",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-117-04)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-117-4",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-118)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-118",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK FEEDING BOTTLE (WN-119)",
+      "slug": "ultra-wide-neck-feeding-bottle-wn-119",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 Bottle Capacity : 330 ml SOFT SILICONE VARIABLE FLOW TEAR 9m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Bottles Design as per Your Baby&#8217;s Needs PINK BABY Natural bottles ar",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK GLASS FEEDING BOTTLE (WN-121)",
+      "slug": "ultra-wide-neck-glass-feeding-bottle-2",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 GLASS FEEDING BOTTLE Capacity : 120 ml SOFT SILICONE MEDIUM FLOW TEAT 3m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Easy To Use, Clean and Assemble The necks of the bottles are w",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK GLASS FEEDING BOTTLE (WN-122)",
+      "slug": "ultra-wide-neck-glass-feeding-bottle",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 1 GLASS FEEDING BOTTLE Capacity : 240 ml SOFT SILICONE FAST FLOW TEAT 6m+ Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Easy To Use, Clean and Assemble The necks of the bottles are wid",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK MEDIUM FLOW NIPPLE PK2 (M) (A-32)",
+      "slug": "ultra-wide-neck-medium-flow-nipple-pk2-m-a-32",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3M+",
+          "pattern": "teat_m_plus"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = MEDIUM 3M+ SOFT SILICON, 2 MEDIUM FLOW TEATS 3m+ BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Natural Lock on Design due to the breast molded shape The wide breast formed nipple advances a natural lock on like the breasts. Intended to give a ",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK SLOW FLOW NIPPLE PK2 (S) (A-31)",
+      "slug": "ultra-wide-neck-slow-flow-nipple-pk2-s-a-31",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = SMALL 0M+ SOFT SILICON, 2 SLOW FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Natural Lock on Design due to the breast molded shape The wide breast formed nipple advances a natural lock on like the breasts. Intended to give a more ag",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "ULTRA WIDE NECK VARIABLE FLOW NIPPLE PK2 (+) (A-34)",
+      "slug": "ultra-wide-neck-variable-flow-nipple-pk2-a-34",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9M+",
+          "pattern": "teat_m_plus"
+        },
+        {
+          "source": "description",
+          "snippet": "3m+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = VARIABLE 9M+ SOFT SILICON, 2 VARIABLE FLOW TEATS 3m+ BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Natural Lock on Design due to the breast molded shape The wide breast formed nipple advances a natural lock on like the breasts. Intended to giv",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK FAST FLOW NIPPLE PK1 (L) (A-13)",
+      "slug": "wide-neck-fast-flow-nipple-pk1-l-a-13",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = FAST 6M+ Fast Flow Nipple SOFT SILICON, 2 FAST FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy nou",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK FAST FLOW NIPPLE PK2 (L) (A-03)",
+      "slug": "wide-neck-fast-flow-nipple-pk2-l-a-03",
+      "label": "6M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 6,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 6,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "6M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "6M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = FAST 6M+ Fast Flow Nipple SOFT SILICON, 2 FAST FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continu",
+      "shortDescription": "",
+      "matchedGroups": [
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK MEDIUM FLOW NIPPLE PK1 (M) (A-12)",
+      "slug": "wide-neck-medium-flow-nipple-pk1-m-a-12",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = MEDIUM 3M+ Medium Flow Nipple SOFT SILICON, 2 MEDIUM FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, hap",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK MEDIUM FLOW NIPPLE PK2 (M) (A-02)",
+      "slug": "wide-neck-medium-flow-nipple-pk2-m-a-02",
+      "label": "3M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 3,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 3,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "3M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "3M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = MEDIUM 3M+ Medium Flow Nipple SOFT SILICON, 2 MEDIUM FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for c",
+      "shortDescription": "",
+      "matchedGroups": [
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK SLOW FLOW NIPPLE PK1 (S) (A-11)",
+      "slug": "wide-neck-slow-flow-nipple-pk1-s-a-11",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = SMALL 0M+ Slow Flow Nipple SOFT SILICON, 1 SLOW FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuous, happy no",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK SLOW FLOW NIPPLE PK2 (S) (A-01)",
+      "slug": "wide-neck-slow-flow-nipple-pk2-s-a-01",
+      "label": "From newborn",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 0,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 0,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "0M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "0M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 PIECES IN 1 PACK Capacity : FLOW SIZE = SMALL 0M+ Slow Flow Nipple SOFT SILICON, 2 SLOW FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for contin",
+      "shortDescription": "",
+      "matchedGroups": [
+        "0-3",
+        "3-6",
+        "6-12",
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK VARIABLE FLOW NIPPLE PK1 (+) (A-14)",
+      "slug": "wide-neck-variable-flow-nipple-pk1-a-14",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : PK 1 Capacity : FLOW SIZE = VARIABLE 9M+ Variable Flow Nipple SOFT SILICON, 2 VARIABLE FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse for continuou",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    },
+    {
+      "name": "WIDE NECK VARIABLE FLOW NIPPLE PK2 (+) (A-04)",
+      "slug": "wide-neck-variable-flow-nipple-pk2-a-04",
+      "label": "9M+",
+      "mappedFields": {
+        "kind": "range",
+        "minMonths": 9,
+        "maxMonths": null
+      },
+      "cmsFields": {
+        "ageMinMonths": 9,
+        "ageMaxMonths": null,
+        "ageAllAges": false,
+        "ageReviewed": true
+      },
+      "verifiedSourceText": [
+        {
+          "source": "description",
+          "snippet": "9M+ ",
+          "pattern": "open_months"
+        },
+        {
+          "source": "description",
+          "snippet": "9M+",
+          "pattern": "teat_m_plus"
+        }
+      ],
+      "descriptionExcerpt": "Further Details Quantity : 2 pieces in 1 pack Capacity : FLOW SIZE = VARIABLE 9M+ Variable Flow Nipple SOFT SILICON, 2 VARIABLE FLOW TEATS BPA Free* Item All PINK BABY Natural products are made of BPA free* material (polypropylene). Ribbed Design for Uninterrupted Feeding The nipple shape permits secure lock and the ribbed surface aides avert nipple collapse",
+      "shortDescription": "",
+      "matchedGroups": [
+        "12-plus"
+      ],
+      "nameOnlyWarning": false
+    }
+  ],
+  "unclassified": [
+    {
+      "name": "A-01 SLOW FLOW WIDE NECK TEAT 0-3 M",
+      "slug": "a-01",
+      "descriptionExcerpt": "SMALL SIZE WIDE NECK TEATS PK-2"
+    },
+    {
+      "name": "A-201 MILK DISPANCER",
+      "slug": "a-201-milk-dispancer",
+      "descriptionExcerpt": "BABY MILK DISPANCER"
+    },
+    {
+      "name": "A-203 SCILICON BREAST SHIELD PK-2",
+      "slug": "a-203-scilicon-breast-shield-pk-2",
+      "descriptionExcerpt": "SCILICON BREAST SHIELD PK-2"
+    },
+    {
+      "name": "BABY FRIUT FEEDER (FF-205)",
+      "slug": "baby-friut-feeder",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF ONE Capacity : N/A USE 2 TO 3 SMALL PIECES OF FRUITS DESIGNED WITH FUNCTION IN MIND These baby fruit and veggie suckers are engineered to allow only the tiniest of food pieces to go through, so as not to pose a choking hazard for your little one. It is a great way to start introducing babies to solid food as they go through"
+    },
+    {
+      "name": "BABY FRUIT FEEDER (L) (FF-207)",
+      "slug": "baby-fruit-feeder-l",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF ONE Capacity : N/A USE 2 TO 3 SMALL PIECES OF FRUITS DESIGNED WITH FUNCTION IN MIND These baby fruit and veggie suckers are engineered to allow only the tiniest of food pieces to go through, so as not to pose a choking hazard for your little one. It is a great way to start introducing babies to solid food as they go through"
+    },
+    {
+      "name": "BABY FRUIT FEEDER (M) (FF-206)",
+      "slug": "baby-fruit-feeder-m",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF ONE Capacity : N/A USE 2 TO 3 SMALL PIECES OF FRUITS DESIGNED WITH FUNCTION IN MIND These baby fruit and veggie suckers are engineered to allow only the tiniest of food pieces to go through, so as not to pose a choking hazard for your little one. It is a great way to start introducing babies to solid food as they go through"
+    },
+    {
+      "name": "BREAST PUMP WITH BOTTLE (A-204)",
+      "slug": "breast-pump-with-bottle",
+      "descriptionExcerpt": "Further Details Quantity : 1 BREAT PUMP KIT WITH 240ML WIDE NECK FEEDING BOTTLE Capacity : N/A 1 BREST PUMP KIT WITH 240 ML FEEDING BOTTLE , WITH MEDIUM FLOW SIZE TEAT & SOFT CILICONE SHELL FOR COMFORT PUMPING Lightweight Design The breast pump is a compact design which makes it easier to position. The uniquely designed handle makes milk expressing comfortab"
+    },
+    {
+      "name": "BREAST SHIELD (A-203)",
+      "slug": "breast-shield",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF 2 Capacity : N/A SOFT SILICONE BREAST SHEALD FOR SOUR OR CRAKE TEATS Helping you to breastfeed longer Breast care, protects sore nipples Easy latch on for your baby Your baby can easily latch on through the shield and create a seal. Made with odorless, taste free, ultra-fine silicone The PINK BABY Nipple Protectors are made"
+    },
+    {
+      "name": "EASY COMFORT DISPOSABLE BREAST PADS PK24 (A-205)",
+      "slug": "easy-comfort-disposable-breast-pads-pk24-2",
+      "descriptionExcerpt": "Further Details Quantity : 24 PCS IN 1 PACK Capacity : N/A 24 HOURS LEAKAGE PROCTCTION Ultra comfort and confidence Disposable breast pads Honeycomb top sheet Honeycomb top sheet is soft and comfortable against your skin. Ultra absorbent material and triple layered core design Ultra absorbent core helps to trap moisture and keep skin dry day and night. Indiv"
+    },
+    {
+      "name": "FRUIT FEEDER LARGE (FF-210)",
+      "slug": "fruit-feeder-large",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF ONE Capacity : N/A USE 2 TO 3 SMALL PIECES OF FRUITS DESIGNED WITH FUNCTION IN MIND These baby fruit and veggie suckers are engineered to allow only the tiniest of food pieces to go through, so as not to pose a choking hazard for your little one. It is a great way to start introducing babies to solid food as they go through"
+    },
+    {
+      "name": "FRUIT FEEDER MEDIUM (FF-209)",
+      "slug": "fruit-feeder-medium-2",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF ONE Capacity : N/A USE 2 TO 3 SMALL PIECES OF FRUITS DESIGNED WITH FUNCTION IN MIND These baby fruit and veggie suckers are engineered to allow only the tiniest of food pieces to go through, so as not to pose a choking hazard for your little one. It is a great way to start introducing babies to solid food as they go through"
+    },
+    {
+      "name": "FRUIT FEEDER SMALL (FF-208)",
+      "slug": "fruit-feeder-small",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF ONE Capacity : N/A USE 2 TO 3 SMALL PIECES OF FRUITS DESIGNED WITH FUNCTION IN MIND These baby fruit and veggie suckers are engineered to allow only the tiniest of food pieces to go through, so as not to pose a choking hazard for your little one. It is a great way to start introducing babies to solid food as they go through"
+    },
+    {
+      "name": "PINK BABY MILK POWDER BOX PP (A-201-01)",
+      "slug": "pink-baby-milk-powder-box-pp-2",
+      "descriptionExcerpt": "Further Details Quantity : 1 piece Capacity : Can Carry up to 3 doses Two in One Remove the inner part to turn the cup into a snack cup Up to 3 9oz doses The powder cup is designed to carry 3 260ml doses at one time, making your travelling easy Easy to Wash and Clean Can be washed in dishwasher or cleaned with sterilizer"
+    },
+    {
+      "name": "PINK BABY MILK POWDER BOX PP (A-201-02)",
+      "slug": "pink-baby-milk-powder-box-pp",
+      "descriptionExcerpt": "Further Details Quantity : 1 piece Capacity : Can Carry up to 3 doses Two in One Remove the inner part to turn the cup into a snack cup Up to 3 9oz doses The powder cup is designed to carry 3 260ml doses at one time, making your travelling easy Easy to Wash and Clean Can be washed in dishwasher or cleaned with sterilizer"
+    },
+    {
+      "name": "PINK BABY MILK POWDER CONTAINER PP (A-202-01)",
+      "slug": "pink-baby-milk-powder-container-pp-2",
+      "descriptionExcerpt": "Further Details Quantity : 1 piece Capacity : 3 pcs in a pack Leak protected storage. Storage Solution It has a safety lid that keeps it secure and safe during transportation. Track/Counter Keep a track of required contents. Easy to Wash and Clean Can be washed in dishwasher or cleaned with sterilizer"
+    },
+    {
+      "name": "PINK BABY MILK POWDER CONTAINER PP (A-202-02)",
+      "slug": "pink-baby-milk-powder-container-pp",
+      "descriptionExcerpt": "Further Details Quantity : 1 piece Capacity : 3 pcs in a pack Leak protected storage. Storage Solution It has a safety lid that keeps it secure and safe during transportation. Track/Counter Keep a track of required contents. Easy to Wash and Clean Can be washed in dishwasher or cleaned with sterilizer"
+    },
+    {
+      "name": "SILICON SPOON FEEDER (A-202-02)",
+      "slug": "silicon-spoon-feeder",
+      "descriptionExcerpt": "Further Details Quantity : N/A Capacity : 90ml SOFT LIQUID SILICONE PASTE FEEDING SPONE FEEDER Add the pleasure of mom&#8217;s life: Baby food feeder spoon Suitable for feeding a variety of foods, Solve troubles for mom, Add fun of spoiled brats&#8217; diet. Bring convenience to moms: Easy to use, mom could use one hand to feed baby food , the other hand cou"
+    },
+    {
+      "name": "SILICON SPOON FEEDER (A-206-02)",
+      "slug": "silicon-spoon-feeder-3",
+      "descriptionExcerpt": "Further Details Quantity : N/A Capacity : 90ml SOFT LIQUID SILICONE PASTE FEEDING SPONE FEEDER Add the pleasure of mom&#8217;s life: Baby food feeder spoon Suitable for feeding a variety of foods, Solve troubles for mom, Add fun of spoiled brats&#8217; diet. Bring convenience to moms: Easy to use, mom could use one hand to feed baby food , the other hand cou"
+    },
+    {
+      "name": "SILICON SPOON FEEDER (A-206-03)",
+      "slug": "silicon-spoon-feeder-2",
+      "descriptionExcerpt": "Further Details Quantity : N/A Capacity : 90ml SOFT LIQUID SILICONE PASTE FEEDING SPONE FEEDER Add the pleasure of mom&#8217;s life: Baby food feeder spoon Suitable for feeding a variety of foods, Solve troubles for mom, Add fun of spoiled brats&#8217; diet. Bring convenience to moms: Easy to use, mom could use one hand to feed baby food , the other hand cou"
+    },
+    {
+      "name": "SILICONE SPOON PK1 (A-221-01)",
+      "slug": "silicone-spoon-pk1-2",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF 1 Capacity : N/A SOFT LIQUID SILICONE SPONE Features 1. Soft on baby&#8217;s gum and great as a teether. 2. Flexible tip makes scooping possible in all situations. 3. Non-slip grip designed for little hands. 4. Fun design promotes self-feeding. 5. Food grade silicone and 100% BPA Free."
+    },
+    {
+      "name": "SILICONE SPOON PK1 (A-221-02)",
+      "slug": "silicone-spoon-pk1",
+      "descriptionExcerpt": "Further Details Quantity : PACK OF 1 Capacity : N/A SOFT LIQUID SILICONE SPONE Features 1. Soft on baby&#8217;s gum and great as a teether. 2. Flexible tip makes scooping possible in all situations. 3. Non-slip grip designed for little hands. 4. Fun design promotes self-feeding. 5. Food grade silicone and 100% BPA Free."
+    },
+    {
+      "name": "SPOON WITH FORK (A-222)",
+      "slug": "spoon-with-fork",
+      "descriptionExcerpt": "Further Details Quantity : 2 PICE OF SPONE AND FORK SET Capacity : N/A HEAT SENSITIVE SILICONE WITH EASY GRIP SPONE AND FORK Easy grip and easy to clean GREATER CONVENIENCE FOR MEALTIME ON THE GO! Toddler cutlery set Great solutions for moms when they are out. Baby&#8217;s first spoon and fork specially designed for learning to self-feed. Easy-grip for littl"
+    },
+    {
+      "name": "STANDERED NECK GLASS FEEDING BOTTLE (SNG-121)",
+      "slug": "ultra-wide-neck-glass-feeding-bottle-wn-121-copy",
+      "descriptionExcerpt": "Further Details Quantity : 1 GLASS FEEDING BOTTLE Capacity : 60 ml SOFT SILICONE MEDIUM FLOW TEAT 0m Increased Comfort by Ergonomic Shape The bottle shape is designed in such a way that is easy to hold and grip in any direction to increase the comfort level for moms and baby&#8217;s tiny hands. Easy To Use, Clean and Assemble The necks of the bottles are wid"
+    }
+  ]
+}

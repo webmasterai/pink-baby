@@ -73,9 +73,10 @@ function migrate(db: DatabaseSync) {
       user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
       product_id TEXT NOT NULL,
       variant_key TEXT NOT NULL DEFAULT '',
+      buyer_baby_age_json TEXT NOT NULL DEFAULT '',
       quantity INTEGER NOT NULL,
       updated_at TEXT NOT NULL,
-      UNIQUE(user_id, product_id, variant_key)
+      UNIQUE(user_id, product_id, variant_key, buyer_baby_age_json)
     );
 
     CREATE TABLE IF NOT EXISTS wishlist_items (
@@ -116,6 +117,7 @@ function migrate(db: DatabaseSync) {
       product_name TEXT NOT NULL,
       sku TEXT,
       variant_label TEXT,
+      buyer_baby_age_json TEXT,
       unit_price_pkr INTEGER NOT NULL,
       quantity INTEGER NOT NULL,
       line_total_pkr INTEGER NOT NULL
@@ -265,6 +267,28 @@ function migrate(db: DatabaseSync) {
     CREATE INDEX IF NOT EXISTS idx_cms_categories_parent ON cms_categories(parent_slug);
     CREATE INDEX IF NOT EXISTS idx_enquiries_status ON enquiries(status);
     CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_log(created_at);
+
+    CREATE TABLE IF NOT EXISTS cms_product_variations (
+      id TEXT PRIMARY KEY,
+      product_id TEXT NOT NULL REFERENCES cms_products(id) ON DELETE CASCADE,
+      sku TEXT NOT NULL,
+      size_label TEXT NOT NULL,
+      price_pkr INTEGER NOT NULL,
+      stock_quantity INTEGER NOT NULL DEFAULT 0,
+      enabled INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      updated_at TEXT NOT NULL,
+      UNIQUE(product_id, sku)
+    );
+
+    CREATE INDEX IF NOT EXISTS idx_cms_variations_product
+      ON cms_product_variations(product_id);
+
+    CREATE TABLE IF NOT EXISTS order_stock_deductions (
+      order_id TEXT PRIMARY KEY REFERENCES orders(id) ON DELETE CASCADE,
+      detail_json TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    );
   `);
 
   // Ensure reviews table has moderation notes column for CMS
@@ -282,6 +306,63 @@ function migrate(db: DatabaseSync) {
     db.exec(`ALTER TABLE orders ADD COLUMN tracking_code TEXT`);
   } catch {
     // column already exists
+  }
+  try {
+    db.exec(`ALTER TABLE cms_products ADD COLUMN stock_quantity INTEGER`);
+  } catch {
+    // column already exists — NULL means untracked simple stock
+  }
+  try {
+    db.exec(`ALTER TABLE order_items ADD COLUMN buyer_baby_age_json TEXT`);
+  } catch {
+    // column already exists
+  }
+  try {
+    db.exec(`ALTER TABLE order_items ADD COLUMN discount_rule_id TEXT`);
+  } catch {
+    // column already exists
+  }
+  try {
+    db.exec(`ALTER TABLE order_items ADD COLUMN discount_badge TEXT`);
+  } catch {
+    // column already exists
+  }
+
+  // cart_items: add buyer age column + widen unique key (one-time rebuild).
+  try {
+    db.exec(
+      `ALTER TABLE cart_items ADD COLUMN buyer_baby_age_json TEXT NOT NULL DEFAULT ''`,
+    );
+  } catch {
+    // column already exists
+  }
+  const cartAgeMigrated = db
+    .prepare(`SELECT value FROM cms_meta WHERE key = ?`)
+    .get("cart_items_buyer_age_v1") as { value: string } | undefined;
+  if (!cartAgeMigrated) {
+    db.exec(`
+      CREATE TABLE IF NOT EXISTS cart_items_ba (
+        id TEXT PRIMARY KEY,
+        user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+        product_id TEXT NOT NULL,
+        variant_key TEXT NOT NULL DEFAULT '',
+        buyer_baby_age_json TEXT NOT NULL DEFAULT '',
+        quantity INTEGER NOT NULL,
+        updated_at TEXT NOT NULL,
+        UNIQUE(user_id, product_id, variant_key, buyer_baby_age_json)
+      );
+      INSERT OR IGNORE INTO cart_items_ba
+        (id, user_id, product_id, variant_key, buyer_baby_age_json, quantity, updated_at)
+      SELECT id, user_id, product_id, variant_key,
+             COALESCE(buyer_baby_age_json, ''), quantity, updated_at
+      FROM cart_items;
+      DROP TABLE cart_items;
+      ALTER TABLE cart_items_ba RENAME TO cart_items;
+    `);
+    db.prepare(
+      `INSERT INTO cms_meta (key, value) VALUES (?, ?)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`,
+    ).run("cart_items_buyer_age_v1", "1");
   }
 }
 

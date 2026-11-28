@@ -2,6 +2,7 @@ import { Benefits } from "@/components/home/Benefits";
 import { CategoriesSection } from "@/components/home/CategoriesSection";
 import { FeaturedProducts } from "@/components/home/FeaturedProducts";
 import { Hero } from "@/components/home/Hero";
+import { HotPicksSection } from "@/components/home/HotPicksSection";
 import { NewsletterForm } from "@/components/home/NewsletterForm";
 import { PromoBanner } from "@/components/home/PromoBanner";
 import { Reveal } from "@/components/ui/Reveal";
@@ -27,6 +28,7 @@ export default async function HomePage({ searchParams }: PageProps) {
     { key: "hero", node: <Hero home={home} /> },
     { key: "benefits", node: <Benefits home={home} /> },
     { key: "categories", node: <CategoriesSection home={home} /> },
+    { key: "newArrivals", node: <HotPicksSection home={home} /> },
     { key: "featured", node: <FeaturedProducts home={home} /> },
     {
       key: "promo",

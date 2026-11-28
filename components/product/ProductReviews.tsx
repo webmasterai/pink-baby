@@ -11,6 +11,53 @@ type Review = {
   createdAt: string;
 };
 
+export type ReviewSubmitPayload = {
+  productId: string;
+  authorName: string;
+  rating: number;
+  body: string;
+};
+
+export type ReviewSubmitResult =
+  | { ok: true; message: string }
+  | { ok: false; error: string };
+
+type ReviewPoster = (
+  url: string,
+  init: { method: string; json: unknown },
+) => Promise<Response>;
+
+/**
+ * Isolated review POST used by the form and unit tests.
+ * Does not change moderation rules — server still inserts as pending.
+ */
+export async function submitProductReview(
+  payload: ReviewSubmitPayload,
+  post: ReviewPoster = apiFetch,
+): Promise<ReviewSubmitResult> {
+  try {
+    const res = await post("/api/reviews", {
+      method: "POST",
+      json: payload,
+    });
+    let data: { message?: string; error?: string } = {};
+    try {
+      data = (await res.json()) as { message?: string; error?: string };
+    } catch {
+      /* non-JSON body */
+    }
+    if (!res.ok) {
+      return { ok: false, error: data.error || "Could not submit review." };
+    }
+    return {
+      ok: true,
+      message: data.message || "Submitted for moderation.",
+    };
+  } catch {
+    return { ok: false, error: "Network error. Please try again." };
+  }
+}
+
 export function ProductReviews({
   productId,
   compact = false,
@@ -44,28 +91,35 @@ export function ProductReviews({
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (busy) return;
+
+    // Capture before any await — React nulls currentTarget after the event handler yields.
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
     setBusy(true);
     setError(null);
     setMessage(null);
-    const form = new FormData(e.currentTarget);
-    const res = await apiFetch("/api/reviews", {
-      method: "POST",
-      json: {
+
+    try {
+      const result = await submitProductReview({
         productId,
-        authorName: String(form.get("authorName") || ""),
-        rating: Number(form.get("rating") || 5),
-        body: String(form.get("body") || ""),
-      },
-    });
-    const data = (await res.json()) as { message?: string; error?: string };
-    setBusy(false);
-    if (!res.ok) {
-      setError(data.error || "Could not submit review.");
-      return;
+        authorName: String(formData.get("authorName") || ""),
+        rating: Number(formData.get("rating") || 5),
+        body: String(formData.get("body") || ""),
+      });
+
+      if (!result.ok) {
+        setError(result.error);
+        return;
+      }
+
+      setMessage(result.message);
+      form.reset();
+      setFormOpen(false);
+    } finally {
+      setBusy(false);
     }
-    setMessage(data.message || "Submitted for moderation.");
-    e.currentTarget.reset();
-    setFormOpen(false);
   }
 
   return (

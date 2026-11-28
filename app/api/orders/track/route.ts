@@ -48,6 +48,7 @@ export async function POST(request: Request) {
           unitPricePkr: i.unitPricePkr,
           lineTotalPkr: i.lineTotalPkr,
           variantLabel: i.variantLabel,
+          buyerBabyAge: i.buyerBabyAge,
         })),
       },
     });

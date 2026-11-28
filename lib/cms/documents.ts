@@ -1,6 +1,18 @@
 import { getDb, newId, nowIso } from "@/lib/db";
 import { writeAudit } from "@/lib/cms/audit";
+import { normalizeDiscountRulesPayload } from "@/lib/cms/discount-rules-shared";
 import type { CmsDocumentKey } from "@/lib/cms/types";
+
+/**
+ * Persist one authoritative shape for discount targeting.
+ * Empty assignments are never catalog-wide; enabled requires ≥1 target.
+ */
+function canonicalizeDocumentPayload(docKey: string, payload: unknown): unknown {
+  if (docKey === "discount_rules") {
+    return normalizeDiscountRulesPayload(payload);
+  }
+  return payload;
+}
 
 export type CmsDocumentRow = {
   docKey: string;
@@ -104,13 +116,14 @@ export function saveDraft(input: {
   const nextToken = newId("tok");
   const nextRev = existing.draftRevision + 1;
   const at = nowIso();
+  const payload = canonicalizeDocumentPayload(input.docKey, input.payload);
   db.prepare(
     `UPDATE cms_documents
      SET draft_json = ?, draft_revision = ?, conflict_token = ?,
          updated_by = ?, updated_at = ?, title = COALESCE(?, title)
      WHERE doc_key = ?`,
   ).run(
-    JSON.stringify(input.payload),
+    JSON.stringify(payload),
     nextRev,
     nextToken,
     input.actorId,
@@ -125,7 +138,7 @@ export function saveDraft(input: {
     newId("rev"),
     input.docKey,
     nextRev,
-    JSON.stringify(input.payload),
+    JSON.stringify(payload),
     input.actorId,
     at,
     "draft",
@@ -150,8 +163,9 @@ export function publishDocument(input: {
   if (existing.conflictToken !== input.conflictToken) {
     throw new CmsConflictError();
   }
-  const payload = existing.draft ?? existing.published;
-  if (payload == null) throw new Error("Nothing to publish.");
+  const rawPayload = existing.draft ?? existing.published;
+  if (rawPayload == null) throw new Error("Nothing to publish.");
+  const payload = canonicalizeDocumentPayload(input.docKey, rawPayload);
   const nextToken = newId("tok");
   const nextPub = existing.publishedRevision + 1;
   const at = nowIso();
@@ -203,6 +217,15 @@ export function publishDocument(input: {
       revalidatePath(`/${input.docKey.slice(5)}`);
     }
     if (input.docKey === "home") revalidatePath("/");
+    // Discount / promo publish must refresh storefront pricing + popup offer figures.
+    if (input.docKey === "discount_rules" || input.docKey === "promo_campaigns") {
+      revalidatePath("/", "layout");
+      revalidatePath("/sale");
+      revalidatePath("/offers");
+      revalidatePath("/search");
+      revalidatePath("/category", "layout");
+      revalidatePath("/product", "layout");
+    }
   } catch {
     // cache API unavailable in some contexts
   }

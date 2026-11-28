@@ -1,5 +1,8 @@
 import { categories } from "@/content/categories";
-import { getAllProducts } from "@/content/products";
+import {
+  getAllProducts,
+  getSaleDestinationProducts,
+} from "@/content/products";
 
 export type NavChild = {
   slug: string;
@@ -19,6 +22,7 @@ export type NavCategory = {
 export type CategoryNavData = {
   total: number;
   saleCount: number;
+  newArrivalsCount: number;
   categories: NavCategory[];
 };
 
@@ -29,7 +33,9 @@ export function getCategoryNavData(): CategoryNavData {
 
   return {
     total: products.length,
-    saleCount: countFor("sale"),
+    // Sale nav links to /sale (latest published), not only the sale category.
+    saleCount: getSaleDestinationProducts().length,
+    newArrivalsCount: products.filter((p) => p.isNewArrival).length,
     categories: categories.map((cat) => ({
       slug: cat.slug,
       name: cat.name,

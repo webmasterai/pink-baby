@@ -77,14 +77,19 @@ export function CategoryNav({
         <li>
           <NextLink
             href="/sale"
-            className={`block rounded-lg px-2 py-1.5 font-semibold ${
+            className={`relative block rounded-lg px-2 py-1.5 font-semibold ${
               activeSlug === "sale"
                 ? "bg-pb-blush text-pb-pink"
                 : "text-pb-pink hover:bg-pb-ivory"
             }`}
           >
-            Sale
-            <span className="ml-1 font-medium text-pb-muted">({data.saleCount})</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="rounded-full bg-pb-pink px-1.5 py-[2px] text-[9px] font-bold leading-none tracking-wide text-white">
+                HOT
+              </span>
+              Sale
+              <span className="font-medium text-pb-muted">({data.saleCount})</span>
+            </span>
           </NextLink>
         </li>
       </ul>

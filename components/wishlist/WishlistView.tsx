@@ -6,6 +6,7 @@ import { useCart } from "@/components/cart/CartContext";
 import { useWishlist } from "@/components/wishlist/WishlistContext";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getProductById } from "@/content/products-client";
+import { resolveQuickAddBuyerBabyAge } from "@/lib/cart-buyer-age";
 
 type WishlistViewProps = {
   /** Optional empty-state copy (CMS). */
@@ -49,7 +50,15 @@ export function WishlistView({
 
   function addAllAvailable() {
     for (const product of products) {
-      if (product.available) addItem(product.id, 1);
+      if (product.available) {
+        addItem(
+          product.id,
+          1,
+          undefined,
+          undefined,
+          resolveQuickAddBuyerBabyAge(),
+        );
+      }
     }
   }
 
@@ -68,9 +77,11 @@ export function WishlistView({
           Clear wishlist
         </button>
       </div>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 md:gap-5">
+      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-4 md:gap-4">
         {products.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <div key={product.id} className="pb-product-card-slot">
+            <ProductCard product={product} />
+          </div>
         ))}
       </div>
     </div>

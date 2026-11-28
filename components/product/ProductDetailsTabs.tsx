@@ -1,8 +1,13 @@
 "use client";
 
-import { useId, useState, type ReactNode } from "react";
-import type { ContentBlock, SpecRow } from "@/lib/product-content";
+import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
+import {
+  previewDescriptionBlocks,
+  type ContentBlock,
+  type SpecRow,
+} from "@/lib/product-content";
 import { ProductReviews } from "@/components/product/ProductReviews";
+import { PRODUCT_SPECS_HASH } from "@/components/product/ProductAttributeTiles";
 
 function AccordionPanel({ open, children }: { open: boolean; children: ReactNode }) {
   return (
@@ -23,6 +28,36 @@ type Props = {
 export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
   const baseId = useId();
   const [tab, setTab] = useState<"description" | "specs" | "reviews">("description");
+  const [mobileSpecsOpen, setMobileSpecsOpen] = useState(false);
+  const [descExpanded, setDescExpanded] = useState(false);
+
+  useEffect(() => {
+    function openSpecs() {
+      setTab("specs");
+      setMobileSpecsOpen(true);
+    }
+    function onHash() {
+      if (window.location.hash.replace(/^#/, "") === PRODUCT_SPECS_HASH) {
+        openSpecs();
+      }
+    }
+    function onCustom() {
+      openSpecs();
+    }
+    onHash();
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("pb:open-product-specs", onCustom);
+    return () => {
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("pb:open-product-specs", onCustom);
+    };
+  }, []);
+
+  const { preview, needsMore } = useMemo(
+    () => previewDescriptionBlocks(blocks),
+    [blocks],
+  );
+  const visibleBlocks = descExpanded || !needsMore ? blocks : preview;
 
   const tabs = [
     { id: "description" as const, label: "Description" },
@@ -30,8 +65,28 @@ export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
     { id: "reviews" as const, label: "Reviews" },
   ];
 
+  const descriptionPanel = (
+    <>
+      <DescriptionBlocks blocks={visibleBlocks} />
+      {needsMore ? (
+        <button
+          type="button"
+          className="mt-3 text-sm font-semibold text-pb-pink hover:text-pb-pink-dark focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-pb-pink"
+          aria-expanded={descExpanded}
+          onClick={() => setDescExpanded((v) => !v)}
+        >
+          {descExpanded ? "Show less" : "Read more"}
+        </button>
+      ) : null}
+    </>
+  );
+
   return (
-    <section className="mt-10 border-t border-pb-border pt-8" aria-label="Product details">
+    <section
+      id={PRODUCT_SPECS_HASH}
+      className="mt-8 scroll-mt-24 border-t border-pb-border pt-6"
+      aria-label="Product details"
+    >
       {/* Desktop / tablet tabs */}
       <div className="hidden md:block">
         <div role="tablist" aria-label="Product information" className="flex gap-2 border-b border-pb-border">
@@ -45,9 +100,9 @@ export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
                 id={`${baseId}-${t.id}`}
                 aria-selected={selected}
                 aria-controls={`${baseId}-panel-${t.id}`}
-                className={`-mb-px border-b-2 px-4 py-2 text-sm font-bold ${
+                className={`pb-tab-btn -mb-px border-b-2 px-4 py-2 text-sm font-bold ${
                   selected
-                    ? "border-pb-pink text-pb-pink"
+                    ? "border-transparent text-pb-pink"
                     : "border-transparent text-pb-muted hover:text-pb-charcoal"
                 }`}
                 onClick={() => setTab(t.id)}
@@ -62,12 +117,10 @@ export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
           id={`${baseId}-panel-description`}
           aria-labelledby={`${baseId}-description`}
           hidden={tab !== "description"}
-          className="pt-6"
+          className="pt-5"
         >
           {tab === "description" ? (
-            <div className="pb-tab-panel">
-              <DescriptionBlocks blocks={blocks} />
-            </div>
+            <div className="pb-tab-panel">{descriptionPanel}</div>
           ) : null}
         </div>
         <div
@@ -75,7 +128,7 @@ export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
           id={`${baseId}-panel-specs`}
           aria-labelledby={`${baseId}-specs`}
           hidden={tab !== "specs"}
-          className="pt-6"
+          className="pt-5"
         >
           {tab === "specs" ? (
             <div className="pb-tab-panel">
@@ -88,7 +141,7 @@ export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
           id={`${baseId}-panel-reviews`}
           aria-labelledby={`${baseId}-reviews`}
           hidden={tab !== "reviews"}
-          className="pt-6"
+          className="pt-5"
         >
           {tab === "reviews" ? (
             <div className="pb-tab-panel">
@@ -101,9 +154,13 @@ export function ProductDetailsTabs({ blocks, specs, productId }: Props) {
       {/* Mobile accordion */}
       <div className="space-y-3 md:hidden">
         <Accordion title="Description" defaultOpen>
-          <DescriptionBlocks blocks={blocks} />
+          {descriptionPanel}
         </Accordion>
-        <Accordion title="Specifications">
+        <Accordion
+          title="Specifications"
+          open={mobileSpecsOpen}
+          onOpenChange={setMobileSpecsOpen}
+        >
           <SpecsTable specs={specs} />
         </Accordion>
         <Accordion title="Reviews">
@@ -119,7 +176,7 @@ function DescriptionBlocks({ blocks }: { blocks: ContentBlock[] }) {
     return <p className="text-sm text-pb-muted">No description available from the catalog.</p>;
   }
   return (
-    <div className="prose-product max-w-3xl space-y-4 text-sm leading-relaxed text-pb-muted md:text-base">
+    <div className="prose-product max-w-3xl space-y-3 text-sm leading-relaxed text-pb-muted md:text-base">
       {blocks.map((block, i) => {
         if (block.type === "heading") {
           return (
@@ -174,19 +231,28 @@ function Accordion({
   title,
   children,
   defaultOpen = false,
+  open: openControlled,
+  onOpenChange,
 }: {
   title: string;
   children: ReactNode;
   defaultOpen?: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
 }) {
-  const [open, setOpen] = useState(defaultOpen);
+  const [openUncontrolled, setOpenUncontrolled] = useState(defaultOpen);
+  const open = openControlled ?? openUncontrolled;
+  function setOpen(next: boolean) {
+    onOpenChange?.(next);
+    if (openControlled === undefined) setOpenUncontrolled(next);
+  }
   return (
     <div className="rounded-2xl border border-pb-border bg-white">
       <button
         type="button"
         className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left font-display text-base font-bold"
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => setOpen(!open)}
       >
         {title}
         <span

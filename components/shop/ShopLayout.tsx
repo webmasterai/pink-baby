@@ -1,12 +1,13 @@
-import { Children, isValidElement, type ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
+import { AgePreferenceBar } from "@/components/shop/AgePreferenceBar";
 import {
   ActiveFilterChips,
   FilterDrawer,
   FilterSidebar,
 } from "@/components/shop/FilterSidebar";
-import { ResultsToolbar } from "@/components/shop/ResultsToolbar";
+import { ListingHeader } from "@/components/shop/ListingHeader";
 import { Pagination } from "@/components/shop/CatalogToolbar";
-import { Stagger } from "@/components/ui/Reveal";
+import { AnimatedProductGrid } from "@/components/shop/AnimatedProductGrid";
 import type { CategoryNavData } from "@/lib/category-nav-data";
 import type { FilterState } from "@/lib/catalog-query";
 
@@ -18,6 +19,7 @@ export function ShopLayout({
   totalPages,
   makePageHref,
   lockedCategory,
+  heading,
   children,
 }: {
   nav: CategoryNavData;
@@ -27,12 +29,14 @@ export function ShopLayout({
   totalPages: number;
   makePageHref: (page: number) => string;
   lockedCategory?: string | null;
+  /** Page H1 in the product column. Omit when the page already renders an H1. */
+  heading?: string;
   children: ReactNode;
 }) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-8">
+    <div className="grid gap-5 lg:grid-cols-[270px_minmax(0,1fr)] lg:items-start lg:gap-8">
       <aside className="hidden lg:block">
-        <div className="sticky top-4">
+        <div className="sticky top-4 max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain pb-3 [scrollbar-gutter:stable]">
           <FilterSidebar
             data={nav}
             basePath={basePath}
@@ -48,10 +52,22 @@ export function ShopLayout({
           state={state}
           lockedCategory={lockedCategory}
         />
+        <Suspense fallback={null}>
+          <AgePreferenceBar basePath={basePath} state={state} />
+        </Suspense>
         <ActiveFilterChips state={state} basePath={basePath} nav={nav} />
-        <ResultsToolbar total={total} basePath={basePath} state={state} />
+        <ListingHeader
+          title={heading || undefined}
+          total={total}
+          basePath={basePath}
+          state={state}
+        />
         {children}
-        <Pagination page={state.page} totalPages={totalPages} makeHref={makePageHref} />
+        <Pagination
+          page={state.page}
+          totalPages={totalPages}
+          makeHref={makePageHref}
+        />
       </div>
     </div>
   );
@@ -64,24 +80,5 @@ export function ProductGrid({
   view: "grid" | "list";
   children: ReactNode;
 }) {
-  const items = Children.map(children, (child) =>
-    isValidElement(child) ? <div key={child.key}>{child}</div> : child,
-  );
-
-  if (view === "list") {
-    return (
-      <Stagger className="flex flex-col gap-3" maxStagger={8} stepMs={50}>
-        {items}
-      </Stagger>
-    );
-  }
-  return (
-    <Stagger
-      className="grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 md:gap-5"
-      maxStagger={8}
-      stepMs={55}
-    >
-      {items}
-    </Stagger>
-  );
+  return <AnimatedProductGrid view={view}>{children}</AnimatedProductGrid>;
 }

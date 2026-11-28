@@ -41,6 +41,29 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Prevent SQLite WAL/SHM (and other runtime data) from invalidating the
+  // webpack file watcher when `next dev --webpack` is used.
+  webpack: (config, { dev }) => {
+    if (dev) {
+      const ignored = [
+        "**/node_modules/**",
+        "**/.git/**",
+        "**/data/**",
+        "**/pink-baby-data/**",
+        "**/*.sqlite",
+        "**/*.sqlite-*",
+      ];
+      const prev = config.watchOptions?.ignored;
+      config.watchOptions = {
+        ...config.watchOptions,
+        ignored: [
+          ...(Array.isArray(prev) ? prev : prev ? [prev] : []),
+          ...ignored,
+        ],
+      };
+    }
+    return config;
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -96,7 +96,8 @@ function main() {
     if (!existsSync(p)) warn(`optional lifestyle asset missing: /images/${name}`);
   }
 
-  const dataDir = process.env.DATA_DIR || path.join(ROOT, "data");
+  const dataDir =
+    process.env.DATA_DIR || path.resolve(ROOT, "..", "pink-baby-data");
   const sqlite = path.join(dataDir, "store", "pinkbaby.sqlite");
   if (existsSync(sqlite)) {
     const size = statSync(sqlite).size;

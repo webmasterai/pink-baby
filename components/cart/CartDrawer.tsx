@@ -5,8 +5,15 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { useCart } from "@/components/cart/CartContext";
 import { formatPkr } from "@/content/catalog";
-import { getProductById } from "@/content/products-client";
 import { IconClose } from "@/components/icons";
+import {
+  findSizeVariation,
+  parseSizeVariantKey,
+} from "@/lib/commerce/size-variations";
+import { resolveCartProduct } from "@/lib/cart-product";
+import { cartLineKey } from "@/components/cart/CartContext";
+import { useDiscountRules } from "@/components/shop/DiscountRulesProvider";
+import { formatBuyerBabyAgeLabel } from "@/lib/cart-buyer-age";
 
 const EXIT_MS = 360;
 
@@ -28,10 +35,11 @@ export function CartDrawer() {
   const [openClass, setOpenClass] = useState(drawerOpen);
   const [subtotalFlash, setSubtotalFlash] = useState(false);
   const prevSubtotal = useRef<number | null>(null);
+  const discountRules = useDiscountRules();
 
   const lines = items
     .map((item) => {
-      const product = getProductById(item.productId);
+      const product = resolveCartProduct(item, discountRules);
       return product ? { item, product } : null;
     })
     .filter((l): l is NonNullable<typeof l> => !!l);
@@ -44,8 +52,12 @@ export function CartDrawer() {
   const justAdded = lastAdded
     ? lines.find(
         (l) =>
-          l.product.id === lastAdded.productId &&
-          (l.item.variantKey || "") === (lastAdded.variantKey || ""),
+          cartLineKey(l.item) ===
+          cartLineKey({
+            productId: lastAdded.productId,
+            variantKey: lastAdded.variantKey,
+            buyerBabyAge: lastAdded.buyerBabyAge,
+          }),
       )
     : null;
 
@@ -181,11 +193,9 @@ export function CartDrawer() {
             <ul className="flex-1 space-y-3 overflow-y-auto p-4">
               {lines.map(({ item, product }) => {
                 const unit = product.pricing?.price ?? null;
-                const key = `${product.id}::${item.variantKey || ""}`;
+                const key = cartLineKey(item);
                 const highlight =
-                  justAdded &&
-                  justAdded.product.id === product.id &&
-                  (justAdded.item.variantKey || "") === (item.variantKey || "");
+                  justAdded && cartLineKey(justAdded.item) === key;
                 return (
                   <li
                     key={key}
@@ -207,7 +217,20 @@ export function CartDrawer() {
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-semibold leading-snug">{product.name}</p>
                       {item.variantKey ? (
-                        <p className="text-xs text-pb-muted">{item.variantKey}</p>
+                        <p className="text-xs text-pb-muted">
+                          {(() => {
+                            const vid = parseSizeVariantKey(item.variantKey);
+                            const size = vid
+                              ? findSizeVariation(product.sizeVariations, vid)
+                              : null;
+                            return size ? `Size: ${size.sizeLabel}` : item.variantKey;
+                          })()}
+                        </p>
+                      ) : null}
+                      {item.buyerBabyAge ? (
+                        <p className="text-xs text-pb-muted">
+                          For: {formatBuyerBabyAgeLabel(item.buyerBabyAge)}
+                        </p>
                       ) : null}
                       <p className="mt-1 text-sm font-bold">{formatPkr(unit) || "—"}</p>
                       <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -226,13 +249,16 @@ export function CartDrawer() {
                               product.id,
                               Number(e.target.value),
                               item.variantKey,
+                              item.buyerBabyAge,
                             )
                           }
                         />
                         <button
                           type="button"
                           className="text-xs font-semibold text-pb-pink"
-                          onClick={() => removeItem(product.id, item.variantKey)}
+                          onClick={() =>
+                            removeItem(product.id, item.variantKey, item.buyerBabyAge)
+                          }
                         >
                           Remove
                         </button>

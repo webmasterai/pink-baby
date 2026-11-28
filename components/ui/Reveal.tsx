@@ -115,6 +115,7 @@ type StaggerProps = {
   maxStagger?: number;
   /** Gap between items in ms (50–80). */
   stepMs?: number;
+  role?: string;
 };
 
 /**
@@ -126,6 +127,7 @@ export function Stagger({
   className = "",
   maxStagger = 8,
   stepMs = 55,
+  role,
 }: StaggerProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [armed, setArmed] = useState(false);
@@ -178,6 +180,7 @@ export function Stagger({
   return (
     <div
       ref={ref}
+      role={role}
       className={[
         "pb-stagger",
         armed ? "is-armed" : "",

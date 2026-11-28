@@ -1,5 +1,9 @@
 import { getSessionUser } from "@/lib/auth/session";
 import { createOrder, OrderError } from "@/lib/commerce/orders";
+import {
+  orderLineMeta,
+  orderLineTitle,
+} from "@/lib/commerce/order-line-display";
 import { getEnabledPaymentMethods } from "@/lib/commerce/settings";
 import { assertCsrf } from "@/lib/csrf";
 import { handleRouteError, jsonError, jsonOk } from "@/lib/api";
@@ -47,8 +51,21 @@ export async function POST(request: Request) {
     });
 
     // Notifications: require SMTP / WhatsApp Business API — not auto-sent.
+    // When wired, include saved line sku + variantLabel (order.items snapshot).
     if (process.env.SMTP_HOST) {
-      console.info("[orders] confirmation email queued for", order.customerEmail);
+      const lines = order.items.map((item) => {
+        const meta = orderLineMeta({
+          sku: item.sku,
+          variantLabel: item.variantLabel,
+          buyerBabyAge: item.buyerBabyAge,
+        });
+        return `${orderLineTitle(item)}${meta ? ` (${meta})` : ""} — ${item.lineTotalPkr}`;
+      });
+      console.info(
+        "[orders] confirmation email queued for",
+        order.customerEmail,
+        { lines },
+      );
     }
 
     return jsonOk({

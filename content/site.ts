@@ -7,6 +7,8 @@ export const siteConfig = {
   currency: "PKR" as const,
   currencySymbol: "Rs",
   locale: "en-PK",
+  /** IANA timezone for store-local dates (arrival dates, etc.). */
+  timezone: "Asia/Karachi",
   announcement: "Little essentials. Lots of love.",
   contact: {
     // Verified from public site https://pinkbaby.pk/

@@ -6,19 +6,24 @@ import {
   inputClass,
   useCmsDocument,
 } from "@/components/admin/StructuredDocForm";
-import { btnDanger, btnSecondary, btnSmall, Card, Loading, Toggle } from "@/components/admin/AdminUi";
+import {
+  Card,
+  Loading,
+  Toggle,
+  btnDanger,
+  btnSecondary,
+  btnSmall,
+} from "@/components/admin/AdminUi";
 import type { FooterCmsPayload } from "@/lib/cms/types";
-
-type Column = FooterCmsPayload["columns"][number];
 
 export default function AdminFooterPage() {
   const doc = useCmsDocument<FooterCmsPayload>("footer");
   const p = doc.payload;
 
-  function setColumn(i: number, col: Column) {
+  function setColumn(i: number, next: FooterCmsPayload["columns"][number]) {
     if (!p) return;
     const columns = [...p.columns];
-    columns[i] = col;
+    columns[i] = next;
     doc.update({ ...p, columns });
   }
 
@@ -26,7 +31,7 @@ export default function AdminFooterPage() {
     <div className="space-y-5">
       <DocToolbar
         title="Footer"
-        description="Footer blurb and link columns."
+        description="Blurb, link columns, copyright. Contact and social come from Contact & Social Links."
         meta={doc.meta}
         dirty={doc.dirty}
         busy={doc.busy}
@@ -37,31 +42,41 @@ export default function AdminFooterPage() {
         previewHref="/?preview=1"
       />
       {!p ? (
-        doc.error ? null : <Loading />
+        doc.error ? null : (
+          <Loading />
+        )
       ) : (
         <>
-          <Card title="General">
-            <div className="grid gap-4">
-              <Field label="Footer blurb">
-                <textarea
-                  rows={3}
-                  className={inputClass}
-                  value={p.blurb}
-                  onChange={(e) => doc.update({ ...p, blurb: e.target.value })}
-                />
-              </Field>
-              <div className="flex flex-wrap gap-6">
-                <Toggle
-                  label="Show contact details"
-                  checked={p.showContact}
-                  onChange={(showContact) => doc.update({ ...p, showContact })}
-                />
-                <Toggle
-                  label="Show social links"
-                  checked={p.showSocial}
-                  onChange={(showSocial) => doc.update({ ...p, showSocial })}
-                />
-              </div>
+          <Card title="Blurb & visibility">
+            <Field label="Footer blurb">
+              <textarea
+                className={inputClass}
+                rows={3}
+                value={p.blurb}
+                onChange={(e) => doc.update({ ...p, blurb: e.target.value })}
+              />
+            </Field>
+            <Field label="Copyright text (optional; leave blank for default year line)">
+              <input
+                className={inputClass}
+                value={p.copyrightText || ""}
+                onChange={(e) =>
+                  doc.update({ ...p, copyrightText: e.target.value })
+                }
+                placeholder="© 2026 Pink Baby. All rights reserved."
+              />
+            </Field>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <Toggle
+                label="Show contact block"
+                checked={p.showContact}
+                onChange={(showContact) => doc.update({ ...p, showContact })}
+              />
+              <Toggle
+                label="Show social icons"
+                checked={p.showSocial}
+                onChange={(showSocial) => doc.update({ ...p, showSocial })}
+              />
             </div>
           </Card>
 
@@ -74,32 +89,52 @@ export default function AdminFooterPage() {
                 onClick={() =>
                   doc.update({
                     ...p,
-                    columns: [...p.columns, { title: "", links: [{ label: "", href: "/" }] }],
+                    columns: [
+                      ...p.columns,
+                      {
+                        title: "New",
+                        visible: true,
+                        links: [{ label: "Link", href: "/", visible: true }],
+                      },
+                    ],
                   })
                 }
               >
-                + Add column
+                + Column
               </button>
             }
           >
-            <div className="grid gap-4 lg:grid-cols-2">
+            <div className="space-y-4">
               {p.columns.map((col, i) => (
-                <div key={i} className="rounded-lg border border-slate-200 p-3">
-                  <div className="mb-3 flex items-end gap-2">
-                    <div className="flex-1">
+                <div
+                  key={i}
+                  className="rounded-lg border border-slate-200 bg-slate-50/50 p-3"
+                >
+                  <div className="mb-2 flex flex-wrap items-end gap-2">
+                    <div className="min-w-[10rem] flex-1">
                       <Field label="Column title">
                         <input
                           className={inputClass}
                           value={col.title}
-                          onChange={(e) => setColumn(i, { ...col, title: e.target.value })}
+                          onChange={(e) =>
+                            setColumn(i, { ...col, title: e.target.value })
+                          }
                         />
                       </Field>
                     </div>
+                    <Toggle
+                      label="Visible"
+                      checked={col.visible !== false}
+                      onChange={(visible) => setColumn(i, { ...col, visible })}
+                    />
                     <button
                       type="button"
                       className={`${btnDanger} ${btnSmall} mb-1`}
                       onClick={() =>
-                        doc.update({ ...p, columns: p.columns.filter((_, j) => j !== i) })
+                        doc.update({
+                          ...p,
+                          columns: p.columns.filter((_, j) => j !== i),
+                        })
                       }
                     >
                       Remove column
@@ -107,7 +142,7 @@ export default function AdminFooterPage() {
                   </div>
                   <div className="space-y-2">
                     {col.links.map((link, k) => (
-                      <div key={k} className="flex gap-2">
+                      <div key={k} className="flex flex-wrap items-center gap-2">
                         <input
                           className={inputClass}
                           placeholder="Label"
@@ -130,12 +165,24 @@ export default function AdminFooterPage() {
                             setColumn(i, { ...col, links });
                           }}
                         />
+                        <Toggle
+                          label="Show"
+                          checked={link.visible !== false}
+                          onChange={(visible) => {
+                            const links = [...col.links];
+                            links[k] = { ...link, visible };
+                            setColumn(i, { ...col, links });
+                          }}
+                        />
                         <button
                           type="button"
                           className={`${btnDanger} ${btnSmall}`}
                           aria-label="Remove link"
                           onClick={() =>
-                            setColumn(i, { ...col, links: col.links.filter((_, m) => m !== k) })
+                            setColumn(i, {
+                              ...col,
+                              links: col.links.filter((_, m) => m !== k),
+                            })
                           }
                         >
                           ✕
@@ -146,7 +193,13 @@ export default function AdminFooterPage() {
                       type="button"
                       className={`${btnSecondary} ${btnSmall}`}
                       onClick={() =>
-                        setColumn(i, { ...col, links: [...col.links, { label: "", href: "/" }] })
+                        setColumn(i, {
+                          ...col,
+                          links: [
+                            ...col.links,
+                            { label: "", href: "/", visible: true },
+                          ],
+                        })
                       }
                     >
                       + Add link

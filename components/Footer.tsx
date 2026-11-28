@@ -40,22 +40,42 @@ export function Footer({
   const blurb =
     footer?.blurb ||
     `${site.description} Soft, practical essentials for everyday moments with your little one.`;
-  const columns =
+  const rawColumns =
     footer?.columns?.length && footer.columns.some((c) => c.links.length)
       ? footer.columns
       : [
           {
             title: "Shop",
-            links: navLinks.map((l) => ({ label: l.name, href: l.href })),
+            visible: true,
+            links: navLinks.map((l) => ({
+              label: l.name,
+              href: l.href,
+              visible: true,
+            })),
           },
           {
             title: "Customer Care",
-            links: fallbackCareLinks.map((l) => ({ label: l.label, href: l.href })),
+            visible: true,
+            links: fallbackCareLinks.map((l) => ({
+              label: l.label,
+              href: l.href,
+              visible: true,
+            })),
           },
         ];
+  const columns = rawColumns
+    .filter((col) => col.visible !== false)
+    .map((col) => ({
+      ...col,
+      links: col.links.filter((link) => link.visible !== false),
+    }))
+    .filter((col) => col.links.length > 0);
   const showContact = footer?.showContact !== false;
   const showSocial = footer?.showSocial !== false;
   const logoSrc = site.logos.primary || "/images/logo-wordmark.png";
+  const copyright =
+    footer?.copyrightText?.trim() ||
+    `© ${year} ${site.legalName || siteConfig.legalName}. All rights reserved.`;
 
   return (
     <footer className="border-t border-pb-border bg-white">
@@ -130,9 +150,7 @@ export function Footer({
 
       <div className="border-t border-pb-border">
         <div className="pb-container flex flex-col items-center justify-between gap-3 py-6 text-sm text-pb-muted sm:flex-row md:py-7">
-          <p>
-            © {year} {site.legalName || siteConfig.legalName}. All rights reserved.
-          </p>
+          <p>{copyright}</p>
           {showSocial ? (
             <ul className="flex items-center gap-3">
               <li>
