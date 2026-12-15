@@ -8,8 +8,14 @@ import {
   storeTodayDateString,
 } from "@/lib/store-time";
 
+export type NormalizeDiscountRuleOptions = {
+  /** Preserve leading/trailing spaces while editing in admin inputs. */
+  preserveInput?: boolean;
+};
+
 export function normalizeDiscountRulesPayload(
   raw: unknown,
+  opts?: NormalizeDiscountRuleOptions,
 ): DiscountRulesPayload {
   const rulesIn =
     raw &&
@@ -20,7 +26,7 @@ export function normalizeDiscountRulesPayload(
   const rules: DiscountRule[] = [];
   const seen = new Set<string>();
   for (const item of rulesIn) {
-    const rule = normalizeDiscountRule(item);
+    const rule = normalizeDiscountRule(item, opts);
     if (!rule || seen.has(rule.id)) continue;
     seen.add(rule.id);
     rules.push(rule);
@@ -28,7 +34,10 @@ export function normalizeDiscountRulesPayload(
   return { rules };
 }
 
-export function normalizeDiscountRule(raw: unknown): DiscountRule | null {
+export function normalizeDiscountRule(
+  raw: unknown,
+  opts?: NormalizeDiscountRuleOptions,
+): DiscountRule | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   const id = String(r.id || "").trim();
@@ -59,11 +68,16 @@ export function normalizeDiscountRule(raw: unknown): DiscountRule | null {
   // Numeric discount badge is always derived from type/value so CMS text
   // cannot drift (e.g. "40% OFF" on a 33% rule). Campaign labels stay freeform.
   const badgeLabel = formatDiscountRuleBadgeLabel({ type, value });
+  const preserveInput = opts?.preserveInput === true;
+  const rawInternalName = String(r.internalName ?? "");
+  const rawDealLabel = String(r.dealLabel ?? "");
   return {
     id,
-    internalName: String(r.internalName || "").trim() || "Untitled rule",
+    internalName: preserveInput
+      ? rawInternalName
+      : rawInternalName.trim() || "Untitled rule",
     badgeLabel,
-    dealLabel: String(r.dealLabel || "").trim(),
+    dealLabel: preserveInput ? rawDealLabel : rawDealLabel.trim(),
     type,
     value,
     enabled,
