@@ -10,6 +10,7 @@ export function ProductGallery({
   name,
   saleBadge,
   dealBadge,
+  available = true,
 }: {
   images: GalleryImage[];
   name: string;
@@ -17,6 +18,8 @@ export function ProductGallery({
   saleBadge?: string | null;
   /** Festival / deal name tag under the discount badge. */
   dealBadge?: string | null;
+  /** Whether the product is currently in stock. */
+  available?: boolean;
 }) {
   const [active, setActive] = useState(0);
   const [zoomed, setZoomed] = useState(false);
@@ -54,15 +57,20 @@ export function ProductGallery({
           sizes="(max-width:768px) 100vw, 50vw"
           className="pb-gallery-fade pb-media-swap object-contain p-2 md:p-3"
         />
-        {saleBadge || dealBadge ? (
-          <div className="pointer-events-none absolute left-0 top-0 z-[2] flex max-w-[85%] flex-col items-start gap-1">
+        {!available || saleBadge || dealBadge ? (
+          <div className="pointer-events-none absolute left-3 top-3 z-[2] flex max-w-[85%] flex-col items-start gap-1.5">
+            {!available ? (
+              <span className="rounded-md bg-red-700 px-3 py-1 text-xs font-bold uppercase tracking-wider text-white shadow-md">
+                Out of stock
+              </span>
+            ) : null}
             {saleBadge ? (
-              <span className="rounded-br-xl bg-pb-pink-dark px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
+              <span className="rounded-md bg-pb-pink-dark px-3 py-1.5 text-xs font-bold uppercase tracking-wide text-white shadow-sm">
                 {saleBadge}
               </span>
             ) : null}
             {dealBadge ? (
-              <span className="rounded-br-lg bg-pb-charcoal px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
+              <span className="rounded-md bg-pb-charcoal px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm">
                 {dealBadge}
               </span>
             ) : null}

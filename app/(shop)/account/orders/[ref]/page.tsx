@@ -6,6 +6,11 @@ import { formatPkr } from "@/content/catalog";
 import { getSessionUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
 import { getOrderByReference } from "@/lib/commerce/orders";
+import {
+  formatOrderPaymentMethod,
+  formatOrderStatusLabel,
+  formatPaymentStatusLabel,
+} from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ ref: string }> };
 
@@ -32,10 +37,14 @@ export default async function AccountOrderDetailPage({ params }: Props) {
 
   return (
     <div className="pb-container py-10 md:py-12">
-      <PageHeader title={order.reference} description={`Status: ${order.status}`} />
+      <PageHeader
+        title={order.reference}
+        description={`Status: ${formatOrderStatusLabel(order.status)}`}
+      />
       <div className="max-w-2xl space-y-3 rounded-2xl border border-pb-border bg-white p-5 text-sm">
         <p>
-          Payment: {order.paymentMethod} · {order.paymentStatus}
+          Payment: {formatOrderPaymentMethod(order.paymentMethod)} ·{" "}
+          {formatPaymentStatusLabel(order.paymentStatus)}
         </p>
         <p>Total: {formatPkr(order.totalPkr)}</p>
         <ul className="divide-y divide-pb-border">

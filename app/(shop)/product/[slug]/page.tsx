@@ -125,6 +125,7 @@ export default async function ProductPage({ params }: Props) {
               name={product.name}
               saleBadge={saleBadge}
               dealBadge={dealBadge}
+              available={product.available}
             />
 
             <div>
@@ -188,10 +189,10 @@ export default async function ProductPage({ params }: Props) {
 
               {!product.available ? (
                 <p
-                  className="mt-2 rounded-xl bg-pb-blush px-4 py-2 text-sm font-semibold text-pb-charcoal pb-pdp-meta-swap"
+                  className="mt-2 inline-flex items-center rounded-lg bg-red-700 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-white shadow-sm pb-pdp-meta-swap"
                   key={`stock-${product.id}`}
                 >
-                  Currently out of stock
+                  Out of stock
                 </p>
               ) : (
                 <p

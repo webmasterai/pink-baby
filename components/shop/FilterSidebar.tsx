@@ -326,9 +326,23 @@ export function FilterSidebar({
       </fieldset>
 
       <fieldset className="mb-4">
-        <legend className="mb-2 text-sm font-bold text-pb-charcoal">
-          Baby’s age
-        </legend>
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <legend className="text-sm font-bold text-pb-charcoal">
+            Baby’s age
+          </legend>
+          {draft.ageMonths !== "" && draft.ageMonths != null ? (
+            <button
+              type="button"
+              className="text-xs font-semibold text-pb-pink hover:underline"
+              onClick={() => {
+                writeStoredAgePreference({ status: "dismissed" });
+                commit({ ...draft, ageMonths: "" }, true);
+              }}
+            >
+              Reset
+            </button>
+          ) : null}
+        </div>
         <p className="mb-2 text-[11px] leading-snug text-pb-muted">
           Exact age in completed months. Only products verified for that age are
           shown.
@@ -340,6 +354,14 @@ export function FilterSidebar({
             value={draft.ageMonths === "" ? "" : String(draft.ageMonths)}
             onChange={(e) => {
               const v = e.target.value;
+              if (v === "") {
+                writeStoredAgePreference({ status: "dismissed" });
+              } else {
+                writeStoredAgePreference({
+                  status: "selected",
+                  ageMonths: Number(v),
+                });
+              }
               commit({
                 ...draft,
                 ageMonths: v === "" ? "" : Number(v),
@@ -391,7 +413,10 @@ export function FilterSidebar({
       <Link
         href={clearHref}
         className="pb-btn pb-btn-outline w-full text-sm"
-        onClick={onApplied}
+        onClick={() => {
+          writeStoredAgePreference({ status: "dismissed" });
+          onApplied?.();
+        }}
       >
         Clear filters
       </Link>
@@ -515,6 +540,7 @@ export function FilterDrawer({
       (state.availability ? 1 : 0) +
       (state.onSale ? 1 : 0) +
       (state.minPrice || state.maxPrice ? 1 : 0) +
+      (state.ageMonths !== "" && state.ageMonths != null ? 1 : 0) +
       (state.q ? 1 : 0),
     [state],
   );

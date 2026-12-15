@@ -418,10 +418,6 @@ export function CartView({
       return;
     }
     const age = sourceLine?.item.buyerBabyAge;
-    if (!age) {
-      router.push(`/product/${product.slug}`);
-      return;
-    }
     const max = maxPurchasableQty(product);
     if (max < 1) return;
     setAddBusyId(product.id);

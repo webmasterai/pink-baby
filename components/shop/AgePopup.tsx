@@ -10,11 +10,17 @@ import {
   formatBabyAgeLabel,
   parseAgeMonthsParam,
   pathsExcludedFromAgePopup,
+  readLastActiveAt,
   readStoredAgePreference,
+  readVisitPromptShown,
+  shouldPromptBabyAgePopup,
+  writeLastActiveAt,
   writeStoredAgePreference,
+  writeVisitPromptShown,
 } from "@/lib/baby-age";
 
 const SHOW_DELAY_MS = 900;
+const ACTIVITY_THROTTLE_MS = 30_000;
 
 export function AgePopup() {
   const router = useRouter();
@@ -30,33 +36,91 @@ export function AgePopup() {
   const [openClass, setOpenClass] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   const closingRef = useRef(false);
-  const decidedRef = useRef(false);
+  const lastTouchRef = useRef(0);
 
   useEffect(() => {
-    if (decidedRef.current) return;
-    if (pathsExcludedFromAgePopup(pathname)) return;
+    if (pathsExcludedFromAgePopup(pathname)) {
+      writeLastActiveAt();
+      return;
+    }
 
     const urlAge = parseAgeMonthsParam(
       searchParams.get(AGE_QUERY_PARAM) || undefined,
     );
     if (urlAge != null) {
       writeStoredAgePreference({ status: "selected", ageMonths: urlAge });
-      decidedRef.current = true;
+      writeVisitPromptShown(true);
+      writeLastActiveAt();
+      return;
+    }
+
+    const shouldShow = shouldPromptBabyAgePopup({
+      pathname,
+      urlAge,
+      visitShown: readVisitPromptShown(),
+      lastActiveAt: readLastActiveAt(),
+    });
+
+    if (!shouldShow) {
+      writeLastActiveAt();
       return;
     }
 
     const stored = readStoredAgePreference();
-    if (stored) {
-      decidedRef.current = true;
-      return;
-    }
-
     const timer = window.setTimeout(() => {
-      decidedRef.current = true;
+      if (stored?.status === "selected") {
+        setSelected(stored.ageMonths);
+      }
+      writeVisitPromptShown(true);
+      writeLastActiveAt();
       setOpen(true);
     }, SHOW_DELAY_MS);
     return () => window.clearTimeout(timer);
   }, [pathname, searchParams]);
+
+  useEffect(() => {
+    function recordActivity() {
+      const now = Date.now();
+      if (now - lastTouchRef.current < ACTIVITY_THROTTLE_MS) return;
+      lastTouchRef.current = now;
+      writeLastActiveAt(now);
+    }
+
+    function onVisibilityChange() {
+      if (document.visibilityState !== "visible") return;
+      if (open || pathsExcludedFromAgePopup(pathname)) return;
+      const urlAge = parseAgeMonthsParam(
+        searchParams.get(AGE_QUERY_PARAM) || undefined,
+      );
+      if (
+        shouldPromptBabyAgePopup({
+          pathname,
+          urlAge,
+          visitShown: readVisitPromptShown(),
+          lastActiveAt: readLastActiveAt(),
+        })
+      ) {
+        const stored = readStoredAgePreference();
+        if (stored?.status === "selected") {
+          setSelected(stored.ageMonths);
+        }
+        writeVisitPromptShown(true);
+        writeLastActiveAt();
+        setOpen(true);
+      } else {
+        writeLastActiveAt();
+      }
+    }
+
+    window.addEventListener("pointerdown", recordActivity, { passive: true });
+    window.addEventListener("keydown", recordActivity, { passive: true });
+    document.addEventListener("visibilitychange", onVisibilityChange);
+    return () => {
+      window.removeEventListener("pointerdown", recordActivity);
+      window.removeEventListener("keydown", recordActivity);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
+    };
+  }, [open, pathname, searchParams]);
 
   useEffect(() => {
     if (!open) return;
@@ -116,11 +180,15 @@ export function AgePopup() {
 
   function dismiss() {
     writeStoredAgePreference({ status: "dismissed" });
+    writeVisitPromptShown(true);
+    writeLastActiveAt();
     closeVisual();
   }
 
   function browseAll() {
     writeStoredAgePreference({ status: "dismissed" });
+    writeVisitPromptShown(true);
+    writeLastActiveAt();
     closeVisual(() => {
       router.push("/search");
     });
@@ -129,8 +197,13 @@ export function AgePopup() {
   function showProducts() {
     if (selected == null) return;
     writeStoredAgePreference({ status: "selected", ageMonths: selected });
+    writeVisitPromptShown(true);
+    writeLastActiveAt();
     closeVisual(() => {
-      router.push(`/search?${AGE_QUERY_PARAM}=${selected}`);
+      const targetPath = pathname.startsWith("/category/")
+        ? pathname
+        : "/search";
+      router.push(`${targetPath}?${AGE_QUERY_PARAM}=${selected}`);
     });
   }
 

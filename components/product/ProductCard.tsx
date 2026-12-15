@@ -15,10 +15,6 @@ import {
   resolveProductHighlightFacts,
   shouldBoostCardImage,
 } from "@/lib/product-content";
-import {
-  resolveQuickAddBuyerBabyAge,
-  type CartBuyerBabyAge,
-} from "@/lib/cart-buyer-age";
 import { snapshotFromProduct } from "@/lib/cart-product";
 import {
   resolveEffectiveProductPricing,
@@ -31,13 +27,7 @@ import {
 } from "@/lib/commerce/size-variations";
 import {
   formatAgeSuitabilitySentence,
-  normalizeAgeMonths,
-  readStoredAgePreference,
 } from "@/lib/baby-age";
-import {
-  BabyAgePicker,
-  type BabyAgePickerHandle,
-} from "@/components/product/BabyAgePicker";
 import { useDiscountRules } from "@/components/shop/DiscountRulesProvider";
 import { MOTION } from "@/lib/motion";
 import { useRouter } from "next/navigation";
@@ -133,13 +123,7 @@ export function ProductCard({
     }
     setAddError(false);
     setAdding(true);
-    const result = addItem(
-      product.id,
-      1,
-      undefined,
-      undefined,
-      resolveQuickAddBuyerBabyAge(),
-    );
+    const result = addItem(product.id, 1);
     if (result?.ok !== false) {
       setAddedPulse(true);
       window.setTimeout(() => {
@@ -241,24 +225,24 @@ export function ProductCard({
           </button>
         </div>
 
-        <div className="pointer-events-none absolute left-0 top-0 z-10 flex max-w-[75%] flex-col items-start gap-1">
+        <div className="pointer-events-none absolute left-2 top-2 z-10 flex max-w-[calc(100%-4.25rem)] flex-col items-start gap-1">
+          {!product.available ? (
+            <span className="rounded-md bg-red-700 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wide text-white shadow-md sm:px-2.5 sm:py-1 sm:text-[10px] sm:tracking-wider md:text-[11px]">
+              Out of stock
+            </span>
+          ) : null}
           {saleBadge ? (
-            <span className="rounded-br-xl bg-pb-pink-dark px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm md:text-[11px]">
+            <span className="rounded-md bg-pb-pink-dark px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm md:text-[11px]">
               {saleBadge}
             </span>
           ) : null}
           {dealBadge ? (
-            <span className="rounded-br-lg bg-pb-charcoal px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+            <span className="rounded-md bg-pb-charcoal px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
               {dealBadge}
             </span>
           ) : null}
-          {!product.available ? (
-            <span className="rounded-br-lg bg-pb-charcoal/85 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">
-              Out of stock
-            </span>
-          ) : null}
           {product.isNewArrival ? (
-            <span className="rounded-br-lg bg-pb-pink px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
+            <span className="rounded-md bg-pb-pink px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm">
               New
             </span>
           ) : null}
@@ -328,8 +312,10 @@ export function ProductCard({
         )}
 
         <p
-          className={`mt-1.5 text-[0.6875rem] font-semibold md:text-xs ${
-            product.available ? "text-emerald-700" : "text-pb-muted"
+          className={`mt-1.5 text-[0.6875rem] md:text-xs ${
+            product.available
+              ? "font-semibold text-emerald-700"
+              : "font-bold text-red-700"
           }`}
         >
           {product.available ? "In stock" : "Out of stock"}
@@ -358,35 +344,44 @@ export function ProductCard({
             )}
           </div>
 
-          <button
-            type="button"
-            className={[
-              "pb-product-cart-btn",
-              adding && !addedPulse ? "is-pending" : "",
-              addedPulse ? "is-confirmed pb-added-pulse" : "",
-              addError ? "is-error" : "",
-              !product.available ? "is-disabled" : "",
-            ]
-              .filter(Boolean)
-              .join(" ")}
-            disabled={cartDisabled}
-            onClick={onPrimaryAction}
-            aria-label={cartLabel}
-            aria-live="polite"
-            title={cartLabel}
-          >
-            <IconShoppingCart aria-hidden="true" />
-            <span className="pb-product-cart-label">
-              {addedPulse ? (
-                <span className="pb-atc-confirm">
-                  <span className="pb-atc-check" aria-hidden="true" />
-                  Added
-                </span>
-              ) : (
-                cartLabel
-              )}
-            </span>
-          </button>
+          {!product.available ? (
+            <Link
+              href={href}
+              className="pb-product-cart-btn"
+              aria-label={`Read more about ${product.name}`}
+            >
+              <span className="pb-product-cart-label">Read more</span>
+            </Link>
+          ) : (
+            <button
+              type="button"
+              className={[
+                "pb-product-cart-btn",
+                adding && !addedPulse ? "is-pending" : "",
+                addedPulse ? "is-confirmed pb-added-pulse" : "",
+                addError ? "is-error" : "",
+              ]
+                .filter(Boolean)
+                .join(" ")}
+              disabled={cartDisabled}
+              onClick={onPrimaryAction}
+              aria-label={cartLabel}
+              aria-live="polite"
+              title={cartLabel}
+            >
+              <IconShoppingCart aria-hidden="true" />
+              <span className="pb-product-cart-label">
+                {addedPulse ? (
+                  <span className="pb-atc-confirm">
+                    <span className="pb-atc-check" aria-hidden="true" />
+                    Added
+                  </span>
+                ) : (
+                  cartLabel
+                )}
+              </span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -400,8 +395,6 @@ export function ProductCard({
   );
 }
 
-type QvAgeMode = "unset" | "months" | "gift_or_unsure";
-
 function QuickViewModal({
   product,
   onClose,
@@ -412,8 +405,6 @@ function QuickViewModal({
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
-  const agePickerRef = useRef<BabyAgePickerHandle>(null);
-  const forBabyRef = useRef<HTMLButtonElement>(null);
   const prevFocus = useRef<HTMLElement | null>(null);
   const router = useRouter();
   const { addItem } = useCart();
@@ -427,10 +418,6 @@ function QuickViewModal({
   const [adding, setAdding] = useState(false);
   const [addedPulse, setAddedPulse] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [ageMode, setAgeMode] = useState<QvAgeMode>("unset");
-  const [ageMonths, setAgeMonths] = useState<number | null>(null);
-  const [ageReminder, setAgeReminder] = useState<string | null>(null);
-  const reminderTimerRef = useRef<number | null>(null);
 
   const images = useMemo(() => galleryImages(product), [product]);
   const activeImage = images[Math.min(imageIndex, Math.max(images.length - 1, 0))];
@@ -528,32 +515,6 @@ function QuickViewModal({
     ? sizeChosen && sizeReady && qty >= 1 && qty <= maxQty
     : product.available && qty >= 1 && qty <= 99;
 
-  const resolvedBuyerAge: CartBuyerBabyAge | null =
-    ageMode === "gift_or_unsure"
-      ? { kind: "gift_or_unsure" }
-      : ageMode === "months" && ageMonths != null
-        ? { kind: "months", months: ageMonths }
-        : null;
-
-  function clearReminderSoon() {
-    if (reminderTimerRef.current != null) {
-      window.clearTimeout(reminderTimerRef.current);
-    }
-    reminderTimerRef.current = window.setTimeout(() => {
-      setAgeReminder(null);
-      reminderTimerRef.current = null;
-    }, 2000);
-  }
-
-  function showAgeReminder(message: string, focus: "recipient" | "age") {
-    setAgeReminder(message);
-    clearReminderSoon();
-    window.setTimeout(() => {
-      if (focus === "age") agePickerRef.current?.focus();
-      else forBabyRef.current?.focus();
-    }, 0);
-  }
-
   function requestClose() {
     if (closingRef.current) return;
     closingRef.current = true;
@@ -582,19 +543,6 @@ function QuickViewModal({
       );
       return;
     }
-    if (ageMode === "unset") {
-      showAgeReminder("Please choose who this is for.", "recipient");
-      return;
-    }
-    if (ageMode === "months" && ageMonths == null) {
-      showAgeReminder("Please select your baby’s age.", "age");
-      return;
-    }
-    if (!resolvedBuyerAge) {
-      showAgeReminder("Please choose who this is for.", "recipient");
-      return;
-    }
-    setAgeReminder(null);
     setAdding(true);
     const variantKey =
       hasSizes && selectedVariation
@@ -605,10 +553,9 @@ function QuickViewModal({
       qty,
       variantKey,
       snapshotFromProduct(product),
-      resolvedBuyerAge,
     );
     if (!result.ok) {
-      setError("Could not add to cart.");
+      setError(result.error || "Unable to add this item to your cart.");
       setAdding(false);
       return;
     }
@@ -623,18 +570,6 @@ function QuickViewModal({
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const stored = readStoredAgePreference();
-    if (stored?.status === "selected") {
-      const months = normalizeAgeMonths(stored.ageMonths);
-      if (months != null) {
-        setAgeMode("months");
-        setAgeMonths(months);
-      }
-    }
-  }, [mounted]);
 
   useEffect(() => {
     if (!mounted) return;
@@ -670,9 +605,6 @@ function QuickViewModal({
     return () => {
       document.body.style.overflow = prev;
       document.removeEventListener("keydown", onKey);
-      if (reminderTimerRef.current != null) {
-        window.clearTimeout(reminderTimerRef.current);
-      }
       prevFocus.current?.focus?.();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- close via requestClose
@@ -735,6 +667,11 @@ function QuickViewModal({
                   No image
                 </div>
               )}
+              {!product.available || (hasSizes && sizeChosen && !sizeReady) ? (
+                <span className="pointer-events-none absolute left-2 top-2 z-10 rounded-md bg-red-700 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider text-white shadow-md">
+                  Out of stock
+                </span>
+              ) : null}
             </div>
             {images.length > 1 ? (
               <div className="flex flex-wrap gap-2" role="tablist" aria-label="Product images">
@@ -968,65 +905,6 @@ function QuickViewModal({
                       ? "Out of stock"
                       : "Add to cart"}
               </button>
-            </div>
-
-            <div className="mt-4">
-              <p className="text-sm font-semibold text-pb-charcoal">Who is this for?</p>
-              <div className="mt-1.5 flex flex-wrap gap-1.5">
-                <button
-                  ref={forBabyRef}
-                  type="button"
-                  className={`rounded-md border px-2.5 py-1.5 text-sm font-semibold ${
-                    ageMode === "months"
-                      ? "border-pb-pink bg-pb-blush/50 text-pb-charcoal"
-                      : "border-pb-border text-pb-muted hover:border-pb-pink/40"
-                  }`}
-                  aria-pressed={ageMode === "months"}
-                  onClick={() => {
-                    setAgeMode("months");
-                    setAgeReminder(null);
-                    setError(null);
-                  }}
-                >
-                  For my baby
-                </button>
-                <button
-                  type="button"
-                  className={`rounded-md border px-2.5 py-1.5 text-sm font-semibold ${
-                    ageMode === "gift_or_unsure"
-                      ? "border-pb-pink bg-pb-blush/50 text-pb-charcoal"
-                      : "border-pb-border text-pb-muted hover:border-pb-pink/40"
-                  }`}
-                  aria-pressed={ageMode === "gift_or_unsure"}
-                  onClick={() => {
-                    setAgeMode("gift_or_unsure");
-                    setAgeReminder(null);
-                    setError(null);
-                  }}
-                >
-                  Buying as a gift
-                </button>
-              </div>
-              {ageMode === "months" ? (
-                <BabyAgePicker
-                  ref={agePickerRef}
-                  value={ageMonths}
-                  onChange={(months) => {
-                    setAgeMonths(months);
-                    setAgeReminder(null);
-                    setError(null);
-                  }}
-                />
-              ) : null}
-              {ageReminder ? (
-                <p
-                  className="mt-2 text-xs font-semibold text-amber-800"
-                  role="status"
-                  aria-live="assertive"
-                >
-                  {ageReminder}
-                </p>
-              ) : null}
             </div>
 
             <Link

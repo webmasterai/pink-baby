@@ -34,10 +34,7 @@ export default async function CheckoutPage({ searchParams }: PageProps) {
     <div className="pb-container py-10 md:py-12">
       <PageHeader
         title={cms?.title || "Checkout"}
-        description={
-          cms?.intro ||
-          "Guest checkout is available. Card and bank options appear only when configured."
-        }
+        description={cms?.intro || "Guest checkout is available."}
       />
       {help ? (
         <p className="mx-auto -mt-4 mb-8 max-w-2xl text-center text-sm text-pb-muted">
