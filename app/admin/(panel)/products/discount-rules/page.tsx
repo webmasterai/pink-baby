@@ -309,7 +309,8 @@ export default function AdminDiscountRulesPage() {
   const doc = useCmsDocument<DiscountRulesPayload>("discount_rules");
   const raw = doc.payload;
   const p = useMemo(
-    () => (raw ? normalizeDiscountRulesPayload(raw) : null),
+    () =>
+      raw ? normalizeDiscountRulesPayload(raw, { preserveInput: true }) : null,
     [raw],
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);

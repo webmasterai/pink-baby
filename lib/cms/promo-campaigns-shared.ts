@@ -20,8 +20,14 @@ export function pathsExcludedFromPromoPopup(pathname: string): boolean {
   return false;
 }
 
+export type NormalizePromoOptions = {
+  /** Preserve leading/trailing spaces & line breaks while editing in admin inputs. */
+  preserveInput?: boolean;
+};
+
 export function normalizePromoCampaignsPayload(
   raw: unknown,
+  opts?: NormalizePromoOptions,
 ): PromoCampaignsPayload {
   const campaignsIn =
     raw &&
@@ -32,7 +38,7 @@ export function normalizePromoCampaignsPayload(
   const campaigns: PromoCampaign[] = [];
   const seen = new Set<string>();
   for (const item of campaignsIn) {
-    const c = normalizePromoCampaign(item);
+    const c = normalizePromoCampaign(item, opts);
     if (!c || seen.has(c.id)) continue;
     seen.add(c.id);
     campaigns.push(c);
@@ -40,22 +46,34 @@ export function normalizePromoCampaignsPayload(
   return { campaigns };
 }
 
-export function normalizePromoCampaign(raw: unknown): PromoCampaign | null {
+export function normalizePromoCampaign(
+  raw: unknown,
+  opts?: NormalizePromoOptions,
+): PromoCampaign | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   const id = String(r.id || "").trim();
   if (!id) return null;
-  const title = String(r.title || "").trim();
-  const message = String(r.message || "").trim();
+  const preserveInput = opts?.preserveInput === true;
+  const rawTitle = String(r.title ?? "");
+  const rawMessage = String(r.message ?? "");
+  const rawImageAlt = String(r.imageAlt ?? "");
+  const rawOfferBadge = String(r.offerBadge ?? "");
+  const rawCtaLabel = String(r.ctaLabel ?? "");
+
+  const title = preserveInput ? rawTitle : rawTitle.trim();
+  const message = preserveInput ? rawMessage : rawMessage.trim();
   const image = String(r.image || "").trim();
-  const imageAlt = String(r.imageAlt || "").trim();
-  const offerBadge = String(r.offerBadge || "").trim();
+  const imageAlt = preserveInput ? rawImageAlt : rawImageAlt.trim();
+  const offerBadge = preserveInput ? rawOfferBadge : rawOfferBadge.trim();
   const imageFit = r.imageFit === "cover" ? "cover" : "contain";
   const imageObjectPosition = String(r.imageObjectPosition || "")
     .trim()
     .slice(0, 40);
-  const ctaLabel = String(r.ctaLabel || "").trim();
-  const ctaHref = sanitizeCtaHref(String(r.ctaHref || "").trim());
+  const ctaLabel = preserveInput ? rawCtaLabel : rawCtaLabel.trim() || "Shop now";
+  const ctaHref = preserveInput
+    ? String(r.ctaHref ?? "")
+    : sanitizeCtaHref(String(r.ctaHref || "").trim());
   const discountRuleIdsRaw = Array.isArray(r.discountRuleIds)
     ? r.discountRuleIds
     : [];
@@ -84,8 +102,8 @@ export function normalizePromoCampaign(raw: unknown): PromoCampaign | null {
     offerBadge,
     imageFit,
     imageObjectPosition,
-    ctaLabel: ctaLabel || "Shop now",
-    ctaHref: ctaHref || "/sale",
+    ctaLabel,
+    ctaHref: preserveInput ? ctaHref : ctaHref || "/sale",
     discountRuleIds,
     startsOn,
     endsOn,

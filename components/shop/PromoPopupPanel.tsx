@@ -306,7 +306,7 @@ export function PromoPopupPanel({
         {campaign.message ? (
           <p
             id={descId}
-            className="pb-promo-message m-0 max-w-md text-base leading-relaxed text-pb-muted"
+            className="pb-promo-message m-0 max-w-md whitespace-pre-line text-base leading-relaxed text-pb-muted"
           >
             {campaign.message}
           </p>

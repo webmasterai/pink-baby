@@ -98,7 +98,8 @@ export default function AdminPromotionsPage() {
   const doc = useCmsDocument<PromoCampaignsPayload>("promo_campaigns");
   const raw = doc.payload;
   const p = useMemo(
-    () => (raw ? normalizePromoCampaignsPayload(raw) : null),
+    () =>
+      raw ? normalizePromoCampaignsPayload(raw, { preserveInput: true }) : null,
     [raw],
   );
   const [selectedId, setSelectedId] = useState<string | null>(null);
