@@ -164,6 +164,14 @@ export const addressSchema = z.object({
   isDefault: z.boolean().optional(),
 });
 
+export function isValidPhone(raw: string): boolean {
+  const cleaned = raw.trim();
+  if (!cleaned || cleaned.length > 30) return false;
+  if (!/^\+?[\d\s\-().]+$/.test(cleaned)) return false;
+  const digits = cleaned.replace(/\D/g, "");
+  return digits.length >= 10 && digits.length <= 15;
+}
+
 export const checkoutSchema = z.object({
   fullName: z
     .string()
@@ -180,8 +188,9 @@ export const checkoutSchema = z.object({
   phone: z
     .string()
     .trim()
-    .min(7)
-    .max(30)
+    .min(10, "Please enter a valid phone number.")
+    .max(30, "Phone number is too long.")
+    .refine(isValidPhone, { message: "Please enter a valid phone number." })
     .transform((v) => sanitizeText(v, 30)),
   line1: z
     .string()
@@ -220,6 +229,11 @@ export const checkoutSchema = z.object({
     .max(500)
     .optional()
     .transform((v) => (v ? sanitizeText(v, 500) : "")),
+  acceptedTerms: z
+    .boolean()
+    .refine((v) => v === true, {
+      message: "Please read and agree to the Terms and Conditions.",
+    }),
   idempotencyKey: z.string().min(8).max(80),
   items: z
     .array(
@@ -228,15 +242,18 @@ export const checkoutSchema = z.object({
         quantity: z.number().int().min(1).max(99),
         variantKey: z.string().max(200).optional(),
         claimedUnitPrice: z.number().optional().nullable(),
-        buyerBabyAge: z.discriminatedUnion("kind", [
-          z.object({
-            kind: z.literal("months"),
-            months: z.number().int().min(0).max(36),
-          }),
-          z.object({
-            kind: z.literal("gift_or_unsure"),
-          }),
-        ]),
+        buyerBabyAge: z
+          .discriminatedUnion("kind", [
+            z.object({
+              kind: z.literal("months"),
+              months: z.number().int().min(0).max(36),
+            }),
+            z.object({
+              kind: z.literal("gift_or_unsure"),
+            }),
+          ])
+          .optional()
+          .nullable(),
       }),
     )
     .min(1)

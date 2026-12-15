@@ -180,12 +180,6 @@ export function validateCartLines(inputs: CartLineInput[]): CartValidationResult
     }
 
     const buyerBabyAge = normalizeBuyerBabyAge(input.buyerBabyAge);
-    if (!buyerBabyAge) {
-      errors.push(
-        `Select who you are buying ${product.name} for (baby age, or gift / not sure).`,
-      );
-      continue;
-    }
 
     lines.push({
       productId: product.id,
@@ -196,7 +190,7 @@ export function validateCartLines(inputs: CartLineInput[]): CartValidationResult
         ? sizeVariantKey(parseSizeVariantKey(variantKey)!)
         : variantKey,
       variantLabel,
-      buyerBabyAge,
+      buyerBabyAge: buyerBabyAge ?? null,
       quantity: qty,
       unitPricePkr: Math.round(unit),
       lineTotalPkr: Math.round(unit) * qty,

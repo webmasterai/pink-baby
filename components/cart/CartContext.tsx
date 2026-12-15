@@ -22,6 +22,7 @@ const STORAGE_KEY = "pb-cart";
 
 export type AddItemResult = {
   ok: boolean;
+  error?: string;
   productId: string;
   variantKey?: string;
   buyerBabyAge?: CartBuyerBabyAge;
@@ -222,17 +223,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       if (!productId) {
         return {
           ok: false,
+          error: "Product information is missing. Please refresh and try again.",
           productId,
           variantKey,
           buyerBabyAge: age,
-          quantityAdded: 0,
-        };
-      }
-      if (!age) {
-        return {
-          ok: false,
-          productId,
-          variantKey,
           quantityAdded: 0,
         };
       }
@@ -333,12 +327,6 @@ export function CartProvider({ children }: { children: ReactNode }) {
         undefined;
       if (!input.to.productId) {
         return { ok: false, error: "Missing replacement product." };
-      }
-      if (!age) {
-        return {
-          ok: false,
-          error: "Recipient age is required to replace this item.",
-        };
       }
       const qty = Math.max(1, Math.min(99, Math.floor(input.to.quantity) || 1));
 

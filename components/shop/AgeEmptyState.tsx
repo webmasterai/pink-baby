@@ -22,7 +22,7 @@ export function AgeEmptyState({ basePath, state }: Props) {
   return (
     <div className="rounded-2xl border border-dashed border-pb-border bg-pb-ivory px-6 py-12 text-center">
       <h2 className="font-display text-xl font-bold text-pb-charcoal">
-        No products for this age
+        No products found for this age
       </h2>
       <p className="mx-auto mt-2 max-w-md text-sm text-pb-muted">
         {ageMonths != null
@@ -35,7 +35,7 @@ export function AgeEmptyState({ basePath, state }: Props) {
           Change Age
         </Link>
         <ClearAgeLink href={browseAllHref} className="pb-btn pb-btn-outline">
-          Browse All Products
+          Reset
         </ClearAgeLink>
       </div>
     </div>

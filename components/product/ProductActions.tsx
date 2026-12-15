@@ -15,15 +15,6 @@ import { snapshotFromProduct } from "@/lib/cart-product";
 import { resolveEffectiveVariationPrice } from "@/lib/commerce/effective-pricing";
 import { useDiscountRules } from "@/components/shop/DiscountRulesProvider";
 import type { Product } from "@/content/products-client";
-import { type CartBuyerBabyAge } from "@/lib/cart-buyer-age";
-import {
-  normalizeAgeMonths,
-  readStoredAgePreference,
-} from "@/lib/baby-age";
-import {
-  BabyAgePicker,
-  type BabyAgePickerHandle,
-} from "@/components/product/BabyAgePicker";
 import { ProductShare } from "@/components/product/ProductShare";
 import { MOTION } from "@/lib/motion";
 
@@ -47,11 +38,6 @@ type Props = {
   /** Full product when available — used for cart display of CMS-only items. */
   product?: Product;
 };
-
-type AgeMode = "unset" | "months" | "gift_or_unsure";
-type AtcReminder = "recipient" | "age" | null;
-
-const REMINDER_MS = 2000;
 
 export function ProductActions({
   productId,
@@ -91,65 +77,6 @@ export function ProductActions({
   const [addedPulse, setAddedPulse] = useState(false);
   const [adding, setAdding] = useState(false);
   const [heartPop, setHeartPop] = useState(false);
-
-  const [ageMode, setAgeMode] = useState<AgeMode>("unset");
-  /** null until the customer chooses — never default unknown shoppers to newborn (0). */
-  const [ageMonths, setAgeMonths] = useState<number | null>(null);
-  const [atcReminder, setAtcReminder] = useState<AtcReminder>(null);
-  const reminderTimerRef = useRef<number | null>(null);
-  const recipientRef = useRef<HTMLDivElement>(null);
-  const agePickerRef = useRef<BabyAgePickerHandle>(null);
-  const forBabyBtnRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    // Prefill only when the customer previously supplied an age — never invent newborn.
-    const stored = readStoredAgePreference();
-    if (stored?.status !== "selected") return;
-    const months = normalizeAgeMonths(stored.ageMonths);
-    if (months == null) return;
-    setAgeMode("months");
-    setAgeMonths(months);
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (reminderTimerRef.current != null) {
-        window.clearTimeout(reminderTimerRef.current);
-      }
-    };
-  }, []);
-
-  function showReminder(kind: AtcReminder) {
-    if (reminderTimerRef.current != null) {
-      window.clearTimeout(reminderTimerRef.current);
-      reminderTimerRef.current = null;
-    }
-    setAtcReminder(kind);
-    reminderTimerRef.current = window.setTimeout(() => {
-      setAtcReminder(null);
-      reminderTimerRef.current = null;
-    }, REMINDER_MS);
-  }
-
-  useEffect(() => {
-    if (!atcReminder) return;
-    const id = window.setTimeout(() => {
-      if (atcReminder === "age") {
-        agePickerRef.current?.focus();
-        recipientRef.current?.scrollIntoView({
-          block: "nearest",
-          behavior: "smooth",
-        });
-      } else if (atcReminder === "recipient") {
-        forBabyBtnRef.current?.focus();
-        recipientRef.current?.scrollIntoView({
-          block: "nearest",
-          behavior: "smooth",
-        });
-      }
-    }, 0);
-    return () => window.clearTimeout(id);
-  }, [atcReminder]);
 
   const sizeChosen =
     hasSizes &&
@@ -197,13 +124,6 @@ export function ProductActions({
   const canPurchase = hasSizes ? sizeReady && sizeChosen : available;
   const addDisabled = hasSizes ? !canPurchase || adding : !available || adding;
 
-  const resolvedBuyerAge: CartBuyerBabyAge | null =
-    ageMode === "gift_or_unsure"
-      ? { kind: "gift_or_unsure" }
-      : ageMode === "months" && ageMonths != null
-        ? { kind: "months", months: ageMonths }
-        : null;
-
   const waHref = productWhatsAppHref({
     name: productName,
     sku: effectiveSku,
@@ -228,23 +148,10 @@ export function ProductActions({
       );
       return;
     }
-    if (ageMode === "unset") {
-      showReminder("recipient");
-      return;
-    }
-    if (ageMode === "months" && ageMonths == null) {
-      showReminder("age");
-      return;
-    }
-    if (!resolvedBuyerAge) {
-      showReminder(ageMode === "months" ? "age" : "recipient");
-      return;
-    }
     if (qty < 1 || qty > maxForSelection) {
       setError(`Quantity must be between 1 and ${maxForSelection}.`);
       return;
     }
-    setAtcReminder(null);
     setAdding(true);
     const snapshot = product
       ? snapshotFromProduct({
@@ -259,10 +166,9 @@ export function ProductActions({
       qty,
       variantKey || undefined,
       snapshot,
-      resolvedBuyerAge,
     );
     if (!result.ok) {
-      setError("Could not add to cart.");
+      setError(result.error || "Unable to add this item to your cart.");
       setAdding(false);
       return;
     }
@@ -272,13 +178,6 @@ export function ProductActions({
       setAdding(false);
     }, MOTION.confirm);
   }
-
-  const reminderText =
-    atcReminder === "age"
-      ? "Please select your baby’s age."
-      : atcReminder === "recipient"
-        ? "Please choose who this is for."
-        : null;
 
   return (
     <div className="space-y-3">
@@ -361,15 +260,6 @@ export function ProductActions({
 
       <div className="pb-pdp-actions">
         <div className="pb-pdp-atc-wrap">
-          {reminderText ? (
-            <p
-              className="pb-pdp-age-reminder"
-              role="status"
-              aria-live="assertive"
-            >
-              {reminderText}
-            </p>
-          ) : null}
           <button
             type="button"
             className={[
@@ -419,64 +309,6 @@ export function ProductActions({
           >
             WhatsApp
           </a>
-        </div>
-      </div>
-
-      <div ref={recipientRef} className="pb-pdp-recipient mt-4">
-        <p className="text-sm font-semibold text-pb-charcoal">Who is this for?</p>
-        <div className="mt-2">
-          <div
-            className="flex flex-wrap gap-2"
-            role="group"
-            aria-label="Who is this for"
-          >
-            <button
-              ref={forBabyBtnRef}
-              type="button"
-              className={`pb-pdp-recipient-option ${
-                ageMode === "months" ? "is-selected" : ""
-              }`}
-              aria-pressed={ageMode === "months"}
-              onClick={() => {
-                setAgeMode("months");
-                setAtcReminder(null);
-                setError(null);
-              }}
-            >
-              For my baby
-            </button>
-            <button
-              type="button"
-              className={`pb-pdp-recipient-option ${
-                ageMode === "gift_or_unsure" ? "is-selected" : ""
-              }`}
-              aria-pressed={ageMode === "gift_or_unsure"}
-              onClick={() => {
-                setAgeMode("gift_or_unsure");
-                setAtcReminder(null);
-                setError(null);
-              }}
-            >
-              Buying as a gift
-            </button>
-          </div>
-          {ageMode === "months" ? (
-            <BabyAgePicker
-              ref={agePickerRef}
-              value={ageMonths}
-              invalid={atcReminder === "age"}
-              onChange={(months) => {
-                setAgeMonths(months);
-                setAtcReminder(null);
-                setError(null);
-              }}
-            />
-          ) : null}
-          {ageMode === "gift_or_unsure" ? (
-            <p className="mt-3 text-xs text-pb-muted">
-              Gift / not sure — no baby age required for this item.
-            </p>
-          ) : null}
         </div>
       </div>
 

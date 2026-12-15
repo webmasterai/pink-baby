@@ -27,7 +27,7 @@ const schema = z.object({
         productId: z.string().min(1).max(64),
         quantity: z.number().int().min(1).max(99),
         variantKey: z.string().max(200).optional(),
-        buyerBabyAge: buyerBabyAgeSchema.optional(),
+        buyerBabyAge: buyerBabyAgeSchema.optional().nullable(),
       }),
     )
     .max(50),

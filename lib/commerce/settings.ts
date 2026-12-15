@@ -24,8 +24,7 @@ export function getPaymentMethods(): PaymentMethod[] {
     {
       id: "order_request",
       label: "Order request (confirm by phone / WhatsApp)",
-      description:
-        "Places a durable order request. Staff confirm availability, shipping, and payment separately. Not a paid checkout.",
+      description: "Our team will confirm your order by phone or WhatsApp.",
       enabled: true,
       requiresCredentials: false,
     },

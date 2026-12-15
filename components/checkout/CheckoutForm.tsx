@@ -13,7 +13,7 @@ import {
   findSizeVariation,
   parseSizeVariantKey,
 } from "@/lib/commerce/size-variations";
-import { pakistanProvinces } from "@/lib/validation";
+import { isValidPhone, pakistanProvinces } from "@/lib/validation";
 
 type PaymentMethod = {
   id: string;
@@ -43,6 +43,10 @@ export function CheckoutForm({
   const discountRules = useDiscountRules();
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [selectedPayment, setSelectedPayment] = useState(
+    paymentMethods[0]?.id || "order_request",
+  );
+  const [acceptedTerms, setAcceptedTerms] = useState(false);
   const [idempotencyKey] = useState(() => crypto.randomUUID());
 
   const lines = useMemo(
@@ -73,30 +77,35 @@ export function CheckoutForm({
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setBusy(true);
     setError(null);
-    if (items.some((i) => !i.buyerBabyAge)) {
-      setBusy(false);
-      setError(
-        "Each cart line needs a baby age (or gift / not sure). Remove and re-add items from the product page.",
-      );
+    const form = new FormData(e.currentTarget);
+    const phoneValue = String(form.get("phone") || "");
+
+    if (!isValidPhone(phoneValue)) {
+      setError("Please enter a valid phone number (at least 10 digits).");
       return;
     }
-    const form = new FormData(e.currentTarget);
+    if (!acceptedTerms) {
+      setError("Please read and agree to the Terms and Conditions.");
+      return;
+    }
+
+    setBusy(true);
 
     const res = await apiFetch("/api/checkout", {
       method: "POST",
       json: {
         fullName: String(form.get("fullName") || ""),
         email: String(form.get("email") || ""),
-        phone: String(form.get("phone") || ""),
+        phone: phoneValue,
         line1: String(form.get("line1") || ""),
         line2: String(form.get("line2") || ""),
         city: String(form.get("city") || ""),
         province: String(form.get("province") || ""),
         postalCode: String(form.get("postalCode") || ""),
-        paymentMethod: String(form.get("paymentMethod") || "order_request"),
+        paymentMethod: selectedPayment,
         notes: String(form.get("notes") || ""),
+        acceptedTerms,
         idempotencyKey,
         items: items.map((i) => {
           const product = resolveCartProduct(i, discountRules);
@@ -104,7 +113,7 @@ export function CheckoutForm({
             productId: i.productId,
             quantity: i.quantity,
             variantKey: i.variantKey,
-            buyerBabyAge: i.buyerBabyAge,
+            ...(i.buyerBabyAge ? { buyerBabyAge: i.buyerBabyAge } : {}),
             claimedUnitPrice: product?.pricing?.price ?? null,
           };
         }),
@@ -149,7 +158,7 @@ export function CheckoutForm({
         <h2 className="font-display text-xl font-bold">Shipping details</h2>
         <div className="grid gap-3 md:grid-cols-2">
           <label className="block text-sm font-semibold md:col-span-2">
-            Full name
+            Full name <span className="text-red-600" aria-hidden="true">*</span>
             <input
               className="pb-input mt-1"
               name="fullName"
@@ -158,7 +167,7 @@ export function CheckoutForm({
             />
           </label>
           <label className="block text-sm font-semibold">
-            Email
+            Email <span className="text-red-600" aria-hidden="true">*</span>
             <input
               className="pb-input mt-1"
               type="email"
@@ -168,29 +177,32 @@ export function CheckoutForm({
             />
           </label>
           <label className="block text-sm font-semibold">
-            Phone
+            Phone <span className="text-red-600" aria-hidden="true">*</span>
             <input
               className="pb-input mt-1"
+              type="tel"
+              inputMode="tel"
               name="phone"
               required
               defaultValue={prefill?.phone || ""}
-              placeholder="+92…"
+              placeholder="+92 300 1234567"
             />
           </label>
           <label className="block text-sm font-semibold md:col-span-2">
-            Address line 1
+            Address line 1 <span className="text-red-600" aria-hidden="true">*</span>
             <input className="pb-input mt-1" name="line1" required />
           </label>
           <label className="block text-sm font-semibold md:col-span-2">
-            Address line 2
+            Address line 2{" "}
+            <span className="font-normal text-pb-muted">(Optional)</span>
             <input className="pb-input mt-1" name="line2" />
           </label>
           <label className="block text-sm font-semibold">
-            City
+            City <span className="text-red-600" aria-hidden="true">*</span>
             <input className="pb-input mt-1" name="city" required />
           </label>
           <label className="block text-sm font-semibold">
-            Province
+            Province <span className="text-red-600" aria-hidden="true">*</span>
             <select className="pb-input mt-1" name="province" required defaultValue="Punjab">
               {pakistanProvinces.map((p) => (
                 <option key={p} value={p}>
@@ -200,36 +212,96 @@ export function CheckoutForm({
             </select>
           </label>
           <label className="block text-sm font-semibold">
-            Postal code
+            Postal code{" "}
+            <span className="font-normal text-pb-muted">(Optional)</span>
             <input className="pb-input mt-1" name="postalCode" />
           </label>
           <label className="block text-sm font-semibold md:col-span-2">
-            Order notes
+            Order notes{" "}
+            <span className="font-normal text-pb-muted">(Optional)</span>
             <textarea className="pb-input mt-1 min-h-20" name="notes" maxLength={500} />
           </label>
         </div>
 
         <fieldset className="space-y-3 pt-2">
           <legend className="font-display text-xl font-bold">Payment</legend>
-          {paymentMethods.map((method) => (
-            <label
-              key={method.id}
-              className="flex cursor-pointer gap-3 rounded-xl border border-pb-border p-3"
-            >
-              <input
-                type="radio"
-                name="paymentMethod"
-                value={method.id}
-                defaultChecked={method.id === paymentMethods[0]?.id}
-                className="mt-1"
-              />
-              <span>
-                <span className="block font-semibold">{method.label}</span>
-                <span className="block text-sm text-pb-muted">{method.description}</span>
-              </span>
-            </label>
-          ))}
+          {paymentMethods.map((method) => {
+            const checked = selectedPayment === method.id;
+            return (
+              <div
+                key={method.id}
+                className="rounded-xl border border-pb-border p-3"
+              >
+                <label className="flex cursor-pointer gap-3">
+                  <input
+                    type="radio"
+                    name="paymentMethod"
+                    value={method.id}
+                    checked={checked}
+                    onChange={() => setSelectedPayment(method.id)}
+                    className="mt-1"
+                  />
+                  <span>
+                    <span className="block font-semibold">{method.label}</span>
+                    <span className="block text-sm text-pb-muted">
+                      {method.description}
+                    </span>
+                  </span>
+                </label>
+                {method.id === "cod" && checked ? (
+                  <p className="mt-2.5 rounded-lg border border-pb-border bg-pb-blush/35 px-3 py-2 text-sm font-medium text-pb-charcoal">
+                    Pay with cash upon delivery.
+                  </p>
+                ) : null}
+              </div>
+            );
+          })}
         </fieldset>
+
+        <div className="space-y-3 border-t border-pb-border pt-4 text-sm text-pb-charcoal">
+          <p className="rounded-xl border border-amber-200 bg-amber-50/70 px-3.5 py-2.5 text-sm font-medium text-pb-charcoal">
+            Used products cannot be returned or exchanged.
+          </p>
+
+          <p className="leading-relaxed text-pb-muted">
+            Your personal data will be used to process your order, support your
+            experience throughout this website, and for other purposes described
+            in our{" "}
+            <Link
+              href="/privacy"
+              className="font-semibold text-pb-pink underline hover:text-pb-pink-dark"
+            >
+              privacy policy
+            </Link>
+            .
+          </p>
+
+          <label className="flex cursor-pointer items-start gap-2.5 text-sm leading-snug">
+            <input
+              type="checkbox"
+              name="acceptedTerms"
+              checked={acceptedTerms}
+              onChange={(e) => {
+                setAcceptedTerms(e.target.checked);
+                if (error) setError(null);
+              }}
+              required
+              className="mt-0.5 h-4 w-4 shrink-0 rounded border-pb-border accent-pb-pink"
+            />
+            <span>
+              I have read and agree to the{" "}
+              <Link
+                href="/terms"
+                className="font-semibold text-pb-pink underline hover:text-pb-pink-dark"
+              >
+                Terms and Conditions
+              </Link>{" "}
+              <span className="text-red-600" aria-hidden="true">
+                *
+              </span>
+            </span>
+          </label>
+        </div>
 
         {error ? (
           <p className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
@@ -237,9 +309,21 @@ export function CheckoutForm({
           </p>
         ) : null}
 
-        <button type="submit" className="pb-btn pb-btn-primary" disabled={busy}>
-          {busy ? "Placing order…" : "Place order request"}
-        </button>
+        <div className="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center">
+          <button
+            type="submit"
+            className="pb-btn pb-btn-primary w-full sm:w-auto"
+            disabled={busy}
+          >
+            {busy ? "Placing order…" : "Place order request"}
+          </button>
+          <Link
+            href="/"
+            className="pb-btn pb-btn-outline w-full text-center sm:w-auto"
+          >
+            Continue shopping
+          </Link>
+        </div>
       </div>
 
       <aside className="h-fit rounded-2xl border border-pb-border bg-white p-5">
@@ -264,30 +348,34 @@ export function CheckoutForm({
           ))}
         </ul>
         <dl className="mt-4 space-y-2 border-t border-pb-border pt-4 text-sm">
-          <div className="flex justify-between">
-            <dt>Subtotal</dt>
-            <dd className="font-semibold">{formatPkr(subtotal)}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt>Shipping</dt>
-            <dd className="font-semibold">
-              {shippingConfigured && shippingPkr != null
-                ? formatPkr(shippingPkr)
-                : "To be confirmed"}
-            </dd>
-          </div>
-          <div className="flex justify-between text-base">
-            <dt className="font-bold">Total</dt>
-            <dd className="font-bold">
-              {shippingConfigured && shippingPkr != null
-                ? formatPkr(subtotal + shippingPkr)
-                : formatPkr(subtotal)}
-            </dd>
-          </div>
+          {shippingConfigured && shippingPkr != null ? (
+            <>
+              <div className="flex justify-between">
+                <dt>Subtotal</dt>
+                <dd className="font-semibold">{formatPkr(subtotal)}</dd>
+              </div>
+              <div className="flex justify-between">
+                <dt>Delivery charges</dt>
+                <dd className="font-semibold">{formatPkr(shippingPkr)}</dd>
+              </div>
+              <div className="flex justify-between text-base">
+                <dt className="font-bold">Total</dt>
+                <dd className="font-bold">{formatPkr(subtotal + shippingPkr)}</dd>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="flex justify-between">
+                <dt>Delivery charges</dt>
+                <dd className="font-semibold">To be confirmed</dd>
+              </div>
+              <div className="flex justify-between text-base">
+                <dt className="font-bold">Subtotal (excluding delivery)</dt>
+                <dd className="font-bold">{formatPkr(subtotal)}</dd>
+              </div>
+            </>
+          )}
         </dl>
-        <p className="mt-3 text-xs text-pb-muted">
-          Prices are revalidated on the server. Unconfigured card/bank methods are hidden.
-        </p>
       </aside>
     </form>
   );

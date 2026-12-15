@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  AGE_INACTIVITY_MS,
+  AGE_MONTH_PRESETS,
   extractVerifiedAgeFromText,
   formatAgeSuitabilityLabel,
   formatAgeSuitabilitySentence,
@@ -8,8 +10,10 @@ import {
   parseAgeMonthsParam,
   productSuitableForAgeMonths,
   resolveProductAgeSuitability,
+  shouldPromptBabyAgePopup,
 } from "../lib/baby-age";
 import { filterSortPaginate } from "../lib/catalog-query";
+import { getProductsByCategory } from "../content/products";
 import type { Product } from "../content/products-client";
 
 function stubProduct(
@@ -95,11 +99,11 @@ describe("baby age suitability", () => {
     assert.equal(productSuitableForAgeMonths(product09, 10), false);
     assert.equal(productSuitableForAgeMonths(product09, 12), false);
 
-    // 3M+: not for newborn/0–2; yes from 3 onward
+    // Missing maxMonths (3M+): excluded under active age filter until upper bound is mapped
     assert.equal(productSuitableForAgeMonths(product3plus, 0), false);
     assert.equal(productSuitableForAgeMonths(product3plus, 2), false);
-    assert.equal(productSuitableForAgeMonths(product3plus, 3), true);
-    assert.equal(productSuitableForAgeMonths(product3plus, 12), true);
+    assert.equal(productSuitableForAgeMonths(product3plus, 3), false);
+    assert.equal(productSuitableForAgeMonths(product3plus, 12), false);
 
     assert.equal(
       productSuitableForAgeMonths({ kind: "unspecified" }, 6),
@@ -204,7 +208,7 @@ describe("baby age suitability", () => {
       }),
       stubProduct({
         id: "d",
-        name: "3M+ bottle",
+        name: "3M+ bottle (missing max)",
         ageSuitability: { kind: "range", minMonths: 3, maxMonths: null },
       }),
     ];
@@ -214,17 +218,17 @@ describe("baby age suitability", () => {
     });
     assert.deepEqual(
       atSix.items.map((p) => p.id).sort(),
-      ["a", "c", "d"],
+      ["a", "c"],
     );
 
     const atTwelve = filterSortPaginate(products, {
       ageMonths: 12,
       pageSize: 24,
     });
-    // 0–9 must not appear for a 12-month-old
+    // 0–9 and missing-max (d) must not appear for a 12-month-old
     assert.deepEqual(
       atTwelve.items.map((p) => p.id).sort(),
-      ["c", "d"],
+      ["c"],
     );
 
     const atZero = filterSortPaginate(products, {
@@ -251,5 +255,116 @@ describe("baby age suitability", () => {
       ageReviewed: true,
     });
     assert.equal(suitability.kind, "unspecified");
+  });
+
+  it("matches current baby age against both min and max boundaries (non-cumulative)", () => {
+    const r0_3 = { kind: "range" as const, minMonths: 0, maxMonths: 3 };
+    const r6_12 = { kind: "range" as const, minMonths: 6, maxMonths: 12 };
+    const r24_36 = { kind: "range" as const, minMonths: 24, maxMonths: 36 };
+
+    assert.equal(productSuitableForAgeMonths(r0_3, 3), true);
+    assert.equal(productSuitableForAgeMonths(r0_3, 6), false);
+
+    assert.equal(productSuitableForAgeMonths(r6_12, 6), true);
+    assert.equal(productSuitableForAgeMonths(r6_12, 12), true);
+    assert.equal(productSuitableForAgeMonths(r6_12, 36), false);
+
+    assert.equal(productSuitableForAgeMonths(r24_36, 12), false);
+    assert.equal(productSuitableForAgeMonths(r24_36, 36), true);
+  });
+
+  it("prompts on first visit, suppresses during active visit, and re-prompts after 2h inactivity", () => {
+    const t0 = 1_700_000_000_000;
+
+    // First visit
+    assert.equal(
+      shouldPromptBabyAgePopup({
+        pathname: "/",
+        urlAge: null,
+        visitShown: false,
+        lastActiveAt: null,
+        now: t0,
+      }),
+      true,
+    );
+
+    // Same active visit (10 minutes later) -> suppressed
+    assert.equal(
+      shouldPromptBabyAgePopup({
+        pathname: "/category/feeding-bottles",
+        urlAge: null,
+        visitShown: true,
+        lastActiveAt: t0,
+        now: t0 + 10 * 60 * 1000,
+      }),
+      false,
+    );
+
+    // Returning after 2 hours of inactivity -> prompts again
+    assert.equal(
+      shouldPromptBabyAgePopup({
+        pathname: "/",
+        urlAge: null,
+        visitShown: true,
+        lastActiveAt: t0,
+        now: t0 + AGE_INACTIVITY_MS,
+      }),
+      true,
+    );
+
+    // Never interrupts checkout or order confirmation even after 2h inactivity
+    assert.equal(
+      shouldPromptBabyAgePopup({
+        pathname: "/checkout",
+        urlAge: null,
+        visitShown: true,
+        lastActiveAt: t0,
+        now: t0 + AGE_INACTIVITY_MS + 60_000,
+      }),
+      false,
+    );
+    assert.equal(
+      shouldPromptBabyAgePopup({
+        pathname: "/checkout/confirmation/PB-20261215-ABC123",
+        urlAge: null,
+        visitShown: true,
+        lastActiveAt: t0,
+        now: t0 + AGE_INACTIVITY_MS + 60_000,
+      }),
+      false,
+    );
+
+    // Explicit URL age param suppresses popup
+    assert.equal(
+      shouldPromptBabyAgePopup({
+        pathname: "/search",
+        urlAge: 6,
+        visitShown: false,
+        lastActiveAt: null,
+        now: t0,
+      }),
+      false,
+    );
+  });
+
+  it("excludes feeding-bottles without verified maxMonths and unspecified products under active age filter", () => {
+    const bottles = getProductsByCategory("feeding-bottles");
+    assert.ok(bottles.length > 0);
+    for (const preset of AGE_MONTH_PRESETS) {
+      const res = filterSortPaginate(bottles, {
+        ageMonths: preset.months,
+        pageSize: 100,
+      });
+      for (const item of res.items) {
+        assert.notEqual(item.ageSuitability.kind, "unspecified");
+        if (item.ageSuitability.kind === "range") {
+          assert.notEqual(item.ageSuitability.maxMonths, null);
+        }
+        assert.equal(
+          productSuitableForAgeMonths(item.ageSuitability, preset.months),
+          true,
+        );
+      }
+    }
   });
 });

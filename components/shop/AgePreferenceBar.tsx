@@ -175,9 +175,10 @@ export function AgePreferenceBar({ basePath, state }: Props) {
               page: 1,
             })}
             className="font-semibold text-pb-muted underline-offset-2 hover:text-pb-pink hover:underline"
+            aria-label="Reset baby age filter"
             onClick={() => writeStoredAgePreference({ status: "dismissed" })}
           >
-            Clear
+            Reset
           </Link>
         </p>
       ) : null}

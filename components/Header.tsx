@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useCart } from "@/components/cart/CartContext";
@@ -93,6 +93,7 @@ export function Header({
   header,
 }: HeaderChromeProps = {}) {
   const router = useRouter();
+  const pathname = usePathname() || "/";
   const { count: cartCount, lastAdded, openDrawer } = useCart();
   const { count: wishCount } = useWishlist();
   const [query, setQuery] = useState("");
@@ -121,7 +122,16 @@ export function Header({
   const resolvedSaleHref = h?.saleHref?.trim() || saleHref;
   const resolvedLogoHeight = h?.logoMaxHeightPx ?? logoMaxHeightPx;
 
-  const navLinks = useMemo(() => fromCmsNav(nav), [nav]);
+  const navLinks = useMemo(() => {
+    const base = fromCmsNav(nav);
+    if (base.some((item) => item.href === "/")) return base;
+    return [{ id: "home", name: "Home", href: "/" }, ...base];
+  }, [nav]);
+
+  function isNavActive(href: string): boolean {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
   const saleNavId = useMemo(() => {
     const hit = navLinks.find((link) =>
       isSaleNavHref(link.href, resolvedSaleHref),
@@ -271,6 +281,7 @@ export function Header({
           {navLinks.map((link) => {
             const hasChildren = (link.children?.length || 0) > 0;
             const isSale = link.id === saleNavId;
+            const active = isNavActive(link.href);
             return (
               <div
                 key={link.id}
@@ -280,10 +291,11 @@ export function Header({
               >
                 <Link
                   href={link.href}
+                  aria-current={active ? "page" : undefined}
                   className={
                     isSale
                       ? "relative inline-flex flex-col items-center pt-3 text-pb-pink hover:text-pb-pink-dark"
-                      : "inline-flex items-center gap-1 hover:text-pb-pink"
+                      : `inline-flex items-center gap-1 hover:text-pb-pink ${active ? "text-pb-pink" : ""}`
                   }
                   aria-expanded={
                     hasChildren ? openDropdown === link.id : undefined
@@ -391,15 +403,17 @@ export function Header({
               const hasChildren = (link.children?.length || 0) > 0;
               const expanded = mobileExpanded === link.id;
               const isSale = link.id === saleNavId;
+              const active = isNavActive(link.href);
               return (
                 <li key={link.id}>
                   <div className="flex items-center gap-1">
                     <Link
                       href={link.href}
+                      aria-current={active ? "page" : undefined}
                       className={
                         isSale
-                          ? "flex flex-1 items-center gap-2 rounded-xl px-3 py-3 text-base font-semibold text-pb-pink"
-                          : "block flex-1 rounded-xl px-3 py-3 text-base font-semibold"
+                          ? `flex flex-1 items-center gap-2 rounded-xl px-3 py-3 text-base font-semibold text-pb-pink ${active ? "bg-pb-blush/50" : ""}`
+                          : `block flex-1 rounded-xl px-3 py-3 text-base font-semibold ${active ? "bg-pb-blush/50 text-pb-pink" : ""}`
                       }
                       onClick={closeMenu}
                     >

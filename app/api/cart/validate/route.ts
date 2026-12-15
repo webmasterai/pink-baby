@@ -22,7 +22,8 @@ const schema = z.object({
               kind: z.literal("gift_or_unsure"),
             }),
           ])
-          .optional(),
+          .optional()
+          .nullable(),
       }),
     )
     .max(50),

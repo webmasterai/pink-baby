@@ -15,6 +15,9 @@ export type AgeSuitability =
 export type BabyAgeMonths = number;
 
 export const AGE_STORAGE_KEY = "pb-baby-age-v2";
+export const AGE_LAST_ACTIVE_KEY = "pb-baby-age-last-active";
+export const AGE_VISIT_SHOWN_KEY = "pb-baby-age-visit-shown";
+export const AGE_INACTIVITY_MS = 2 * 60 * 60 * 1000;
 export const AGE_QUERY_PARAM = "ageMonths";
 /** Legacy group param — ignored for matching (exact months required). */
 export const LEGACY_AGE_GROUP_PARAM = "babyAge";
@@ -82,7 +85,8 @@ export function normalizeAgeSuitability(input: {
 
 /**
  * True when the verified product range includes this exact completed-month age.
- * Inclusive min and inclusive max; open-ended max matches any age >= min.
+ * Requires both minMonths and maxMonths (missing maxMonths is not treated as
+ * unlimited and is excluded until mapped).
  * Unspecified never matches. All-ages always matches.
  */
 export function productSuitableForAgeMonths(
@@ -95,7 +99,7 @@ export function productSuitableForAgeMonths(
   if (suitability.kind === "all_ages") return true;
   const { minMonths, maxMonths } = suitability;
   if (age < minMonths) return false;
-  if (maxMonths != null && age > maxMonths) return false;
+  if (maxMonths == null || age > maxMonths) return false;
   return true;
 }
 
@@ -259,6 +263,68 @@ export function writeStoredAgePreference(value: StoredAgePreference | null) {
   } catch {
     // ignore
   }
+}
+
+export function readLastActiveAt(): number | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const raw = localStorage.getItem(AGE_LAST_ACTIVE_KEY);
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isFinite(n) && n > 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
+export function writeLastActiveAt(now = Date.now()) {
+  if (typeof window === "undefined") return;
+  try {
+    localStorage.setItem(AGE_LAST_ACTIVE_KEY, String(now));
+  } catch {
+    // ignore
+  }
+}
+
+export function readVisitPromptShown(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return sessionStorage.getItem(AGE_VISIT_SHOWN_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+
+export function writeVisitPromptShown(shown = true) {
+  if (typeof window === "undefined") return;
+  try {
+    if (shown) sessionStorage.setItem(AGE_VISIT_SHOWN_KEY, "1");
+    else sessionStorage.removeItem(AGE_VISIT_SHOWN_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+export function shouldPromptBabyAgePopup(input: {
+  pathname: string;
+  urlAge: number | null;
+  visitShown: boolean;
+  lastActiveAt: number | null;
+  now?: number;
+  inactivityMs?: number;
+}): boolean {
+  if (pathsExcludedFromAgePopup(input.pathname)) return false;
+  if (input.urlAge != null) return false;
+  const now = input.now ?? Date.now();
+  const inactivityMs = input.inactivityMs ?? AGE_INACTIVITY_MS;
+  if (
+    input.lastActiveAt != null &&
+    Number.isFinite(input.lastActiveAt) &&
+    now - input.lastActiveAt >= inactivityMs
+  ) {
+    return true;
+  }
+  return !input.visitShown;
 }
 
 export function ageGuidanceDisclaimer(): string {
